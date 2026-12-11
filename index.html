@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BDRIS — ফ্রেম লঞ্চার | Frame launcher</title>
+  <meta name="description" content="জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — চারটি মূল ফ্রেম, কম্পোনেন্ট শিট ও স্ট্যাট পাতা।">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <style>
+    /* Launcher-only layout: not part of the four frames */
+    .launcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5); }
+    .launcher__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+    .launcher__card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+    .launcher__card .tile__cue { margin-top: auto; }
+    .launcher__sub { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .doc-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+
+  <div class="frame frame--desktop" data-frame="launcher" id="top">
+    <div class="gov-strip">
+      <div class="container gov-strip__inner">
+        <div class="gov-strip__identity">
+          <span data-i18n="gov.identity">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="gov.dept">জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর</span>
+        </div>
+        <div class="gov-strip__hotlines">
+          <span class="hotline" data-i18n="hot.label">হটলাইন</span>
+          <a class="hotline" href="tel:333"><span data-i18n="hot.333">৩৩৩</span></a>
+          <a class="hotline" href="tel:999"><span data-i18n="hot.999">৯৯৯</span></a>
+          <a class="hotline" href="tel:16152"><span data-i18n="hot.16152">১৬১৫২</span></a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="section" data-section="Launcher">
+        <div class="container">
+          <div class="section__head">
+            <h1 class="section__heading">BDRIS ফ্রেম লঞ্চার</h1>
+            <p class="section__intro">চারটি মূল ফ্রেম (১৪৪০px ডেস্কটপ ও ৩৯০px মোবাইল), কম্পোনেন্ট শিট ও অবস্থার পাতা। সব পাতা স্থির HTML — বিল্ড ধাপ নেই, যেকোনো স্ট্যাটিক সার্ভারে চলবে।<br>
+            <span class="launcher__sub">Four core frames (1440px desktop, 390px mobile), a component sheet and state pages — plain static HTML, no build step.</span></p>
+          </div>
+
+          <div class="launcher">
+            <a class="card launcher__card" href="frames/1-home-desktop.html" data-component="Launcher/Frame1">
+              <div class="tile__head">
+                <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+                <span class="tile__titles">
+                  <span class="tile__title">১ · হোম (ডেস্কটপ)</span>
+                  <span class="tile__sub">Frame 1 — Home, desktop</span>
+                </span>
+              </div>
+              <p class="tile__desc">সরকারি স্ট্রিপ, হিরো ও সনদ লুকআপ, ৬টি সেবাটাইল, বয়সভিত্তিক কাগজতালিকার ট্যাব, বিজ্ঞপ্তি ও ফুটার।</p>
+              <div class="launcher__meta">
+                <span class="pill pill--meta">১৪৪০px</span>
+                <span class="pill pill--meta">বাংলা / EN</span>
+                <span class="pill pill--done">ইন্টারঅ্যাকটিভ</span>
+              </div>
+            </a>
+
+            <a class="card launcher__card" href="frames/2-home-mobile.html" data-component="Launcher/Frame2">
+              <div class="tile__head">
+                <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span>
+                <span class="tile__titles">
+                  <span class="tile__title">২ · হোম (মোবাইল)</span>
+                  <span class="tile__sub">Frame 2 — Home, mobile</span>
+                </span>
+              </div>
+              <p class="tile__desc">একই হোম ৩৯০px-এ — মোবাইল মেনু, টাচ-বান্ধব টাইল ও সংকুচিত গ্রিড।</p>
+              <div class="launcher__meta">
+                <span class="pill pill--meta">৩৯০px</span>
+                <span class="pill pill--meta">বাংলা / EN</span>
+                <span class="pill pill--done">ইন্টারঅ্যাকটিভ</span>
+              </div>
+            </a>
+
+            <a class="card launcher__card" href="frames/3-birth-service-desktop.html" data-component="Launcher/Frame3">
+              <div class="tile__head">
+                <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+                <span class="tile__titles">
+                  <span class="tile__title">৩ · জন্ম আবেদন (ডেস্কটপ)</span>
+                  <span class="tile__sub">Frame 3 — Birth application, desktop</span>
+                </span>
+              </div>
+              <p class="tile__desc">চার ধাপের ফর্ম, ধাপ-সূচি, সংযুক্তি আপলোড, ঠিকানা সুইচ, পর্যালোচনা ও দাখিল — ধাপ ৩ সক্রিয় অবস্থায়।</p>
+              <div class="launcher__meta">
+                <span class="pill pill--meta">১৪৪০px</span>
+                <span class="pill pill--meta">বাংলা / EN</span>
+                <span class="pill pill--progress">ধাপ ৩ / ৪</span>
+              </div>
+            </a>
+
+            <a class="card launcher__card" href="frames/4-birth-service-mobile.html" data-component="Launcher/Frame4">
+              <div class="tile__head">
+                <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2M8 7h8"/></svg></span>
+                <span class="tile__titles">
+                  <span class="tile__title">৪ · জন্ম আবেদন (মোবাইল)</span>
+                  <span class="tile__sub">Frame 4 — Birth application, mobile</span>
+                </span>
+              </div>
+              <p class="tile__desc">সংকুচিত ধাপ-সূচি ও নিচে স্টিকি অ্যাকশন বার — পিছনে / সংরক্ষণ / দাখিল, সব ৪৮px টাচ-টার্গেট।</p>
+              <div class="launcher__meta">
+                <span class="pill pill--meta">৩৯০px</span>
+                <span class="pill pill--meta">বাংলা / EN</span>
+                <span class="pill pill--progress">ধাপ ৩ / ৪</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="card" style="margin-top:var(--space-6)" data-component="Launcher/Support">
+            <h2 class="card__title">সহায়ক পাতা · Supporting pages</h2>
+            <div class="doc-links" style="margin-top:var(--space-4)">
+              <a class="btn btn--outline" href="components/components.html">কম্পোনেন্ট শিট · Component sheet</a>
+              <a class="btn btn--outline" href="states/home-english.html">ইংরেজি হোম · Home (English)</a>
+              <a class="btn btn--outline" href="states/birth-submitted.html">দাখিল অবস্থা · Submitted state</a>
+              <a class="btn btn--ghost" href="README.md">README</a>
+              <a class="btn btn--ghost" href="DESIGN_NOTES.md">ডিজাইন নোট · Design notes</a>
+            </div>
+            <p class="field__hint" style="margin-top:var(--space-4)">চালাতে: <code>python3 -m http.server 8000</code> তারপর <code>http://localhost:8000/</code> · Run with any static server.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-section="Footer" data-component="Footer/SiteFooter">
+      <svg class="motif motif--band" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-component="Motif/JamdaniBand">
+        <path d="M0 14h1200" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+        <path d="M60 14l14-9 14 9-14 9zM180 14l14-9 14 9-14 9zM300 14l14-9 14 9-14 9zM420 14l14-9 14 9-14 9zM540 14l14-9 14 9-14 9zM660 14l14-9 14 9-14 9zM780 14l14-9 14 9-14 9zM900 14l14-9 14 9-14 9zM1020 14l14-9 14 9-14 9zM1140 14l14-9 14 9-14 9z" fill="currentColor"/>
+        <circle cx="120" cy="14" r="2.5" fill="currentColor"/><circle cx="240" cy="14" r="2.5" fill="currentColor"/><circle cx="360" cy="14" r="2.5" fill="currentColor"/><circle cx="480" cy="14" r="2.5" fill="currentColor"/><circle cx="600" cy="14" r="2.5" fill="currentColor"/><circle cx="720" cy="14" r="2.5" fill="currentColor"/><circle cx="840" cy="14" r="2.5" fill="currentColor"/><circle cx="960" cy="14" r="2.5" fill="currentColor"/><circle cx="1080" cy="14" r="2.5" fill="currentColor"/>
+      </svg>
+      <div class="container">
+        <div class="site-footer__bottom">
+          <span data-i18n="f.rights">© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <span data-i18n="f.tagline">সব সেবা বিনামূল্যে</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="u-sr-only" id="live-region" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

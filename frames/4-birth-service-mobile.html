@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — জন্ম নিবন্ধন আবেদন (মোবাইল)</title>
+  <meta name="description" content="জন্ম ও মৃত্যু নিবন্ধনের আবেদন, আবেদনের অবস্থা ও সনদ যাচাইয়ের অনলাইন সেবা।">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <script src="../js/app.js" defer></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">মূল কন্টেন্টে যান</a>
+
+  <div class="frame frame--mobile" data-frame="4-birth-service-mobile" id="top">
+
+    <!-- ===== Government identity strip ===== -->
+    <div class="gov-strip" data-section="GovStrip" data-component="Strip/GovernmentIdentity">
+      <div class="container gov-strip__inner">
+        <div class="gov-strip__identity">
+          <img class="gov-strip__emblem" src="../bd-logo-bengali.png" alt="" width="28" height="28" data-component="Brand/Emblem">
+          <span data-i18n="gov.identity">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="gov.dept">জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর</span>
+        </div>
+
+        <div class="gov-strip__hotlines" data-component="Strip/Hotlines">
+          <a class="hotline" href="tel:333">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span><span data-i18n="hot.label">হটলাইন</span> <span class="num" data-i18n="hot.333">৩৩৩</span></span>
+          </a>
+          <a class="hotline" href="tel:999" data-i18n-title="hot.999t" title="জরুরি সেবা">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span class="num" data-i18n="hot.999">৯৯৯</span>
+          </a>
+          <a class="hotline" href="tel:16152">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span class="num" data-i18n="hot.16152">১৬১৫২</span>
+          </a>
+        </div>
+
+        <div class="gov-strip__tools">
+          <button class="btn btn--on-dark btn--sm strip-a11y" type="button" data-action="open-drawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M4 9h16M12 9v11M12 13l-3.5 7M12 13l3.5 7"/></svg>
+            <span data-i18n="a11y.open">অ্যাক্সেসিবিলিটি</span>
+          </button>
+          <div class="lang-toggle" role="group" data-i18n-aria="lang.group" aria-label="ভাষা নির্বাচন" data-component="Control/LangToggle">
+            <button class="lang-toggle__btn is-active" type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+            <span class="lang-toggle__sep" aria-hidden="true">|</span>
+            <button class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Header ===== -->
+    <header class="site-header" data-section="Header" data-component="Nav/SiteHeader">
+      <div class="container site-header__inner">
+        <button class="btn btn--outline btn--icon site-header__menu" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="menu.toggle" aria-label="মেনু খুলুন">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <a class="brand" href="2-home-mobile.html" data-component="Brand/Logo">
+          <span class="brand__mark" aria-hidden="true"><img class="logo-img" src="../bd-logo-bengali.png" alt="" width="48" height="48"></span>
+          <span class="brand__titles">
+            <span class="brand__row">
+              <span class="brand__name" data-i18n="brand.name">জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা</span>
+            </span>
+            <span class="brand__row">
+              <span class="brand__tag" data-i18n="brand.tag">অনলাইন সেবা</span>
+            </span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="প্রধান নেভিগেশন" data-i18n-aria="nav.main" data-component="Nav/Primary">
+          <a class="btn btn--ghost" href="2-home-mobile.html" aria-current="page" data-i18n="nav.home">হোম</a>
+          <a class="btn btn--ghost" href="#services" data-i18n="nav.services">সেবা</a>
+          <a class="btn btn--ghost" href="#guide" data-i18n="nav.guide">কাগজপত্র</a>
+          <a class="btn btn--ghost" href="#notices" data-i18n="nav.notices">বিজ্ঞপ্তি</a>
+        </nav>
+
+        <div class="site-header__actions" data-component="Nav/HeaderActions">
+          <button class="btn btn--outline" type="button" data-action="open-status" data-i18n="nav.status">আবেদনের অবস্থা</button>
+          <button class="btn btn--outline" type="button" data-action="open-verify" data-i18n="nav.verify">সনদ যাচাই</button>
+          <a class="btn btn--primary" href="4-birth-service-mobile.html" data-i18n="nav.apply">আবেদন করুন</a>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden data-component="Nav/MobileMenu">
+        <a class="btn btn--ghost" href="2-home-mobile.html" aria-current="page" data-i18n="nav.home">হোম</a>
+        <a class="btn btn--ghost" href="#services" data-i18n="nav.services">সেবা</a>
+        <a class="btn btn--ghost" href="#guide" data-i18n="nav.guide">কাগজপত্র</a>
+        <a class="btn btn--ghost" href="#notices" data-i18n="nav.notices">বিজ্ঞপ্তি</a>
+        <button class="btn btn--outline" type="button" data-action="open-status" data-i18n="nav.status">আবেদনের অবস্থা</button>
+        <button class="btn btn--outline" type="button" data-action="open-verify" data-i18n="nav.verify">সনদ যাচাই</button>
+        <a class="btn btn--primary btn--block" href="4-birth-service-mobile.html" data-i18n="nav.apply">আবেদন করুন</a>
+        <div class="lang-toggle" role="group" data-i18n-aria="lang.group" aria-label="ভাষা নির্বাচন" data-component="Control/LangToggle">
+            <button class="lang-toggle__btn is-active" type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+            <span class="lang-toggle__sep" aria-hidden="true">|</span>
+            <button class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="btn btn--ghost" type="button" data-action="open-drawer" data-i18n="a11y.open">অ্যাক্সেসিবিলিটি</button>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ===== Page head ===== -->
+      <div class="container">
+        <div class="page-head" data-section="PageHead" data-component="Nav/PageHead">
+          <nav aria-label="ব্রেডক্রাম্ব" data-i18n-aria="bc.aria">
+            <ol class="breadcrumb">
+              <li><a href="2-home-mobile.html" data-i18n="bc.home">হোম</a></li>
+              <li aria-hidden="true">›</li>
+              <li><a href="2-home-mobile.html#services" data-i18n="bc.services">সেবা</a></li>
+              <li aria-hidden="true">›</li>
+              <li class="breadcrumb__current" aria-current="page" data-i18n="bc.birth">জন্ম নিবন্ধন</li>
+            </ol>
+          </nav>
+
+          <div class="page-head__title-row">
+            <h1 data-i18n="f3.title">জন্ম নিবন্ধন আবেদন</h1>
+            <div class="page-head__meta">
+              <span class="pill pill--progress">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                <span data-i18n="f3.stepMeta">ধাপ ৩ / ৪</span>
+              </span>
+              <span class="pill pill--meta" data-i18n="f3.timeMeta">৭ কর্মদিবস</span>
+              <span class="pill pill--meta" data-i18n="f3.feeMeta">বিনামূল্যে</span>
+            </div>
+          </div>
+
+          <p class="page-head__authority" data-i18n="f3.authority">কর্তৃপক্ষ: জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর · আবেদন শুরু ১০ ডিসেম্বর ২০২৬</p>
+          <p class="page-head__overview" data-i18n="f3.overview">চারটি ধাপে আবেদন সম্পন্ন হবে। যেকোনো ধাপে থেমে থাকুন — দেওয়া তথ্য স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।</p>
+        </div>
+
+        <!-- ===== Stepper ===== -->
+        <nav class="stepper stepper--compact" id="stepper" aria-label="আবেদনের ধাপ" data-i18n-aria="step.aria" data-component="Stepper/ApplicationSteps">
+          <button class="step is-complete" type="button" data-step="1">
+            <span class="step__index" aria-hidden="true">১</span>
+            <span class="step__label">
+              <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+              <span data-i18n="step.1">১ যোগ্যতা ও ধরন</span>
+            </span>
+          </button>
+          <button class="step is-complete" type="button" data-step="2">
+            <span class="step__index" aria-hidden="true">২</span>
+            <span class="step__label">
+              <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+              <span data-i18n="step.2">২ শিশুর তথ্য</span>
+            </span>
+          </button>
+          <button class="step is-active" type="button" data-step="3" aria-current="step">
+            <span class="step__index" aria-hidden="true">৩</span>
+            <span class="step__label">
+              <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+              <span data-i18n="step.3">৩ কাগজপত্র</span>
+            </span>
+          </button>
+          <button class="step" type="button" data-step="4">
+            <span class="step__index" aria-hidden="true">৪</span>
+            <span class="step__label">
+              <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+              <span data-i18n="step.4">৪ যাচাই ও দাখিল</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- ===== Application layout ===== -->
+        <div class="app-layout" data-section="Application">
+          <div class="app-main">
+
+            <!-- Step 1 -->
+            <section class="step-panel" id="panel-1" data-step-panel="1" aria-labelledby="p1-title">
+              <div class="step-panel__head">
+                <h2 class="step-panel__title" id="p1-title" data-i18n="s1.title">যোগ্যতা ও ধরন</h2>
+                <p class="step-panel__desc" data-i18n="s1.desc">কোন সেবাটির জন্য আবেদন করছেন এবং শিশুটির বয়স কত — তা নির্বাচন করুন।</p>
+              </div>
+
+              <fieldset class="form-group">
+                <legend class="form-group__legend" data-i18n="s1.ageLegend">শিশুর বয়স</legend>
+                <div class="choice-grid" data-component="Choice/AgeGroup">
+                  <label class="choice">
+                    <input type="radio" name="age-group" value="child" checked>
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.age1">শিশু (০–৫ বছর)</span>
+                      <span class="choice__desc" data-i18n="s1.age1d">জন্ম নিবন্ধনের জন্য সবচেয়ে সহজ পথ</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="age-group" value="teen">
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.age2">কিশোর (৬–১৮ বছর)</span>
+                      <span class="choice__desc" data-i18n="s1.age2d">পুরোনো নিবন্ধন খুঁজে পাওয়া যাবে</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="age-group" value="adult">
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.age3">প্রাপ্তবয়স্ক (১৮+)</span>
+                      <span class="choice__desc" data-i18n="s1.age3d">NID থাকলে আরও দ্রুত যাচাই হয়</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-group">
+                <legend class="form-group__legend" data-i18n="s1.typeLegend">সেবার ধরন</legend>
+                <div class="choice-grid choice-grid--two" data-component="Choice/ServiceType">
+                  <label class="choice">
+                    <input type="radio" name="service-type" value="birth" checked>
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.t1">নতুনজন্ম নিবন্ধন</span>
+                      <span class="choice__desc" data-i18n="s1.t1d">জন্মের ৪৫ দিনের মধ্যে আবেদন</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="service-type" value="correction">
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.t2">সংশোধন</span>
+                      <span class="choice__desc" data-i18n="s1.t2d">নাম বা তারিখে ভুল ঠিক করা</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="service-type" value="reprint">
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.t3">পুনঃমুদ্রণ</span>
+                      <span class="choice__desc" data-i18n="s1.t3d">সনদের অনুলিপি তুলে নেওয়া</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="service-type" value="death">
+                    <span class="choice__text">
+                      <span class="choice__title" data-i18n="s1.t4">মৃত্যু নিবন্ধন</span>
+                      <span class="choice__desc" data-i18n="s1.t4d">মৃত্যুর ১ বছরের মধ্যে আবেদন</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="action-row">
+                <button class="btn btn--outline" type="button" data-action="back" disabled>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <span data-i18n="btn.back">পিছনে যান</span>
+                </button>
+                <button class="btn btn--primary" type="button" data-action="next">
+                  <span data-i18n="btn.saveNext">সংরক্ষণ করে এগিয়ে যান</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="step-panel" id="panel-2" data-step-panel="2" aria-labelledby="p2-title">
+              <div class="step-panel__head">
+                <h2 class="step-panel__title" id="p2-title" data-i18n="s2.title">শিশুর তথ্য</h2>
+                <p class="step-panel__desc" data-i18n="s2.desc">জন্মপ্রমাণপত্রের সঙ্গে মিলিয়ে তথ্য লিখুন। ইংরেজি নাম সনদে ছাপা হয়।</p>
+              </div>
+
+              <div class="form-grid" data-component="Form/ChildDetails">
+                <div class="field">
+                  <label class="field__label" for="child-name" data-i18n="s2.f1">শিশুর নাম (বাংলা) <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="field__control" id="child-name" name="child-name" type="text" value="আরিয়ান হক" data-i18n-value="s2.v1" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="child-name-en" data-i18n="s2.f2">শিশুর নাম (ইংরেজি) <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="field__control" id="child-name-en" name="child-name-en" type="text" value="Arian Haque" required>
+                </div>
+
+                <div class="field field--full">
+                  <span class="field__label" id="gender-label" data-i18n="s2.f3">লিঙ্গ <span class="field__req" aria-hidden="true">*</span></span>
+                  <div class="choice-grid" role="radiogroup" aria-labelledby="gender-label">
+                    <label class="choice">
+                      <input type="radio" name="gender" value="male" checked>
+                      <span class="choice__text"><span class="choice__title" data-i18n="s2.g1">পুরুষ</span></span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="gender" value="female">
+                      <span class="choice__text"><span class="choice__title" data-i18n="s2.g2">নারী</span></span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="gender" value="other">
+                      <span class="choice__text"><span class="choice__title" data-i18n="s2.g3">অন্যান্য</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="dob" data-i18n="s2.f4">জন্মের তারিখ <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="field__control num" id="dob" name="dob" type="text" value="১২ মার্চ ২০২৪" data-i18n-value="s2.v4" required>
+                  <p class="field__hint" data-i18n="s2.h4">হাসপাতালের প্রমাণপত্র অনুযায়ী লিখুন</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="birth-time" data-i18n="s2.f5">জন্মের সময়</label>
+                  <span class="select">
+                    <select class="field__control" id="birth-time" name="birth-time">
+                      <option data-i18n="s2.o1">প্রাতঃকাল (৬টা – ১২টা)</option>
+                      <option data-i18n="s2.o2">দুপুর (১২টা – ৪টা)</option>
+                      <option data-i18n="s2.o3">সন্ধ্যা (৪টা – ৮টা)</option>
+                      <option data-i18n="s2.o4">রাত (৮টা – ভোর)</option>
+                    </select>
+                    <span class="select__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                  </span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="birth-place" data-i18n="s2.f6">জন্মের স্থান</label>
+                  <span class="select">
+                    <select class="field__control" id="birth-place" name="birth-place">
+                      <option data-i18n="s2.p1">হাসপাতাল বা ক্লিনিক</option>
+                      <option data-i18n="s2.p2">বাড়ি</option>
+                      <option data-i18n="s2.p3">অন্যান্য স্থান</option>
+                    </select>
+                    <span class="select__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                  </span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="hospital" data-i18n="s2.f7">প্রতিষ্ঠানের নাম</label>
+                  <input class="field__control" id="hospital" name="hospital" type="text" value="ঢাকা মেডিকেল কলেজ হাসপাতাল" data-i18n-value="s2.v7">
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="mother-name" data-i18n="s2.f8">মায়ের পূর্ণ নাম <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="field__control" id="mother-name" name="mother-name" type="text" value="সুমাইয়া রহমান" data-i18n-value="s2.v8" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="mother-nid" data-i18n="s2.f9">মায়ের জাতীয় পরিচয়পত্র নম্বর</label>
+                  <input class="field__control num" id="mother-nid" name="mother-nid" type="text" value="১৯৮৭১২৩৪৫৬৭৮৯০১২" data-i18n-value="s2.v9" inputmode="numeric">
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="father-name" data-i18n="s2.f10">বাবার পূর্ণ নাম <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="field__control" id="father-name" name="father-name" type="text" value="মোঃ হাসান আলী" data-i18n-value="s2.v10" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="father-nid" data-i18n="s2.f11">বাবার জাতীয় পরিচয়পত্র নম্বর</label>
+                  <input class="field__control num" id="father-nid" name="father-nid" type="text" value="১৯৮৫১২৩৪৫৬৭৮৯০১২" data-i18n-value="s2.v11" inputmode="numeric">
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn--outline" type="button" data-action="back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <span data-i18n="btn.back">পিছনে যান</span>
+                </button>
+                <button class="btn btn--primary" type="button" data-action="next">
+                  <span data-i18n="btn.saveNext">সংরক্ষণ করে এগিয়ে যান</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </section>
+            <!-- Step 3 (default) -->
+            <section class="step-panel is-active" id="panel-3" data-step-panel="3" aria-labelledby="p3-title">
+              <div class="step-panel__head">
+                <h2 class="step-panel__title" id="p3-title" data-i18n="s3.title">কাগজপত্র ও ঠিকানা</h2>
+                <p class="step-panel__desc" data-i18n="s3.desc">প্রয়োজনীয় কাগজপত্র সংযুক্ত করুন এবং বর্তমান ঠিকানা লিখুন।</p>
+              </div>
+
+              <div class="form-group" data-component="Form/Uploads">
+                <span class="form-group__legend" data-i18n="s3.docsLegend">সংযুক্তি</span>
+                <p class="field__hint" data-i18n="rm.format">প্রতিটি ফাইল: PDF, JPG বা JPEG, সর্বোচ্চ ২ এমবি</p>
+
+                <div class="upload-grid">
+                  <button class="upload is-attached" type="button" data-upload="1" aria-pressed="true">
+                    <span class="upload__icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                    </span>
+                    <span class="upload__body">
+                      <span class="upload__name" data-i18n="s3.u1">জন্মপ্রমাণপত্র</span>
+                      <span class="upload__hint" data-i18n="s3.u1h">hospital-birth-certificate.pdf</span>
+                    </span>
+                    <span class="upload__state pill pill--done">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+                      <span data-i18n="s3.attached">সংযুক্ত হয়েছে</span>
+                    </span>
+                  </button>
+
+                  <button class="upload is-attached" type="button" data-upload="2" aria-pressed="true">
+                    <span class="upload__icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                    </span>
+                    <span class="upload__body">
+                      <span class="upload__name" data-i18n="s3.u2">মায়ের পরিচয়পত্র</span>
+                      <span class="upload__hint" data-i18n="s3.u2h">mother-nid.jpg</span>
+                    </span>
+                    <span class="upload__state pill pill--done">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+                      <span data-i18n="s3.attached">সংযুক্ত হয়েছে</span>
+                    </span>
+                  </button>
+
+                  <button class="upload" type="button" data-upload="3" aria-pressed="false">
+                    <span class="upload__icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12.5 12.5 21a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7.5-7.5"/></svg>
+                    </span>
+                    <span class="upload__body">
+                      <span class="upload__name" data-i18n="s3.u3">বাবার পরিচয়পত্র</span>
+                      <span class="upload__hint" data-i18n="s3.u3h">PDF বা JPG, ২ এমবি পর্যন্ত</span>
+                    </span>
+                    <span class="upload__state pill pill--meta" data-i18n="s3.required">প্রয়োজন</span>
+                  </button>
+
+                  <button class="upload" type="button" data-upload="4" aria-pressed="false">
+                    <span class="upload__icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12.5 12.5 21a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7.5-7.5"/></svg>
+                    </span>
+                    <span class="upload__body">
+                      <span class="upload__name" data-i18n="s3.u4">ঠিকানার প্রমাণ</span>
+                      <span class="upload__hint" data-i18n="s3.u4h">ইউটিলিটি বিল বা স্থানীয় সনদ</span>
+                    </span>
+                    <span class="upload__state pill pill--meta" data-i18n="s3.required">প্রয়োজন</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group" data-component="Form/Address">
+                <span class="form-group__legend" data-i18n="s3.addrLegend">ঠিকানা</span>
+
+                <label class="switch">
+                  <input type="checkbox" id="same-address" checked>
+                  <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+                  <span class="switch__label">
+                    <span data-i18n="s3.sameAddr">স্থায়ী ঠিকানা বর্তমান ঠিকানার মতো</span>
+                    <span class="switch__desc" data-i18n="s3.sameAddrDesc">বন্ধ করলে আলাদা স্থায়ী ঠিকানা লিখতে হবে</span>
+                  </span>
+                </label>
+
+                <div class="field">
+                  <label class="field__label" for="present-address" data-i18n="s3.presentAddr">বর্তমান ঠিকানা <span class="field__req" aria-hidden="true">*</span></label>
+                  <textarea class="field__control" id="present-address" name="present-address" rows="2" data-i18n-value="s3.vPresent" required>বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা — ১২০৯</textarea>
+                </div>
+
+                <div class="field" id="permanent-field" hidden>
+                  <label class="field__label" for="permanent-address" data-i18n="s3.permAddr">স্থায়ী ঠিকানা</label>
+                  <textarea class="field__control" id="permanent-address" name="permanent-address" rows="2" data-i18n-value="s3.vPerm">গ্রাম ওড়াকান্দি, থানাহাট, জিনাইদপুর</textarea>
+                </div>
+              </div>
+
+              <div class="help-slot">
+                <div class="callout">
+                  <span class="callout__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span>
+                  <span class="callout__body">
+                    <span class="callout__title" data-i18n="s3.helpTitle">ছবি বা স্ক্যান কীভাবে তুলবেন</span>
+                    <span class="callout__text" data-i18n="s3.helpText">কাগজটি সোজা রেখে উপর থেকে ছবি তুলুন। লেখা পরিষ্কার দৃশ্যমান হতে হবে, ছায়া পড়া যাবে না।</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn--outline" type="button" data-action="back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <span data-i18n="btn.back">পিছনে যান</span>
+                </button>
+                <button class="btn btn--primary" type="button" data-action="next">
+                  <span data-i18n="btn.saveNext">সংরক্ষণ করে এগিয়ে যান</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 4 -->
+            <section class="step-panel" id="panel-4" data-step-panel="4" aria-labelledby="p4-title">
+              <div class="step-panel__head">
+                <h2 class="step-panel__title" id="p4-title" data-i18n="s4.title">যাচাই ও দাখিল</h2>
+                <p class="step-panel__desc" data-i18n="s4.desc">তথ্যগুলো একবার দেখে নিন। কোনো ভুল থাকলে সংশোধন করে আবার এগিয়ে যান।</p>
+              </div>
+
+              <div class="card" data-component="Card/Review">
+                <h3 class="card__title" data-i18n="rev.title">দেওয়া তথ্যের সারসংক্ষেপ</h3>
+                <div style="margin-top:var(--space-3)">
+                  <div class="summary__row">
+                    <span class="summary__label" data-i18n="rev.k1">শিশুর নাম</span>
+                    <span class="summary__value" data-i18n="s2.v1">আরিয়ান হক</span>
+                  </div>
+                  <div class="summary__row">
+                    <span class="summary__label" data-i18n="rev.k2">জন্মের তারিখ</span>
+                    <span class="summary__value" data-i18n="s2.v4">১২ মার্চ ২০২৪</span>
+                  </div>
+                  <div class="summary__row">
+                    <span class="summary__label" data-i18n="rev.k3">মা ও বাবা</span>
+                    <span class="summary__value" data-i18n="rev.v3">সুমাইয়া রহমান · মোঃ হাসান আলী</span>
+                  </div>
+                  <div class="summary__row">
+                    <span class="summary__label" data-i18n="rev.k4">বর্তমান ঠিকানা</span>
+                    <span class="summary__value" data-i18n="s3.vPresent">বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা — ১২০৯</span>
+                  </div>
+                  <div class="summary__row">
+                    <span class="summary__label" data-i18n="rev.k5">সংযুক্ত কাগজ</span>
+                    <span class="summary__value" data-i18n="rev.v5">২ / ৪ সংযুক্ত</span>
+                  </div>
+                </div>
+              </div>
+
+              <label class="choice">
+                <input type="checkbox" id="declaration" checked>
+                <span class="choice__text">
+                  <span class="choice__title" data-i18n="s4.decl">আমি ঘোষণা করছি যে উপরের সব তথ্য আমার জানা সত্য ও সঠিক।</span>
+                  <span class="choice__desc" data-i18n="s4.declDesc">মিথ্যা তথ্য দিলে আবেদন বাতিল হতে পারে এবং আইনানুগ ব্যবস্থা নেওয়া হবে।</span>
+                </span>
+              </label>
+
+              <div class="callout">
+                <span class="callout__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span>
+                <span class="callout__body">
+                  <span class="callout__title" data-i18n="s4.noteTitle">দাখিলের পর</span>
+                  <span class="callout__text" data-i18n="s4.noteText">আবেদন নম্বর দেওয়া হবে। সেই নম্বর দিয়ে পরে অবস্থা দেখা যাবে — রসিদ সংরক্ষণ করে রাখুন।</span>
+                </span>
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn--outline" type="button" data-action="back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <span data-i18n="btn.back">পিছনে যান</span>
+                </button>
+                <button class="btn btn--primary" type="button" data-action="submit">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+                  <span data-i18n="btn.submit">আবেদন দাখিল করুন</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Confirmation -->
+            <div class="confirm" id="confirm-panel" data-component="Panel/Confirmation" aria-labelledby="confirm-title">
+              <div class="confirm__head">
+                <span class="confirm__icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
+                </span>
+                <div class="u-stack-2">
+                  <h2 class="confirm__title" id="confirm-title" data-i18n="confirm.title">আবেদন দাখিল হয়েছে</h2>
+                  <p class="confirm__text" data-i18n="confirm.text">আপনার আবেদনটি গ্রহণ করা হয়েছে। যাচাই শেষ হলে এসএমএস করে জানানো হবে।</p>
+                </div>
+              </div>
+
+              <div class="confirm__id">
+                <span class="confirm__id-label" data-i18n="confirm.idLabel">আবেদন নম্বর</span>
+                <span class="confirm__id-value num" data-i18n="confirm.idValue">২০২৬-জন্ম-০১২৮৪৭</span>
+              </div>
+
+              <div class="confirm__actions">
+                <button class="btn btn--primary" type="button" data-action="print">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+                  <span data-i18n="confirm.print">আবেদনের কপি প্রিন্ট করুন</span>
+                </button>
+                <button class="btn btn--outline" type="button" data-action="open-status" data-i18n="confirm.status">আবেদনের অবস্থা দেখুন</button>
+                <a class="btn btn--ghost" href="2-home-mobile.html" data-i18n="confirm.home">হোমে ফিরে যান</a>
+              </div>
+            </div>
+
+          </div><!-- /.app-main -->
+
+          <!-- Sidebar summary -->
+          <aside class="app-summary" aria-labelledby="sum-title" data-component="Card/ApplicationSummary">
+            <div class="card">
+              <div class="summary__head">
+                <h2 class="summary__title" id="sum-title" data-i18n="sum.title">আবেদনের সারসংক্ষেপ</h2>
+                <p class="summary__progress-text"><span data-i18n="sum.stepsLabel">ধাপ</span> <span class="num" data-i18n="sum.stepsValue">২ / ৪ সম্পন্ন</span></p>
+              </div>
+              <div class="progress" style="margin-top:var(--space-3)" role="img" data-i18n-aria="sum.stepsAria" aria-label="দুইটি ধাপ সম্পন্ন হয়েছে">
+                <div class="progress__bar" data-fill="50"></div>
+              </div>
+
+              <div style="margin-top:var(--space-3)">
+                <div class="summary__row">
+                  <span class="summary__label" data-i18n="sum.k1">সেবা</span>
+                  <span class="summary__value" data-i18n="sum.v1">জন্ম নিবন্ধন</span>
+                </div>
+                <div class="summary__row">
+                  <span class="summary__label" data-i18n="sum.k2">শিশু</span>
+                  <span class="summary__value" data-i18n="s2.v1">আরিয়ান হক</span>
+                </div>
+                <div class="summary__row">
+                  <span class="summary__label" data-i18n="sum.k3">জন্মতারিখ</span>
+                  <span class="summary__value" data-i18n="s2.v4">১২ মার্চ ২০২৪</span>
+                </div>
+                <div class="summary__row">
+                  <span class="summary__label" data-i18n="sum.k4">আবেদনকারী</span>
+                  <span class="summary__value" data-i18n="s2.v10">মোঃ হাসান আলী</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="summary__head">
+                <h2 class="summary__title" data-i18n="sum.docsTitle">কাগজপত্র</h2>
+                <p class="summary__progress-text"><span class="num" data-i18n="sum.docsValue">২ / ৪ সংযুক্ত</span></p>
+              </div>
+              <div class="progress" style="margin-top:var(--space-3)" role="img" data-i18n-aria="sum.docsAria" aria-label="দুটি কাগজ সংযুক্ত হয়েছে">
+                <div class="progress__bar" data-fill="50"></div>
+              </div>
+              <ul class="doc-list" style="margin-top:var(--space-4)">
+                <li class="doc-list__item">
+                  <span class="doc-list__icon" aria-hidden="true" style="color:var(--color-done-fg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 13 4 4 10-10"/></svg></span>
+                  <span class="doc-list__text" data-i18n="s3.u1">জন্মপ্রমাণপত্র</span>
+                </li>
+                <li class="doc-list__item">
+                  <span class="doc-list__icon" aria-hidden="true" style="color:var(--color-done-fg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 13 4 4 10-10"/></svg></span>
+                  <span class="doc-list__text" data-i18n="s3.u2">মায়ের পরিচয়পত্র</span>
+                </li>
+                <li class="doc-list__item">
+                  <span class="doc-list__icon" aria-hidden="true" style="color:var(--color-progress-fg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                  <span class="doc-list__text" data-i18n="s3.u3">বাবার পরিচয়পত্র</span>
+                </li>
+                <li class="doc-list__item">
+                  <span class="doc-list__icon" aria-hidden="true" style="color:var(--color-progress-fg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                  <span class="doc-list__text" data-i18n="s3.u4">ঠিকানার প্রমাণ</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 class="summary__title" data-i18n="help.title">সহায়তা প্রয়োজন?</h2>
+              <p class="summary__progress-text" style="margin-top:var(--space-2)" data-i18n="help.text">আবেদন সম্পর্কে কোনো প্রশ্ন থাকলে হটলাইনে কল করুন।</p>
+              <a class="btn btn--secondary btn--block" href="tel:333" style="margin-top:var(--space-3)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                <span><span data-i18n="help.call">কল করুন</span> — <span class="num" data-i18n="hot.333">৩৩৩</span></span>
+              </a>
+            </div>
+          </aside>
+        </div><!-- /.app-layout -->
+      </div><!-- /.container -->
+
+    <!-- ===== Sticky action bar (mobile only) ===== -->
+    <div class="action-bar" data-component="ActionBar/Sticky">
+      <div class="action-bar__row">
+        <button class="btn btn--outline" type="button" data-action="back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span data-i18n="btn.back">পিছনে যান</span>
+        </button>
+        <button class="btn btn--primary" type="button" data-action="next">
+          <span data-i18n="btn.saveNext">সংরক্ষণ করে এগিয়ে যান</span>
+        </button>
+      </div>
+      <div class="action-bar__row">
+        <button class="btn btn--primary" type="button" data-action="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+          <span data-i18n="btn.submit">আবেদন দাখিল করুন</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer" data-section="Footer" data-component="Footer/SiteFooter">
+      <svg class="motif motif--band" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-component="Motif/JamdaniBand">
+        <path d="M0 14h1200" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+        <path d="M60 14l14-9 14 9-14 9zM180 14l14-9 14 9-14 9zM300 14l14-9 14 9-14 9zM420 14l14-9 14 9-14 9zM540 14l14-9 14 9-14 9zM660 14l14-9 14 9-14 9zM780 14l14-9 14 9-14 9zM900 14l14-9 14 9-14 9zM1020 14l14-9 14 9-14 9zM1140 14l14-9 14 9-14 9z" fill="currentColor"/>
+        <circle cx="120" cy="14" r="2.5" fill="currentColor"/><circle cx="240" cy="14" r="2.5" fill="currentColor"/><circle cx="360" cy="14" r="2.5" fill="currentColor"/><circle cx="480" cy="14" r="2.5" fill="currentColor"/><circle cx="600" cy="14" r="2.5" fill="currentColor"/><circle cx="720" cy="14" r="2.5" fill="currentColor"/><circle cx="840" cy="14" r="2.5" fill="currentColor"/><circle cx="960" cy="14" r="2.5" fill="currentColor"/><circle cx="1080" cy="14" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="motif motif--line" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-component="Motif/NakshiKanthaDivider">
+        <path d="M0 8h1200" stroke="currentColor" stroke-width="2" stroke-dasharray="16 10" stroke-linecap="round"/>
+        <path d="M300 8l7-7 7 7-7 7zM600 8l7-7 7 7-7 7zM900 8l7-7 7 7-7 7z" fill="currentColor"/>
+      </svg>
+
+      <div class="container site-footer__inner">
+        <div class="footer-brand">
+          <div class="footer-brand__row">
+            <span class="footer-brand__mark" aria-hidden="true"><img class="logo-img" src="../bd-logo-bengali.png" alt="" width="44" height="44"></span>
+            <span class="footer-brand__name" data-i18n="brand.name">জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা</span>
+          </div>
+          <p class="footer-brand__text" data-i18n="f.about">বাংলাদেশে জন্ম ও মৃত্যু নিবন্ধনের অনলাইন সেবা। সেবাগুলো বিনামূল্যে এবং যেকোনো সময় ব্যবহার করা যায়।</p>
+          <p class="footer-brand__text"><span data-i18n="f.hotlineLabel">হটলাইন</span>: <span class="num" data-i18n="hot.333">৩৩৩</span> · <span data-i18n="f.hours">সকাল ৯টা – রাত ১০টা</span></p>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="f-services" data-component="Footer/Column">
+          <h2 class="footer-col__title" id="f-services" data-i18n="f.col1">সেবা</h2>
+          <ul class="footer-list">
+            <li><a href="4-birth-service-mobile.html" data-i18n="tile.birth.title">জন্ম নিবন্ধন</a></li>
+            <li><button type="button" data-action="open-service" data-service="death" data-i18n="tile.death.title">মৃত্যু নিবন্ধন</button></li>
+            <li><button type="button" data-action="open-service" data-service="correction" data-i18n="tile.correction.title">সংশোধন</button></li>
+            <li><button type="button" data-action="open-service" data-service="reprint" data-i18n="tile.reprint.title">পুনঃমুদ্রণ</button></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="f-help" data-component="Footer/Column">
+          <h2 class="footer-col__title" id="f-help" data-i18n="f.col2">সহায়তা</h2>
+          <ul class="footer-list">
+            <li><a href="#guide" data-i18n="nav.guide">কাগজপত্র</a></li>
+            <li><button type="button" data-action="open-status" data-i18n="nav.status">আবেদনের অবস্থা</button></li>
+            <li><button type="button" data-action="open-verify" data-i18n="nav.verify">সনদ যাচাই</button></li>
+            <li><button type="button" data-action="open-drawer" data-i18n="a11y.open">অ্যাক্সেসিবিলিটি</button></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="f-legal" data-component="Footer/Column">
+          <h2 class="footer-col__title" id="f-legal" data-i18n="f.col3">তথ্য</h2>
+          <ul class="footer-list">
+            <li><a href="#notices" data-i18n="nav.notices">বিজ্ঞপ্তি</a></li>
+            <li><a href="#top" data-i18n="f.privacy">গোপনীয়তা নীতি</a></li>
+            <li><a href="#top" data-i18n="f.terms">ব্যবহারের শর্ত</a></li>
+            <li><a href="#top" data-i18n="f.contact">যোগাযোগ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container site-footer__bottom">
+        <span data-i18n="f.rights">© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+        <span data-i18n="f.tagline">সব সেবা বিনামূল্যে</span>
+      </div>
+    </footer>
+
+  </div><!-- /.frame -->
+
+  <!-- ===== Overlays (outside the capture frame; hidden by default) ===== -->
+  <div class="overlay" id="overlay-status" hidden data-overlay="status" data-component="Overlay/StatusLookup">
+    <div class="overlay__scrim" data-action="close-overlay"></div>
+    <div class="overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="status-title">
+      <div class="overlay__head">
+        <h2 class="overlay__title" id="status-title" data-i18n="ov.status.title">আবেদনের অবস্থা দেখুন</h2>
+        <button class="btn btn--ghost btn--icon overlay__close" type="button" data-action="close-overlay" data-i18n-aria="ov.close" aria-label="বন্ধ করুন">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="overlay__lead" data-i18n="ov.status.lead">আবেদনের নম্বর লিখে দেখুন এখন কোন ধাপে আছে।</p>
+      <form class="u-stack-4" id="status-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="status-number" data-i18n="ov.status.label">আবেদনের নম্বর</label>
+          <input class="field__control" id="status-number" name="number" type="text" autocomplete="off" inputmode="numeric"
+                 placeholder="২০২৬-জন্ম-০১২৮৪৭" data-i18n-placeholder="ov.status.ph" aria-describedby="status-hint">
+          <p class="field__hint" id="status-hint" data-i18n="ov.status.hint">নম্বরটি আবেদনের রসিদে পাওয়া যাবে।</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="status-sample" checked>
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span class="switch__label">
+            <span data-i18n="ov.sample">নমুনা ফলাফল দেখুন</span>
+            <span class="switch__desc" data-i18n="ov.sampleDesc">নমুনা নম্বর বসিয়ে দুই ধরনের ফলাফল যাচাই করা যায়</span>
+          </span>
+        </label>
+        <div class="overlay__actions">
+          <button class="btn btn--primary" type="submit" data-i18n="ov.search">খুঁজুন</button>
+          <button class="btn btn--outline" type="button" data-action="close-overlay" data-i18n="ov.cancel">বাতিল</button>
+        </div>
+      </form>
+      <div id="status-result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-verify" hidden data-overlay="verify" data-component="Overlay/VerifyCertificate">
+    <div class="overlay__scrim" data-action="close-overlay"></div>
+    <div class="overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+      <div class="overlay__head">
+        <h2 class="overlay__title" id="verify-title" data-i18n="ov.verify.title">সনদ যাচাই</h2>
+        <button class="btn btn--ghost btn--icon overlay__close" type="button" data-action="close-overlay" data-i18n-aria="ov.close" aria-label="বন্ধ করুন">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="overlay__lead" data-i18n="ov.verify.lead">সনদের ১৭ সংখ্যার নম্বর লিখুন। বাংলা ও ইংরেজি — দুই ধরনের সংখ্যাই চলবে।</p>
+      <form class="u-stack-4" id="verify-form" novalidate>
+        <div class="field" id="verify-field">
+          <label class="field__label" for="verify-number" data-i18n="ov.verify.label">সনদনম্বর <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="field__control num" id="verify-number" name="number" type="text" autocomplete="off" inputmode="numeric"
+                 placeholder="১৯৯০০১২৩৪৫৬৭৮৯০১২" data-i18n-placeholder="ov.verify.ph" aria-describedby="verify-hint">
+          <p class="field__hint" id="verify-hint" data-i18n="ov.verify.hint">নম্বরটি সনদের নিচে ছাপা থাকে।</p>
+        </div>
+        <div class="overlay__actions">
+          <button class="btn btn--primary" type="submit" data-i18n="ov.verify.go">যাচাই করুন</button>
+          <button class="btn btn--outline" type="button" data-action="close-overlay" data-i18n="ov.cancel">বাতিল</button>
+        </div>
+      </form>
+      <div id="verify-result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-service" hidden data-overlay="service" data-component="Overlay/ServiceInfo">
+    <div class="overlay__scrim" data-action="close-overlay"></div>
+    <div class="overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="service-title">
+      <div class="overlay__head">
+        <h2 class="overlay__title" id="service-title" data-i18n="svc.death.title">মৃত্যু নিবন্ধন</h2>
+        <button class="btn btn--ghost btn--icon overlay__close" type="button" data-action="close-overlay" data-i18n-aria="ov.close" aria-label="বন্ধ করুন">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="overlay__lead" id="service-lead" data-i18n="svc.death.lead">মৃত্যুর তারিখ থেকে ১ বছরের মধ্যে নিবন্ধন করা যায়।</p>
+
+      <div class="callout" id="service-timing">
+        <span class="callout__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="callout__body">
+          <span class="callout__title" data-i18n="svc.timingTitle">সময়সীমা</span>
+          <span class="callout__text" id="service-timing-text" data-i18n="svc.death.timing">মৃত্যুর ১ বছরের মধ্যে আবেদন করুন, নাহলে উপজেলা কর্মকর্তার অনুমোদন লাগবে।</span>
+        </span>
+      </div>
+
+      <div>
+        <h3 class="card__title" id="service-docs-title" data-i18n="svc.docsTitle">প্রয়োজনীয় কাগজপত্র</h3>
+        <ul class="doc-list" id="service-docs" style="margin-top:var(--space-3)">
+          <li class="doc-list__item">
+            <span class="doc-list__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="doc-list__text"><span data-i18n="svc.death.d1">হাসপাতাল বা চিকিৎসকের মৃত্যুপ্রমাণপত্র</span></span>
+          </li>
+          <li class="doc-list__item">
+            <span class="doc-list__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="doc-list__text"><span data-i18n="svc.death.d2">মৃতের জাতীয় পরিচয়পত্রের কপি</span></span>
+          </li>
+          <li class="doc-list__item">
+            <span class="doc-list__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="doc-list__text"><span data-i18n="svc.death.d3">আবেদনকারীর পরিচয়পত্র ও সম্পর্কের প্রমাণ</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="overlay__actions">
+        <a class="btn btn--primary" href="4-birth-service-mobile.html" id="service-cta" data-i18n="svc.cta">আবেদন করুন</a>
+        <button class="btn btn--outline" type="button" data-action="close-overlay" data-i18n="ov.close">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Accessibility drawer ===== -->
+  <div class="drawer" id="a11y-drawer" hidden data-drawer="a11y" data-component="Drawer/Accessibility">
+    <div class="drawer__head">
+      <h2 class="overlay__title" data-i18n="drawer.title">অ্যাক্সেসিবিলিটি সেটিংস</h2>
+      <button class="btn btn--ghost btn--icon" type="button" data-action="close-drawer" data-i18n-aria="ov.close" aria-label="বন্ধ করুন">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <fieldset class="drawer__group">
+      <legend class="drawer__legend" data-i18n="drawer.contrast">কনট্রাস্ট</legend>
+      <div class="segmented" role="group" data-i18n-aria="drawer.contrast" aria-label="কনট্রাস্ট">
+        <button class="segmented__btn" type="button" data-setting="contrast" data-value="normal" aria-pressed="true" data-i18n="drawer.normal">স্বাভাবিক</button>
+        <button class="segmented__btn" type="button" data-setting="contrast" data-value="contrast" aria-pressed="false" data-i18n="drawer.high">উচ্চ কনট্রাস্ট</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="drawer__group">
+      <legend class="drawer__legend" data-i18n="drawer.textSize">লেখার আকার</legend>
+      <div class="segmented" role="group" data-i18n-aria="drawer.textSize" aria-label="লেখার আকার">
+        <button class="segmented__btn" type="button" data-setting="text-scale" data-value="100" aria-pressed="true"><span class="num">১০০%</span></button>
+        <button class="segmented__btn" type="button" data-setting="text-scale" data-value="125" aria-pressed="false"><span class="num">১২৫%</span></button>
+      </div>
+    </fieldset>
+
+    <fieldset class="drawer__group">
+      <legend class="drawer__legend" data-i18n="drawer.motion">অ্যানিমেশন</legend>
+      <div class="segmented" role="group" data-i18n-aria="drawer.motion" aria-label="অ্যানিমেশন">
+        <button class="segmented__btn" type="button" data-setting="motion" data-value="full" aria-pressed="true" data-i18n="drawer.motionFull">চালু</button>
+        <button class="segmented__btn" type="button" data-setting="motion" data-value="reduced" aria-pressed="false" data-i18n="drawer.motionReduced">কম গতি</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="drawer__group">
+      <legend class="drawer__legend" data-i18n="drawer.focus">ফোকাস রিং</legend>
+      <div class="segmented" role="group" data-i18n-aria="drawer.focus" aria-label="ফোকাস রিং">
+        <button class="segmented__btn" type="button" data-setting="focus" data-value="normal" aria-pressed="true" data-i18n="drawer.normal">স্বাভাবিক</button>
+        <button class="segmented__btn" type="button" data-setting="focus" data-value="strong" aria-pressed="false" data-i18n="drawer.strong">শক্তিশালী</button>
+      </div>
+    </fieldset>
+
+    <div class="drawer__footer">
+      <button class="btn btn--outline btn--block" type="button" data-action="reset-a11y" data-i18n="drawer.reset">সব সেটিং রিসেট করুন</button>
+    </div>
+  </div>
+
+  <div class="u-sr-only" id="live-region" role="status" aria-live="polite"></div>
+
+</body>
+</html>

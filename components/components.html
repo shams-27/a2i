@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কম্পোনেন্ট শিট — জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা</title>
+  <meta name="description" content="BDRIS ডিজাইন সিস্টেমের রঙ, টাইপোগ্রাফি ও কম্পোনেন্টের একক পাতা।">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">মূল কন্টেন্টে যান</a>
+
+  <div class="frame frame--desktop" data-frame="components" id="top">
+    <header class="site-header" data-component="Sheet/Header">
+      <div class="container site-header__inner">
+        <a class="brand" href="../index.html">
+          <span class="brand__mark" aria-hidden="true"><img class="logo-img" src="../bd-logo-bengali.png" alt="" width="48" height="48"></span>
+          <span class="brand__titles">
+            <span class="brand__name" data-i18n="brand.name">জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা</span>
+            <span class="brand__tag" data-i18n="brand.tag">অনলাইন সেবা</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="পাতার সূচি">
+          <a class="btn btn--ghost btn--sm" href="#colors">রঙ</a>
+          <a class="btn btn--ghost btn--sm" href="#type">টাইপোগ্রাফি</a>
+          <a class="btn btn--ghost btn--sm" href="#controls">কন্ট্রোল</a>
+          <a class="btn btn--ghost btn--sm" href="#feedback">ফিডব্যাক</a>
+          <a class="btn btn--ghost btn--sm" href="#motifs">অলঙ্কার</a>
+        </nav>
+        <div class="site-header__actions">
+          <a class="btn btn--outline btn--sm" href="../index.html">লঞ্চার</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section section--sheet" data-section="sheet-intro">
+        <div class="container">
+          <div class="section__head">
+            <h1 class="section__heading">কম্পোনেন্ট শিট</h1>
+            <p class="section__intro">চারটি ফ্রেমে ব্যবহৃত সব উপাদান এক জায়গায়। প্রতিটি উপাদান <code>css/tokens.css</code>-এর টোকেন ব্যবহার করে এবং Figma-য়ে লেয়ার নাম হিসেবে <code>data-component</code> অ্যাট্রিবিউট বহন করে।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Colors ===== -->
+      <section class="section" id="colors" data-section="sheet-colors">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">রঙ</h2>
+            <p class="section__intro">সবুজ প্রাথমিক, পতাকালাল শুধু ছোট অলঙ্কারে, হলুদ সতর্কতা ও ৪৫ দিনের জানানোর জন্য। স্ট্যাটাস কখনো শুধু রঙ দিয়ে বোঝানো হয় না — আইকন ও লেখা সবসময় থাকে।</p>
+          </div>
+
+          <div class="card" data-component="Sheet/ColorTokens">
+            <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+              <div class="tile" style="cursor:default">
+                <div class="tile__head">
+                  <span class="tile__icon" style="background:#006A4E;color:#fff" aria-hidden="true"></span>
+                  <span class="tile__titles"><span class="tile__title">প্রাথমিক</span><span class="tile__sub">#006A4E</span></span>
+                </div>
+                <p class="tile__desc">বাটন, লিংক, সক্রিয় ধাপ — মূল ব্র্যান্ড সবুজ।</p>
+              </div>
+              <div class="tile" style="cursor:default">
+                <div class="tile__head">
+                  <span class="tile__icon" style="background:#F42A41" aria-hidden="true"></span>
+                  <span class="tile__titles"><span class="tile__title">পতাকা লাল</span><span class="tile__sub">#F42A41</span></span>
+                </div>
+                <p class="tile__desc">শুধু ছোট অলঙ্কারে — ভুল বোঝাতে নয়।</p>
+              </div>
+              <div class="tile" style="cursor:default">
+                <div class="tile__head">
+                  <span class="tile__icon" style="background:#B45309" aria-hidden="true"></span>
+                  <span class="tile__titles"><span class="tile__title">সতর্কতা</span><span class="tile__sub">#B45309</span></span>
+                </div>
+                <p class="tile__desc">৪৫ দিনের কথা, সক্রিয় ধাপ, অ্যালার্ট কলআউট।</p>
+              </div>
+              <div class="tile" style="cursor:default">
+                <div class="tile__head">
+                  <span class="tile__icon" style="background:#0F172A" aria-hidden="true"></span>
+                  <span class="tile__titles"><span class="tile__title">লেখা</span><span class="tile__sub">#0F172A</span></span>
+                </div>
+                <p class="tile__desc">প্রধান লেখার রঙ, সাদা ক্যানভাসে সর্বোচ্চ কনট্রাস্ট।</p>
+              </div>
+              <div class="tile" style="cursor:default">
+                <div class="tile__head">
+                  <span class="tile__icon" style="background:#F7F8F5;border:1px solid #CBD5E1" aria-hidden="true"></span>
+                  <span class="tile__titles"><span class="tile__title">ক্যানভাস</span><span class="tile__sub">#F7F8F5</span></span>
+                </div>
+                <p class="tile__desc">পাতার পটভূমি, কার্ড সাদা থাকে।</p>
+              </div>
+              <div class="tile" style="cursor:default">
+                <div class="tile__head">
+                  <span class="tile__icon" style="background:#B42318" aria-hidden="true"></span>
+                  <span class="tile__titles"><span class="tile__title">ত্রুটি</span><span class="tile__sub">#B42318</span></span>
+                </div>
+                <p class="tile__desc">ভুল বার্তার জন্য আলাদা গাঢ় লাল — পতাকা লাল থেকে আলাদা।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Typography ===== -->
+      <section class="section section--sheet" id="type" data-section="sheet-type">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">টাইপোগ্রাফি</h2>
+            <p class="section__intro">বাংলা বডি সর্বনিম্ন ১৭px, লাইন-হাইট ১.৬৫; শিরোনামের লাইন-হাইট ১.৩৫। ছোট লেখা ১২px-এর নিচে যায় না।</p>
+          </div>
+          <div class="card" data-component="Sheet/Typography">
+            <p style="font-size:var(--text-3xl);font-weight:700;line-height:var(--leading-heading);margin:0 0 var(--space-4)">১ যোগ্যতা ও ধরন — h1 / ৪০px</p>
+            <p style="font-size:var(--text-xl);font-weight:700;line-height:var(--leading-heading);margin:0 0 var(--space-4)">কী কী কাগজ লাগবে — h2 / ২৪px</p>
+            <p style="font-size:var(--text-lg);font-weight:600;line-height:var(--leading-heading);margin:0 0 var(--space-4)">আবেদনের সারসংক্ষেপ — h3 / ২০px</p>
+            <p style="font-size:var(--text-body);line-height:var(--leading-body);margin:0 0 var(--space-4)">জন্মের ৪৫ দিনের মধ্যে আবেদন করলে কোনো বিলম্ব ফি ছাড়াই সনদ ইস্যু হবে। — বডি / ১৭px / ১.৬৫</p>
+            <p style="font-size:var(--text-sm);line-height:1.6;color:var(--color-text-muted);margin:0">ফাইল: PDF, JPG বা JPEG, সর্বোচ্চ ২ এমবি — সহায়ক / ১৪px</p>
+            <p style="font-size:var(--text-micro);line-height:1.6;color:var(--color-text-faint);margin:var(--space-3) 0 0">© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর — মাইক্রো / ১২px</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Buttons, badges, chips ===== -->
+      <section class="section" id="controls" data-section="sheet-controls">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">বাটন, ব্যাজ ও চিপ</h2>
+            <p class="section__intro">সব বাটন অন্তত ৪৪px চওড়া (মোবাইলে প্রাথমিক বাটন ৪৮px)। ফোকাস রিং সবসময় দৃশ্যমান।</p>
+          </div>
+          <div class="card" data-component="Sheet/Buttons">
+            <div class="action-row" style="flex-wrap:wrap">
+              <button class="btn btn--primary" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+                <span>আবেদন দাখিল করুন</span>
+              </button>
+              <button class="btn btn--outline" type="button">পিছনে যান</button>
+              <button class="btn btn--ghost" type="button">বাতিল</button>
+              <button class="btn btn--secondary" type="button">সংরক্ষণ করে এগিয়ে যান</button>
+              <button class="btn btn--primary" type="button" disabled>দাখিল (নিষ্ক্রিয়)</button>
+              <a class="btn btn--on-dark" href="#top">অনলাইন ডাউনলোড</a>
+            </div>
+            <div class="action-row" style="flex-wrap:wrap;margin-top:var(--space-4)">
+              <span class="pill pill--meta">প্রয়োজন</span>
+              <span class="pill pill--progress">অপেক্ষমাণ</span>
+              <span class="pill pill--done">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+                যাচাই সম্পন্ন
+              </span>
+              <span class="pill pill--error">নম্বর পাওয়া যায়নি</span>
+              <span class="pill pill--accent">জনপ্রিয়</span>
+              <span class="tag">বিজ্ঞপ্তি</span>
+              <span class="tag tag--accent">সংশোধন</span>
+              <span class="tag tag--alert">রক্ষণাবেক্ষণ</span>
+            </div>
+            <div class="chips" style="margin-top:var(--space-4)">
+              <button class="chip" type="button" data-action="open-service" data-service="death">মৃত্যু নিবন্ধন</button>
+              <button class="chip" type="button" data-action="open-service" data-service="correction">সংশোধন</button>
+              <button class="chip" type="button" data-action="open-service" data-service="reprint">পুনঃমুদ্রণ</button>
+              <button class="chip" type="button" data-action="open-verify">সনদ যাচাই</button>
+            </div>
+            <p class="field__hint" style="margin-top:var(--space-3)">চিপ ও টাইল ক্লিক করলে সেবার তথ্য ওভারলে খোলে — নিচে নিজে থেকেই দেখে নিতে পারেন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Form controls ===== -->
+      <section class="section section--sheet" data-section="sheet-forms">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">ফর্ম কন্ট্রোল</h2>
+            <p class="section__intro">প্রতিটি ইনপুটের লেবেল স্থায়ী, প্রয়োজনীয় ঘরে <code>প্রয়োজন</code> মার্ক, ভুল হলে লেখা ও আইকন দুটোই দেখা যায়।</p>
+          </div>
+          <div class="card" data-component="Sheet/Forms">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="cs-name">শিশুর নাম (বাংলা) <span class="field__req" data-i18n="s3.required">প্রয়োজন</span></label>
+                <input class="field__control" id="cs-name" type="text" value="আরিয়ান হক">
+                <span class="field__hint">সনদে যেভাবে ছাপা হবে সেভাবে লিখুন।</span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cs-place">জন্মের স্থান</label>
+                <span class="select">
+                  <select class="field__control" id="cs-place">
+                    <option>হাসপাতাল বা ক্লিনিক</option>
+                    <option>বাড়ি</option>
+                    <option>অন্যান্য স্থান</option>
+                  </select>
+                  <span class="select__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                </span>
+              </div>
+              <div class="field is-error">
+                <label class="field__label" for="cs-bad">সনদনম্বর</label>
+                <input class="field__control" id="cs-bad" type="text" value="12345" aria-invalid="true" aria-describedby="cs-bad-error">
+                <span class="field__error" id="cs-bad-error">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg>
+                  <span>১৭ সংখ্যার নম্বর লিখুন</span>
+                </span>
+              </div>
+              <div class="field">
+                <span class="field__label" id="cs-gender-label">লিঙ্গ</span>
+                <div role="radiogroup" aria-labelledby="cs-gender-label">
+                  <label class="choice"><input type="radio" name="cs-gender" checked><span class="choice__text"><span class="choice__title">নারী</span></span></label>
+                  <label class="choice"><input type="radio" name="cs-gender"><span class="choice__text"><span class="choice__title">পুরুষ</span></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="switch" style="margin-top:var(--space-4)">
+              <input type="checkbox" id="cs-switch" checked>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              <span>
+                <label class="switch__label" for="cs-switch">স্থায়ী ঠিকানা বর্তমান ঠিকানার মতো</label>
+                <span class="switch__desc">বন্ধ করলে আলাদা স্থায়ী ঠিকানা লিখতে হবে</span>
+              </span>
+            </div>
+            <div class="field" style="margin-top:var(--space-4)">
+              <label class="field__label" for="cs-textarea">বর্তমান ঠিকানা</label>
+              <textarea class="field__control" id="cs-textarea" rows="2">বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা — ১২০৯</textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Stepper, tabs, uploads, progress ===== -->
+      <section class="section" data-section="sheet-flow">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">ধাপ, ট্যাব ও সংযুক্তি</h2>
+            <p class="section__intro">ধাপগুলো ক্লিক করে ঘোরানো যায়; সক্রিয় ধাপ <code>aria-current="step"</code> বহন করে, সম্পন্ন ধাপে টিক আইকন থাকে।</p>
+          </div>
+
+          <div class="card" data-component="Sheet/Stepper">
+            <nav class="stepper" aria-label="আবেদনের ধাপ">
+              <button class="step is-complete" type="button" data-step="1">
+                <span class="step__index">১</span>
+                <span class="step__label"><span class="step__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 13 4 4 10-10"/></svg></span>যোগ্যতা ও ধরন</span>
+              </button>
+              <button class="step is-complete" type="button" data-step="2">
+                <span class="step__index">২</span>
+                <span class="step__label"><span class="step__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 13 4 4 10-10"/></svg></span>শিশুর তথ্য</span>
+              </button>
+              <button class="step is-active" type="button" data-step="3" aria-current="step">
+                <span class="step__index">৩</span>
+                <span class="step__label">কাগজপত্র</span>
+              </button>
+              <button class="step" type="button" data-step="4">
+                <span class="step__index">৪</span>
+                <span class="step__label">যাচাই ও দাখিল</span>
+              </button>
+            </nav>
+
+            <div class="step-segments" aria-hidden="true" style="margin-top:var(--space-4)">
+              <span class="step-segments__bar is-done"></span>
+              <span class="step-segments__bar is-done"></span>
+              <span class="step-segments__bar is-active"></span>
+              <span class="step-segments__bar"></span>
+            </div>
+
+            <div class="progress" style="margin-top:var(--space-4)" role="img" aria-label="দুইটি ধাপ সম্পন্ন হয়েছে">
+              <div class="progress__bar" data-fill="50"></div>
+            </div>
+          </div>
+
+          <div class="card" data-component="Sheet/TabsUploads" style="margin-top:var(--space-5)">
+            <div class="tabs" role="tablist" aria-label="বয়স অনুযায়ী তালিকা">
+              <button class="tab" type="button" role="tab" id="cs-tab-1" aria-controls="cs-panel-1" aria-selected="true" tabindex="0"><span>শিশু (০–৫ বছর)</span></button>
+              <button class="tab" type="button" role="tab" id="cs-tab-2" aria-controls="cs-panel-2" aria-selected="false" tabindex="-1"><span>কিশোর (৬–১৮ বছর)</span></button>
+              <button class="tab" type="button" role="tab" id="cs-tab-3" aria-controls="cs-panel-3" aria-selected="false" tabindex="-1"><span>প্রাপ্তবয়স্ক (১৮+)</span></button>
+            </div>
+            <div class="tabpanel is-active" role="tabpanel" id="cs-panel-1" aria-labelledby="cs-tab-1" tabindex="0" style="padding-top:var(--space-4)">
+              <p style="margin:0;font-size:var(--text-body);line-height:var(--leading-body)">প্যানেলের ভেতরে ডকুমেন্ট তালিকা, মনে রাখার কার্ড ও সতর্কতা কলআউট বসে।</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="cs-panel-2" aria-labelledby="cs-tab-2" tabindex="0" hidden style="padding-top:var(--space-4)">
+              <p style="margin:0;font-size:var(--text-body);line-height:var(--leading-body)">দ্বিতীয় প্যানেল — ট্যাব সঙ্গে কি বোর্ড দিয়েও ঘোরানো যায়।</p>
+            </div>
+            <div class="tabpanel" role="tabpanel" id="cs-panel-3" aria-labelledby="cs-tab-3" tabindex="0" hidden style="padding-top:var(--space-4)">
+              <p style="margin:0;font-size:var(--text-body);line-height:var(--leading-body)">তৃতীয় প্যানেল — একই কাঠামো, ভিন্ন তালিকা।</p>
+            </div>
+
+            <div class="uploads" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-3);margin-top:var(--space-5)">
+              <button class="upload is-attached" type="button" data-upload="cs1" aria-pressed="true">
+                <span class="upload__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="upload__body">
+                  <span class="upload__name">জন্মপ্রমাণপত্র</span>
+                  <span class="upload__hint">hospital-birth-certificate.pdf</span>
+                </span>
+                <span class="upload__state pill pill--done">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
+                  <span>সংযুক্ত হয়েছে</span>
+                </span>
+              </button>
+              <button class="upload" type="button" data-upload="cs2" aria-pressed="false">
+                <span class="upload__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="upload__body">
+                  <span class="upload__name">ঠিকানার প্রমাণ</span>
+                  <span class="upload__hint">PDF বা JPG, ২ এমবি পর্যন্ত</span>
+                </span>
+                <span class="upload__state pill pill--meta">প্রয়োজন</span>
+              </button>
+            </div>
+            <p class="field__hint" style="margin-top:var(--space-3)">সংযুক্তি বাটন চাপলে অবস্থা ঘুরে যায় — সংযুক্ত ⇄ প্রয়োজন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Feedback ===== -->
+      <section class="section section--sheet" id="feedback" data-section="sheet-feedback">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">বার্তা ও ফলাফল</h2>
+            <p class="section__intro">কলআউট, সতর্কতা ও ফলাফল ব্লক — প্রতিটিতে আইকন, শিরোনাম ও লেখা আছে, রঙ একা কিছো বোঝায় না।</p>
+          </div>
+          <div class="card" data-component="Sheet/Feedback">
+            <div class="callout">
+              <span class="callout__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span>
+              <span class="callout__body">
+                <span class="callout__title">ছবি বা স্ক্যান কীভাবে তুলবেন</span>
+                <span class="callout__text">কাগজটি সোজা রেখে উপর থেকে ছবি তুলুন। লেখা পরিষ্কার দৃশ্যমান হতে হবে, ছায়া পড়া যাবে না।</span>
+              </span>
+            </div>
+            <div class="callout callout--alert" style="margin-top:var(--space-4)">
+              <span class="callout__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 9v4M12 17v.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+              <span class="callout__body">
+                <span class="callout__title">কোনো অর্থ লেনদেন নয়</span>
+                <span class="callout__text">নিবন্ধন সেবার কোনো ধাপে কোনো টাকা দিতে হবে না। অন্য কেউ টাকা চাইলে অভিযোগ করুন।</span>
+              </span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);margin-top:var(--space-5)">
+              <div>
+                <div class="result result--progress">
+                  <div class="result__status">
+                    <span class="result__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                    <span class="result__label">অপেক্ষমাণ</span>
+                  </div>
+                  <p class="callout__text">আপনার আবেদনটি যাচাই করা হচ্ছে। শেষ হলে এসএমএস করে জানানো হবে।</p>
+                  <div class="result__list">
+                    <div class="result__row"><span class="result__key">আবেদন নম্বর</span><span class="result__value">২০২৬-জন্ম-০১২৮৪৭</span></div>
+                    <div class="result__row"><span class="result__key">বর্তমান ধাপ</span><span class="result__value">কাগজপত্র যাচাই</span></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="result result--done">
+                  <div class="result__status">
+                    <span class="result__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 13 4 4 10-10"/></svg></span>
+                    <span class="result__label">যাচাই সম্পন্ন</span>
+                  </div>
+                  <p class="callout__text">সনদটি সরকারি নিবন্ধনে আছে এবং ইস্যুকৃত হয়েছে।</p>
+                  <div class="result__list">
+                    <div class="result__row"><span class="result__key">নাম</span><span class="result__value">আরিয়ান হক</span></div>
+                    <div class="result__row"><span class="result__key">জন্মতারিখ</span><span class="result__value">১২ মার্চ ২০২৪</span></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="result result--error">
+                  <div class="result__status">
+                    <span class="result__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg></span>
+                    <span class="result__label">নম্বরটি পাওয়া যায়নি</span>
+                  </div>
+                  <p class="callout__text">এই নম্বরে কোনো তথ্য পাওয়া যায়নি। নম্বরটি আরেকবার দেখে নিন।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Motifs ===== -->
+      <section class="section" id="motifs" data-section="sheet-motifs">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__heading">অলঙ্কার মোটিফ</h2>
+            <p class="section__intro">সব মোটিফ ইনলাইন SVG, <code>currentColor</code> দিয়ে রঙ হয়, কখনো লেখার পেছনে বসে না, আর এক পাতায় সর্বোচ্চ দুইটি পরিবার। নকশী কাঁথা ও জামদানি — হোম ফ্রেম; আলপনা ও নকশী কাঁথা — আবেদনের ফ্রেম।</p>
+          </div>
+
+          <div class="card" data-component="Sheet/Motifs">
+            <p class="field__label">নকশী কাঁথা — ড্যাশেড বিভাজক</p>
+            <svg class="motif motif--line" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="color:var(--green-700)">
+              <path d="M0 8h1200" stroke="currentColor" stroke-width="1.75" stroke-dasharray="10 7" fill="none"/>
+              <path d="M0 8h1200" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 14" opacity=".55" fill="none"/>
+            </svg>
+
+            <p class="field__label" style="margin-top:var(--space-5)">জামদানি — হীরক ধারা (ফুটার ব্যান্ড)</p>
+            <svg class="motif motif--band" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="color:var(--green-700)">
+              <path d="M20 14l10-9 10 9-10 9z M80 14l10-9 10 9-10 9z M140 14l10-9 10 9-10 9z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M0 4h1200M0 24h1200" stroke="currentColor" stroke-width="1" opacity=".45"/>
+            </svg>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5);margin-top:var(--space-5);align-items:center">
+              <div>
+                <p class="field__label">শাপলা — জলকল প্রতীক</p>
+                <svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:var(--green-700)">
+                  <path d="M48 14c8 6 12 14 12 22 0 6-4 10-12 10s-12-4-12-10c0-8 4-16 12-22z"/>
+                  <path d="M48 46c-9 3-18 1-24-6M48 46c9 3 18 1 24-6"/>
+                  <path d="M48 46c-4 9-11 15-21 17M48 46c4 9 11 15 21 17"/>
+                  <circle cx="48" cy="42" r="4"/>
+                  <path d="M18 78c10-6 20-9 30-9s20 3 30 9"/>
+                </svg>
+              </div>
+              <div>
+                <p class="field__label">আলপনা — কোণার নকশা</p>
+                <svg width="120" height="96" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" focusable="false" aria-hidden="true" style="color:var(--green-700)">
+                  <path d="M8 88C8 44 44 8 88 8"/>
+                  <path d="M8 74C8 38 38 8 74 8"/>
+                  <path d="M8 60C8 32 32 8 60 8"/>
+                  <circle cx="8" cy="88" r="3" fill="currentColor" stroke="none"/>
+                  <path d="M24 40c6-6 14-6 20 0M40 24c6-6 14-6 20 0"/>
+                </svg>
+              </div>
+              <div>
+                <p class="field__label">পারিবারিক চিত্র — হিরো</p>
+                <svg width="140" height="96" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:var(--green-700)">
+                  <circle cx="46" cy="30" r="11"/><path d="M28 76c0-12 8-20 18-20s18 8 18 20"/>
+                  <circle cx="88" cy="34" r="9"/><path d="M73 76c0-10 7-17 15-17s15 7 15 17"/>
+                  <circle cx="67" cy="54" r="7"/><path d="M56 76c0-7 5-12 11-12s11 5 11 12"/>
+                  <path d="M14 86h112" stroke-dasharray="6 6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--sheet" data-section="sheet-links">
+        <div class="container">
+          <div class="card">
+            <h2 class="card__title">ফ্রেমে ফিরে যান</h2>
+            <div class="action-row" style="flex-wrap:wrap">
+              <a class="btn btn--outline" href="../frames/1-home-desktop.html">১ · হোম ডেস্কটপ</a>
+              <a class="btn btn--outline" href="../frames/2-home-mobile.html">২ · হোম মোবাইল</a>
+              <a class="btn btn--outline" href="../frames/3-birth-service-desktop.html">৩ · আবেদন ডেস্কটপ</a>
+              <a class="btn btn--outline" href="../frames/4-birth-service-mobile.html">৪ · আবেদন মোবাইল</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <span data-i18n="f.rights">© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <a href="../index.html">লঞ্চার</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== Service info overlay (shared) ===== -->
+  <div class="overlay" id="overlay-service" hidden data-overlay="service" data-component="Overlay/ServiceInfo">
+    <div class="overlay__scrim" data-action="close-overlay"></div>
+    <div class="overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="service-title">
+      <div class="overlay__head">
+        <h2 class="overlay__title" id="service-title" data-i18n="svc.death.title">মৃত্যু নিবন্ধন</h2>
+        <button class="btn btn--ghost btn--icon overlay__close" type="button" data-action="close-overlay" data-i18n-aria="ov.close" aria-label="বন্ধ করুন">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="overlay__lead" id="service-lead" data-i18n="svc.death.lead">মৃত্যুর তারিখ থেকে ১ বছরের মধ্যে নিবন্ধন করা যায়।</p>
+
+      <div class="callout" id="service-timing">
+        <span class="callout__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="callout__body">
+          <span class="callout__title" data-i18n="svc.timingTitle">সময়সীমা</span>
+          <span class="callout__text" id="service-timing-text" data-i18n="svc.death.timing">মৃত্যুর ১ বছরের মধ্যে আবেদন করুন, নাহলে উপজেলা কর্মকর্তার অনুমোদন লাগবে।</span>
+        </span>
+      </div>
+
+      <div>
+        <h3 class="card__title" id="service-docs-title" data-i18n="svc.docsTitle">প্রয়োজনীয় কাগজপত্র</h3>
+        <ul class="doc-list" id="service-docs" style="margin-top:var(--space-3)">
+          <li class="doc-list__item">
+            <span class="doc-list__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="doc-list__text"><span data-i18n="svc.death.d1">হাসপাতাল বা চিকিৎসকের মৃত্যুপ্রমাণপত্র</span></span>
+          </li>
+          <li class="doc-list__item">
+            <span class="doc-list__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="doc-list__text"><span data-i18n="svc.death.d2">মৃতের জাতীয় পরিচয়পত্রের কপি</span></span>
+          </li>
+          <li class="doc-list__item">
+            <span class="doc-list__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="doc-list__text"><span data-i18n="svc.death.d3">আবেদনকারীর পরিচয়পত্র ও সম্পর্কের প্রমাণ</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="overlay__actions">
+        <a class="btn btn--primary" href="../frames/3-birth-service-desktop.html" id="service-cta" data-i18n="svc.cta">আবেদন করুন</a>
+        <button class="btn btn--outline" type="button" data-action="close-overlay" data-i18n="ov.close">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="u-sr-only" id="live-region" role="status" aria-live="polite"></div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
