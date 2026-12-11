@@ -83,10 +83,25 @@ WCAG 2.2 AA লক্ষ্য করে: বডি লেখা ≥১৭px, �
 - নমুনা সনদনম্বর `১৯৯০০১২৩৪৫৬৭৮৯০১২`, আবেদন নম্বর `২০২৬-জন্ম-০১২৮৪৭`।
 - মৃত্যু / সংশোধন / পুনঃমুদ্রণ টাইল আলাদা পাতার বদলে একটি **সাধারণ তথ্য-ওভারলে** খোলে (`?service=death|correction|reprint` দিয়েও খোলা যায়)।
 - `/states/` পাতাগুলো ফ্রেমের সহায়ক অবস্থা; মূল চার ফ্রেমই চ্যালেঞ্জের ডেলিভারেবল।
+- সব নমুনা তথ্য (সনদ/আবেদন নম্বর, বিজ্ঞপ্তি, যাচাইয়ের ফলাফল) কাল্পনিক ডেমো তথ্য; আসল ব্যক্তিগত তথ্য ব্যবহার করা হয়নি। · All sample data is fictional demo data.
+- ফি, ৪৫ দিনের সময়সীমা ও কাগজের তালিকা চ্যালেঞ্জ ব্রিফ অনুযায়ী; আনুষ্ঠানিক উৎসের সঙ্গে মিলিয়ে নেওয়া হয়নি। · Fees, the 45-day window, and document lists follow the brief and have not been verified against official sources.
 - ফ্রেমগুলো নির্দিষ্ট প্রস্থের (১৪৪০/৩৯০px) — ছোট উইন্ডোতে ডেস্কটপ ফ্রেম স্ক্রল হবে, এটি ইচ্ছাকৃত (Figma ক্যানভাসের মতো)।
+
+## ডেলিভারির আগে চেকলিস্ট · Pre-delivery checklist
+
+- [ ] চার ফ্রেম ১৪৪০px / ৩৯০px-এ অনুভূমিক স্ক্রল ছাড়া খোলে · Four frames open at 1440/390 with no horizontal scroll
+- [ ] বাংলা ও ইংরেজি উভয় অবস্থায় কোনো অনুবাদ-কী বাদ নেই · No missing i18n keys in either language
+- [ ] উচ্চ কনট্রাস্ট ও ১২৫% লেখায় কিছু কাটা পড়ে না · Nothing clips in high-contrast and 125% text scale
+- [ ] শুধু কি-বোর্ডে ধাপ-সূচি, ওভারলে, ড্রয়ার ও ভাষা টগল চলে · Keyboard-only pass works
+- [ ] ইনপুটের বর্ডার `--input-border` (≥৩:১) · Input borders use `--input-border` (≥3:1)
+- [ ] ডিফল্ট অবস্থায় `fixed`, `backdrop-filter`, `clip-path` নেই; মোবাইল অ্যাকশন বার ইন-ফ্লো · No fixed/backdrop-filter/clip-path in default state; mobile action bar is in-flow
+- [ ] সব নমুনা তথ্য কাল্পনিক হিসেবে চিহ্নিত · All sample data labelled as fictional
+- [ ] ফি, সময়সীমা ও প্রয়োজনীয় কাগজ কেবল ব্রিফ/সরকারি সূত্র থেকে · Fees, deadlines, and documents only from the brief or official sources
+- [ ] ৪-পাতার PDF (ফ্রেম ১→৪) ও ভিউ-অনলি Figma প্রোটোটাইপ লিংক প্রস্তুত · 4-page PDF and view-only Figma prototype link ready
 
 ## ডকুমেন্ট · Docs
 
 - `PRODUCT.md` — দর্শক, উদ্দেশ্য, সফলতার মাপকাঠি (impeccable skill-এর প্রোডাক্ট গেট অনুযায়ী)।
 - `DESIGN_NOTES.md` — মোটিফ পরিবার, রঙের ব্যবহার, টাইপ স্কেল, কোন পাতায় কোন অলঙ্কার।
-- `.impeccable/surfaces/index-html.md` — ডিজাইন দিকনির্দেশনার চুক্তি।
+- `.impeccable/surfaces/index-html.md` — ডিজাইন দিকনির্দেশনার চুক্তি (কমিটে রাখুন)।
+- `AGENTS.md` — এজেন্ট (OpenCode) এর জন্য প্রকল্পের নিয়ম ও graphify নির্দেশনা।
