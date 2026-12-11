@@ -1,0 +1,98 @@
+{
+  "js/app.js": {
+    "mtime": 1796971826.842629,
+    "seen": 1796991363.7338567,
+    "ast_hash": "492a1e11d7c6866390127427cf58e599",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796990617.8568304,
+    "seen": 1796991363.733863,
+    "ast_hash": "9c9200425215c39e62e5f02c4a881233",
+    "semantic_hash": ""
+  },
+  "DESIGN_NOTES.md": {
+    "mtime": 1796975076.725402,
+    "seen": 1796991363.7338665,
+    "ast_hash": "c871ff79146cf541abb517e8ec7b8166",
+    "semantic_hash": ""
+  },
+  "PRODUCT.md": {
+    "mtime": 1796975076.7324023,
+    "seen": 1796991363.7338686,
+    "ast_hash": "940505261dcad8883809dc7c323306b5",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796975076.725402,
+    "seen": 1796991363.7338703,
+    "ast_hash": "e01d625bfd5cc00f589f9a19fe0ce570",
+    "semantic_hash": ""
+  },
+  "components/components.html": {
+    "mtime": 1796974896.5719166,
+    "seen": 1796991363.7338717,
+    "ast_hash": "88ab28a23cb2cdc3e72930712c1da149",
+    "semantic_hash": ""
+  },
+  "frames/1-home-desktop.html": {
+    "mtime": 1796974896.5689557,
+    "seen": 1796991363.7338731,
+    "ast_hash": "2c59bf63eb33c05c826c09c3e7de9631",
+    "semantic_hash": ""
+  },
+  "frames/2-home-mobile.html": {
+    "mtime": 1796974896.5692136,
+    "seen": 1796991363.7338743,
+    "ast_hash": "80579e5aa9659db9d47e4d72dae1fd73",
+    "semantic_hash": ""
+  },
+  "frames/3-birth-service-desktop.html": {
+    "mtime": 1796974896.5704427,
+    "seen": 1796991363.733876,
+    "ast_hash": "32a7d057ac8864a97dff8b09361bcab6",
+    "semantic_hash": ""
+  },
+  "frames/4-birth-service-mobile.html": {
+    "mtime": 1796974896.5711682,
+    "seen": 1796991363.7338772,
+    "ast_hash": "2eba174944de5dc8bc724111d37a583c",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796970218.3947535,
+    "seen": 1796991363.7338789,
+    "ast_hash": "f6162f90e5d9b233472fe65c9a1b2a98",
+    "semantic_hash": ""
+  },
+  "states/birth-submitted.html": {
+    "mtime": 1796974896.5715153,
+    "seen": 1796991363.7338803,
+    "ast_hash": "e0d583e1b048ecae5655449ed2e7f5b3",
+    "semantic_hash": ""
+  },
+  "states/home-english.html": {
+    "mtime": 1796974896.572525,
+    "seen": 1796991363.7338817,
+    "ast_hash": "3eed2f7f54a848d704e2cbd4096aa1ec",
+    "semantic_hash": ""
+  },
+  "bd-logo-bengali.png": {
+    "mtime": 1796973742.3958645,
+    "seen": 1796991363.733883,
+    "ast_hash": "cb850369aa35f4527d3cacce03c5ee14",
+    "semantic_hash": ""
+  },
+  "bd-logo-english.png": {
+    "mtime": 1796973784.9281175,
+    "seen": 1796991363.733884,
+    "ast_hash": "f689b9e111435f02f229858744341a40",
+    "semantic_hash": ""
+  },
+  "favicon.svg": {
+    "mtime": 1796969472.0229065,
+    "seen": 1796991363.7338853,
+    "ast_hash": "1a5f5b99d1b6951f8740187d55b8bd92",
+    "semantic_hash": ""
+  }
+}
