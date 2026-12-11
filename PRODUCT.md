@@ -35,6 +35,8 @@ Static site opened via `python3 -m http.server` or GitHub Pages; frames captured
 - Body ≥17px, line-height ≥1.65 for Bengali; touch targets ≥44px (mobile primary 48px).
 - No Figma MCP calls during the build. No lorem ipsum. No fake logos: the only logos are the official `bd-logo-*.png` files supplied with the brief.
 - Decided facts: exact UI strings and terminology are pinned by the brief (see `DESIGN_NOTES.md`); hotline numbers ৩৩৩ / ৯৯৯ / ১৬১৫২ supplied by the brief and listed as assumptions in README.
+- All sample data (certificate numbers, application numbers, notices, lookup results) is fictional demo data and is labelled as such; real-looking personal data is never used.
+- Fees, deadlines (e.g., the 45-day window), and required documents come only from the brief or an official source; anything unverified is listed under README assumptions.
 
 ## Brand Commitments
 
@@ -51,7 +53,30 @@ The official challenge brief (challenge.gov.bd) with pinned strings, terminology
 3. Accessible by construction: WCAG 2.2 AA, status never by color alone, keyboard and screen-reader complete.
 4. Editable by design: every visual is live text, vector, or Auto-Layout-friendly flex/grid so Figma import yields real layers.
 5. Distinctly Bangladeshi, never at the cost of legibility: motifs live in margins, dividers, and empty space.
+6. Respect the moment: birth is warm, death is restrained and compassionate, verification and correction are neutral and precise.
+7. Honest by default: no invented fees, rules, statistics, or official claims; sample data is always labelled; public verification exposes minimal data.
 
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA required by the challenge: skip link, visible focus ≥3:1, labeled inputs with `aria-describedby` hints, `aria-live` status, `aria-current="step"`, focus trap + Esc in overlays, high-contrast theme, 100%/125% text scale, `prefers-reduced-motion`, no information by color alone, ≥44px targets.
+
+## Success Criteria
+
+A reviewer or first-time citizen can, without help:
+
+1. Find how to start a birth application within one tap from the home screen (desktop and mobile).
+2. See, on the first screen, which documents to bring and how long it takes.
+3. Complete the 4-step birth application flow and reach a confirmation with an application number.
+4. Check an application status and verify a 17-digit certificate (Bengali or Latin digits) and understand the result.
+5. Switch language, text size, and contrast without losing their place or entered data.
+6. Complete the same flows by keyboard only, and with 125% text scale, with no clipped content.
+
+Delivery success: four frames import into Figma as editable layers with meaningful names, the 4-page PDF exports cleanly (Frame 1→4), and the view-only prototype link works.
+
+## Tone by Service
+
+Birth: warm and plain. Death: restrained, compassionate, factual, with one short condolence line at the start and no celebratory visuals. Correction, reprint, and verification: neutral and precise. Polite standard Bengali throughout.
+
+## Data & Privacy
+
+Birth and death records, especially children's data, are sensitive. The prototype collects nothing real. Public verification shows minimal data only; IDs and phone numbers are masked in summaries and never appear in URLs. A fake-agent warning and a "report suspected fake" path are part of the experience.

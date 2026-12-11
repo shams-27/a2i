@@ -14,18 +14,21 @@ Design contract for the four frames. Build follows this file; `PRODUCT.md` holds
 | `--green-800` | `#00553E` | hover/pressed, utility strip |
 | `--green-900` | `#003E2D` | featured tile ground, deep accents |
 | `--green-100/50` | `#E3F1EC` / `#F1F8F5` | tinted icon badges, tonal surfaces |
-| `--red-600` | `#F42A41` | small highlights only — never errors |
+| `--red-600` | `#F42A41` | small highlights only — never errors, never text (4.0:1 on white fails) |
 | `--amber-700/100` | `#B45309` / `#FEF3E2` | alerts, 45-day window, active step |
 | `--ink-900/700/600` | `#0F172A` / `#1E293B` / `#475569` | text, secondary, muted |
-| `--line` | `#E2E8F0` | borders |
+| `--line` | `#E2E8F0` | decorative borders and dividers only (1.2:1, not for inputs) |
+| `--input-border` | `#64748B` | input, select, checkbox, and upload-slot borders (≥3:1) |
 | `--canvas` / `--surface` | `#F7F8F5` / `#FFFFFF` | page ground / cards |
 
 Semantic aliases (`--color-primary`, `--color-text`, `--color-border`, …) are what components consume; `[data-theme="contrast"]` overrides only the semantic layer (black text, `#000` borders, `#00563F` primary, tints become plain white). All text ≥4.5:1, large/UI ≥3:1. Status = icon + text + color, never color alone.
 
+Verified pairs: `#006A4E` on white 6.6:1 · on `#F7F8F5` 6.2:1 · on `#E3F1EC` 5.7:1 · white on `#006A4E` 6.6:1 · white on `#003E2D` 12.2:1 · `#475569` on `#F7F8F5` 7.1:1 · `#B45309` on white 5.0:1 · `#B45309` on `#FEF3E2` 4.6:1 (tight margin: do not lighten the amber or darken the tint). Re-check any new pair before use.
+
 ## Type
 
 - Families: `'Noto Sans Bengali'` primary (Google Fonts, weights 400/500/600/700), `Inter` Latin fallback, system fallbacks.
-- Scale (rem, so text scale works): 12 (footer micro only) · 14 (secondary) · **17 (body, floor)** · 18 (tile title) · 20 · 24 · 28 · 40 (h1 desktop) · clamp down on mobile.
+- Scale (rem, so text scale works): 14 (secondary and footer micro; the floor for any text) · **17 (body, floor)** · 18 (tile title) · 20 · 24 · 28 · 40 (h1 desktop) · clamp down on mobile.
 - Line-height: body **1.65**, headings **1.35**, no letter-spacing on Bengali, `font-variant-numeric: tabular-nums` on IDs/dates/fees/sizes.
 - Layouts sized with flex/grid + gap and `min-height`, never fixed heights, so 125% text and the longer language never clip.
 
@@ -38,7 +41,7 @@ Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows car
 - **Button** `primary | secondary | outline | ghost | icon`, states `default hover focus disabled loading`, ≥44px (mobile primary 48), wrapping labels, action-verb copy.
 - **Card / Tile**: surface card, tinted icon badge (36px inline SVG, 1.75–2px stroke, `currentColor`), title, 1–2 line benefit, metadata pills, action cue. Varied sizes: one featured (dark green, spans 2), one wide checklist (spans 2), four standard.
 - **Pill / Badge / Tag**: metadata chips, status badges (icon+text+color), tag pills for notices.
-- **Input**: label above, hint via `aria-describedby`, error `.is-error` with icon+text.
+- **Input**: label above, hint via `aria-describedby`, border `--input-border`, error `.is-error` with icon+text.
 - **Stepper**: 4 steps, `aria-current="step"`, active = amber ground + icon, complete = green check, clickable, wraps on mobile.
 - **Upload slot**: button that cycles `প্রয়োজন → সংযুক্ত হয়েছে` (state class `.is-attached`), file-type/size reminder.
 - **Tab / Tabpanel**: pill tabs with `role=tablist`, keyboard arrows.
@@ -65,7 +68,7 @@ If a motif competes with legibility, it is removed, not dimmed further.
 | 1 Home Desktop | `frames/1-home-desktop.html` | 1440 | utility strip, header (3 actions), hero + chips, 6 tiles (varied), quick-guide tabs, notices, support footer |
 | 2 Home Mobile | `frames/2-home-mobile.html` | 390 | compact header + menu, action bar, stacked/2-col tiles, ≥48px targets |
 | 3 Birth App Desktop | `frames/3-birth-service-desktop.html` | 1440 | breadcrumb, 4-step stepper (default step 3), form, summary sidebar, help callout |
-| 4 Birth App Mobile | `frames/4-birth-service-mobile.html` | 390 | compact stepper, single column, sticky bottom action bar |
+| 4 Birth App Mobile | `frames/4-birth-service-mobile.html` | 390 | compact stepper, single column, bottom action bar (see Bottom action bar rule) |
 
 Extras: `index.html` launcher, `components/components.html` sheet, `states/` (`home-english`, `birth-submitted` required; optional states reuse `.is-active`, `.is-complete`, `.is-error`, `[data-theme="contrast"]`, `[data-text-scale="125"]`).
 
@@ -76,3 +79,51 @@ Stepper (switch/save/submit→confirmation) · address toggle · upload cycle ·
 ## Copy rules
 
 Bengali default (`<html lang="bn">`), natural government-service register, official terminology, Bengali numerals in Bengali mode, exact pinned strings from the challenge brief, no lorem, no stray English in Bengali mode. English is a complete counterpart in `js/app.js` (`data-i18n` → `[bn, en]`).
+
+## Bottom action bar rule (Frame 4)
+
+In the default captured state the mobile action bar is an in-flow element at the end of the form (no `position: fixed`, so it imports into Figma as normal Auto Layout). Sticky behavior is a progressive enhancement behind a class that is off in the frame capture, and it must never cover focused fields (use `scroll-padding-bottom`).
+
+## States
+
+Every flow and component must have a designed state, in both languages:
+
+| State | Rule |
+|---|---|
+| Empty | Say what belongs here and the one action to take. |
+| Loading | Skeleton or spinner with text; never a blank area; announce via `aria-live`. |
+| Error (field) | Icon + text under the field, says how to fix, in the active language. |
+| Error (page) | Plain explanation, retry action, helpline and grievance link. Never "something went wrong". |
+| Needs action | Amber badge + the exact fix button (e.g., "Attach hospital card"). |
+| Pending / Issued / Not found | Distinct icon, text, and color; never color alone. |
+| Offline / slow | Keep entered data, explain, offer retry. |
+| Disabled | Explain why nearby; do not rely on greyed-out alone. |
+
+## Tone by service
+
+- **Birth**: warm, encouraging, plain. Celebratory imagery is allowed on the birth path only.
+- **Death**: restrained, compassionate, factual. One short condolence line at the start of the flow, never repeated. No celebratory color, motif emphasis, promotion, or illustration beyond calm line-art.
+- **Correction / reprint / verify**: neutral and precise; state what is needed and how long it takes.
+- Polite standard Bengali (আপনি); no archaic (সাধু) phrasing; explain acronyms (NID, BRN, OTP) at first use.
+
+## Privacy and verification
+
+- The verify overlay (public) shows minimal data only: certificate status, name, date, issuing registrar office, issue date. Never parents' IDs, addresses, or full NID/BRN.
+- Mask IDs and phone numbers in confirmations and summaries (show last 3–4 digits). Never put IDs in URLs.
+- Any result shown in the prototype is labelled as sample data in README and in the demo-result copy.
+- A "report a suspected fake certificate" link appears next to verification results.
+- Fake-agent ("দালাল") warning and the official fee statement appear on the home page and the application page; fee figures come from the brief or official source only.
+
+## Sample data
+
+All identifiers and notices are fictional: certificate `১৯৯০০১২৩৪৫৬৭৮৯০১২`, application `২০২৬-জন্ম-০১২৮৪৭`, hotlines ৩৩৩ / ৯৯৯ / ১৬১৫২ (as supplied by the brief). Do not replace them with real-looking personal data.
+
+## Definition of done (per frame)
+
+- [ ] Uses only tokens; no raw hex outside `tokens.css`
+- [ ] Contrast verified for any new color pair; input borders use `--input-border`
+- [ ] Bengali and English both complete; no clipping at 125% text
+- [ ] Default state passes the Figma-import CSS rules (no fixed/backdrop-filter/clip-path/blend)
+- [ ] Keyboard and screen-reader pass; focus visible everywhere
+- [ ] All states in the States table designed where relevant
+- [ ] 1440px and 390px captured with no horizontal scroll
