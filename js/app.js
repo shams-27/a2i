@@ -10,8 +10,6 @@
     /* ---- Chrome / accessibility ---- */
     "a11y.skip": ["মূল কন্টেন্টে যান", "Skip to main content"],
     "a11y.open": ["অ্যাক্সেসিবিলিটি", "Accessibility"],
-    "gov.identity": ["গণপ্রজাতন্ত্রী বাংলাদেশ সরকার", "Government of Bangladesh"],
-    "gov.dept": ["জন্ম ও মৃত্যু নিবন্ধন অধিদপ্তর", "Birth & Death Registration"],
     "hot.label": ["হটলাইন", "Hotline"],
     "hot.333": ["৩৩৩", "333"],
     "hot.999": ["৯৯৯", "999"],
@@ -21,6 +19,7 @@
     "lang.changed": ["ভাষা পরিবর্তন হয়েছে", "Language changed"],
     "menu.toggle": ["মেনু খুলুন", "Open menu"],
     "menu.close": ["মেনু বন্ধ করুন", "Close menu"],
+    "help.region": ["হেল্পলাইন", "Helpline"],
     "nav.main": ["প্রধান নেভিগেশন", "Main navigation"],
     "nav.home": ["হোম", "Home"],
     "nav.services": ["সেবা", "Services"],
@@ -679,6 +678,24 @@
     }
   }
 
+  /* ---------- helpline widget ---------- */
+  function toggleHelpline(button) {
+    var panel = document.getElementById('helpline-panel');
+    if (!panel) return;
+    var willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
+
+  function closeHelpline() {
+    var panel = document.getElementById('helpline-panel');
+    var button = document.querySelector('[data-action="toggle-helpline"]');
+    if (panel && !panel.hidden) {
+      panel.hidden = true;
+      if (button) button.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   function selectTab(tab) {
     var tabs = document.querySelectorAll('[role="tab"]');
     for (var i = 0; i < tabs.length; i++) {
@@ -913,6 +930,8 @@
     var target = event.target;
     if (!target.closest) return;
 
+    if (!target.closest('.helpline')) closeHelpline();
+
     var langButton = target.closest('[data-lang]');
     if (langButton) { setLang(langButton.getAttribute('data-lang')); return; }
 
@@ -934,6 +953,9 @@
     switch (actionEl.getAttribute('data-action')) {
       case 'toggle-menu':
         toggleMenu(actionEl);
+        break;
+      case 'toggle-helpline':
+        toggleHelpline(actionEl);
         break;
       case 'open-status':
         closeMenu();
@@ -996,6 +1018,15 @@
   });
 
   document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var panel = document.getElementById('helpline-panel');
+    if (!panel || panel.hidden) return;
+    closeHelpline();
+    var button = document.querySelector('[data-action="toggle-helpline"]');
+    if (button) button.focus();
+  });
+
+  document.addEventListener('keydown', function (event) {
     var target = event.target;
     if (!target.closest) return;
     var tab = target.closest('[role="tab"]');
@@ -1025,6 +1056,13 @@
 
     loadSettings();
     applyLang();
+
+    /* Sticky bar is a runtime enhancement: the captured frame keeps it
+       in-flow (Figma Auto Layout), and only the 390 target gets sticky. */
+    var bar = document.querySelector('.action-bar');
+    if (bar && window.matchMedia('(max-width: 599px)').matches) {
+      bar.classList.add('is-sticky');
+    }
 
     var service = null;
     if (window.location.search) {

@@ -11,7 +11,7 @@ Design contract for the four frames. Build follows this file; `PRODUCT.md` holds
 | Token | Value | Use |
 |---|---|---|
 | `--green-700` | `#006A4E` | primary (flag green), buttons, brand |
-| `--green-800` | `#00553E` | hover/pressed, utility strip |
+| `--green-800` | `#00553E` | hover/pressed, footer accents |
 | `--green-900` | `#003E2D` | featured tile ground, deep accents |
 | `--green-100/50` | `#E3F1EC` / `#F1F8F5` | tinted icon badges, tonal surfaces |
 | `--red-600` | `#F42A41` | small highlights only — never errors, never text (4.0:1 on white fails) |
@@ -47,6 +47,8 @@ Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows car
 - **Tab / Tabpanel**: pill tabs with `role=tablist`, keyboard arrows.
 - **Overlay**: dialog with backdrop (fixed only when open; in-flow in `/states/`), focus trap, Esc, close button.
 - **Drawer**: accessibility panel, `aria-expanded` trigger, in-flow variant for states.
+- **Helpline widget**: hotlines ৩৩৩ / ৯৯৯ / ১৬১৫২ as a bottom-right disclosure (`aria-expanded`, Esc and outside-click close). In-flow above the footer in the captured frame, CSS `sticky` while scrolling (never `fixed`), `static` on application pages so it never covers a form field.
+- **Mobile menu**: flat single list where every row is a bordered box (same frame as the status/verify outline buttons; `আবেদন করুন` stays a filled box), each row led by a 20px inline-SVG icon at a shared left column (২০px, `currentColor`, `aria-hidden`) — nav links (হোম / সেবা / কাগজপত্র / বিজ্ঞপ্তি), status + verify, apply, then the globe + language toggle (the row box replaces its pill frame) and accessibility button. The hamburger button sits at the right edge of the mobile header (DOM order matches visual order). No identity block (the brand mark carries it in the header) and no helpline group (hotlines live in the helpline widget and footer). On desktop the language toggle and accessibility icon button sit in the header actions instead.
 - **Motif components** (`data-component="Motif/…"`): see below.
 
 ## Motif set and usage rules
@@ -65,7 +67,7 @@ If a motif competes with legibility, it is removed, not dimmed further.
 
 | Frame | File | Width | Notes |
 |---|---|---|---|
-| 1 Home Desktop | `frames/1-home-desktop.html` | 1440 | utility strip, header (3 actions), hero + chips, 6 tiles (varied), quick-guide tabs, notices, support footer |
+| 1 Home Desktop | `frames/1-home-desktop.html` | 1440 | header (brand, nav, accessibility, language), hero + chips, 6 tiles (varied), quick-guide tabs, notices, support footer |
 | 2 Home Mobile | `frames/2-home-mobile.html` | 390 | compact header + menu, action bar, stacked/2-col tiles, ≥48px targets |
 | 3 Birth App Desktop | `frames/3-birth-service-desktop.html` | 1440 | breadcrumb, 4-step stepper (default step 3), form, summary sidebar, help callout |
 | 4 Birth App Mobile | `frames/4-birth-service-mobile.html` | 390 | compact stepper, single column, bottom action bar (see Bottom action bar rule) |
