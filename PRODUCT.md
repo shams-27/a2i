@@ -31,7 +31,7 @@ Static site opened via `python3 -m http.server` or GitHub Pages; frames captured
 - Four required frames: home desktop/mobile, birth-registration inner page desktop/mobile. Plus launcher `index.html`, component sheet, and static `/states/` pages (`home-english`, `birth-submitted` required).
 - Bengali is the default language everywhere (`<html lang="bn">`); English only via the `বাংলা | EN` toggle. Bengali numerals in Bengali mode; Latin in English mode.
 - Auto-Layout-friendly CSS: flex/grid with explicit gaps, no absolute positioning (except tiny badges), no `backdrop-filter`/`mix-blend-mode`/`clip-path`/pseudo-element content/`position: fixed` in the four frames' default state.
-- Live text only (never text in images), inline SVG icons, no icon fonts, no emoji icons. Sole raster exception: the challenge-supplied official logos `bd-logo-bengali.png` / `bd-logo-english.png`, used for the brand mark, strip emblem and footer mark.
+- Live text only (never text in images), inline SVG icons, no icon fonts, no emoji icons. Sole raster exception: the challenge-supplied official logos `bd-logo-bengali.png` / `bd-logo-english.png`, used for the brand mark and footer mark.
 - Body ≥17px, line-height ≥1.65 for Bengali; touch targets ≥44px (mobile primary 48px).
 - No Figma MCP calls during the build. No lorem ipsum. No fake logos: the only logos are the official `bd-logo-*.png` files supplied with the brief.
 - Decided facts: exact UI strings and terminology are pinned by the brief (see `DESIGN_NOTES.md`); hotline numbers ৩৩৩ / ৯৯৯ / ১৬১৫২ supplied by the brief and listed as assumptions in README.

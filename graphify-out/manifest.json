@@ -1,8 +1,8 @@
 {
   "js/app.js": {
-    "mtime": 1796971826.842629,
-    "seen": 1796991363.7338567,
-    "ast_hash": "492a1e11d7c6866390127427cf58e599",
+    "mtime": 1797057004.2367356,
+    "seen": 1797057070.8052166,
+    "ast_hash": "f8e4c6d8cfb412ac6621f87fdaaa494f",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -12,21 +12,21 @@
     "semantic_hash": ""
   },
   "DESIGN_NOTES.md": {
-    "mtime": 1797016444.2506747,
-    "seen": 1797016805.896922,
-    "ast_hash": "f75fceb292622b978661617c91e1b0ae",
+    "mtime": 1797061059.869177,
+    "seen": 1797061186.6364965,
+    "ast_hash": "68d74698723757a8beba4d8febe897d4",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1797016450.189716,
-    "seen": 1797016805.8969235,
-    "ast_hash": "8c910fc95dbe59fbc2dbf0fd35f73920",
+    "mtime": 1797057116.5946395,
+    "seen": 1797057126.4480195,
+    "ast_hash": "6e982c4fca0e8ab01ac811ebf9f0c4cd",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797016457.7657688,
-    "seen": 1797016805.8969252,
-    "ast_hash": "1622a030d513ec4c04a0b34fd9a1fbe5",
+    "mtime": 1797061024.1566844,
+    "seen": 1797061186.6365216,
+    "ast_hash": "e14aea93ff283ec5aeea89cad81d9e5f",
     "semantic_hash": ""
   },
   "components/components.html": {
@@ -36,45 +36,45 @@
     "semantic_hash": ""
   },
   "frames/1-home-desktop.html": {
-    "mtime": 1796974896.5689557,
-    "seen": 1796991363.7338731,
-    "ast_hash": "2c59bf63eb33c05c826c09c3e7de9631",
+    "mtime": 1797061771.4480097,
+    "seen": 1797062012.0499885,
+    "ast_hash": "1424645616b06c489b54fc2ad2b69e5b",
     "semantic_hash": ""
   },
   "frames/2-home-mobile.html": {
-    "mtime": 1796974896.5692136,
-    "seen": 1796991363.7338743,
-    "ast_hash": "80579e5aa9659db9d47e4d72dae1fd73",
+    "mtime": 1797061771.4484823,
+    "seen": 1797062012.0499928,
+    "ast_hash": "7d1cfcfb25d1b3292614fbcd47a6a932",
     "semantic_hash": ""
   },
   "frames/3-birth-service-desktop.html": {
-    "mtime": 1796974896.5704427,
-    "seen": 1796991363.733876,
-    "ast_hash": "32a7d057ac8864a97dff8b09361bcab6",
+    "mtime": 1797061771.4489987,
+    "seen": 1797062012.0499954,
+    "ast_hash": "25e6097e8ccaf6b761e7d629eb2d6dea",
     "semantic_hash": ""
   },
   "frames/4-birth-service-mobile.html": {
-    "mtime": 1796974896.5711682,
-    "seen": 1796991363.7338772,
-    "ast_hash": "2eba174944de5dc8bc724111d37a583c",
+    "mtime": 1797061771.4495344,
+    "seen": 1797062012.0499976,
+    "ast_hash": "23177235a5e9cfbbb00633c6e7883211",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796970218.3947535,
-    "seen": 1796991363.7338789,
-    "ast_hash": "f6162f90e5d9b233472fe65c9a1b2a98",
+    "mtime": 1797057116.594856,
+    "seen": 1797057126.6212409,
+    "ast_hash": "4f3963f933258dbbd89cbce482dd36a0",
     "semantic_hash": ""
   },
   "states/birth-submitted.html": {
-    "mtime": 1796974896.5715153,
-    "seen": 1796991363.7338803,
-    "ast_hash": "e0d583e1b048ecae5655449ed2e7f5b3",
+    "mtime": 1797061771.4503038,
+    "seen": 1797062012.2485309,
+    "ast_hash": "5a34ad6dfe2b8e1fbffcf8c4bbd08b32",
     "semantic_hash": ""
   },
   "states/home-english.html": {
-    "mtime": 1796974896.572525,
-    "seen": 1796991363.7338817,
-    "ast_hash": "3eed2f7f54a848d704e2cbd4096aa1ec",
+    "mtime": 1797061771.4499803,
+    "seen": 1797062012.2485332,
+    "ast_hash": "a575b1c6ef3d86fd3d7a5bd33ca7c271",
     "semantic_hash": ""
   },
   "bd-logo-bengali.png": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   ".opencode/plugins/graphify-update.js": {
-    "mtime": 1797016736.4207144,
-    "seen": 1797016805.895302,
-    "ast_hash": "f3862e74ac545d698f308c3a8e0eb7e0",
+    "mtime": 1797052513.167334,
+    "seen": 1797052598.8018413,
+    "ast_hash": "2d2a51e0fbc391350d4dc3bdc43ef999",
     "semantic_hash": ""
   },
   "home/shams/Projects/a2i/.agents/skills/.antigravity-install-manifest.json": {
@@ -4088,7 +4088,7 @@
   "home/shams/Projects/a2i/.agents/skills/loki-mode/examples/todo-app-generated/backend/src/db/schema.sql": {
     "mtime": 1796992795.0048199,
     "seen": 1797016805.8963253,
-    "ast_hash": "3747ed96d8ef81b3807b7dcb66b6384b",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "home/shams/Projects/a2i/.agents/skills/loki-mode/examples/todo-app-generated/backend/src/index.ts": {

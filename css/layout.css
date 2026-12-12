@@ -29,93 +29,39 @@
   padding-inline: var(--gutter);
 }
 
-/* ---------- Government identity strip ---------- */
-.gov-strip {
-  background: var(--green-800);
-  color: var(--color-on-dark);
-  font-size: var(--text-sm);
-}
-
-.gov-strip__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-  padding-block: var(--space-2);
-  min-height: 48px;
-}
-
-.gov-strip__identity {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: 600;
-  flex: 1 1 auto;
-}
-
-.gov-strip__hotlines {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.gov-strip__tools {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.hotline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: var(--space-1) var(--space-3);
-  font-weight: 600;
-  color: var(--color-on-dark);
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: var(--radius-pill);
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-.hotline:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
+/* ---------- Language toggle (header + mobile menu) ---------- */
 .lang-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   padding: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
 }
 
 .lang-toggle__btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-on-dark);
+  color: var(--color-text);
   background: transparent;
   border: 0;
   border-radius: var(--radius-pill);
 }
 
-.lang-toggle__btn.is-active {
-  background: var(--color-on-dark);
-  color: var(--green-800);
+.lang-toggle__btn:hover {
+  background: var(--color-primary-tint);
+}
+
+.lang-toggle__btn.is-active,
+.lang-toggle__btn.is-active:hover {
+  background: var(--color-primary);
+  color: var(--white);
 }
 
 .lang-toggle__sep {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.strip-a11y {
-  color: var(--color-on-dark);
-  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--color-text-muted);
 }
 
 /* ---------- Header ---------- */
@@ -159,17 +105,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.gov-strip__emblem {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  padding: 3px;
-  box-sizing: border-box;
-  object-fit: contain;
-  background: var(--white);
-  border-radius: var(--radius-sm);
 }
 
 .brand__name {
@@ -221,7 +156,7 @@
 }
 
 /* Header CTAs: compact + single line; brand/nav absorb any squeeze.
-   Same size as .btn--sm so the strip's a11y button stays consistent. */
+   Same size as .btn--sm so the header's a11y icon button stays consistent. */
 .site-header__actions .btn {
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
@@ -257,24 +192,45 @@
 
 .mobile-menu .btn {
   justify-content: flex-start;
+  gap: var(--space-3);
+  padding-inline: var(--space-3);
 }
 
-.mobile-menu .lang-toggle {
-  align-self: flex-start;
-  border-color: var(--color-border);
+/* Language + accessibility share one box, same line. Wraps instead of
+   clipping when 125% text makes the row too wide; 12px padding + 2px border
+   lands the globe on the shared icon column. */
+.mobile-menu__utils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding-inline: var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
 }
 
-.mobile-menu .lang-toggle__btn {
-  color: var(--color-text);
+/* The box is the frame here; the pill and the button would double it */
+.mobile-menu__utils .lang-toggle {
+  border: 0;
+  padding: 0;
 }
 
-.mobile-menu .lang-toggle__btn.is-active {
-  background: var(--color-primary);
-  color: var(--white);
+/* Compact toggle so globe + toggle + label share one line in 298px */
+.mobile-menu__utils .lang-toggle__btn {
+  padding-inline: var(--space-2);
 }
 
-.mobile-menu .lang-toggle__sep {
-  color: var(--color-text-muted);
+.mobile-menu__utils .btn {
+  margin-left: auto;
+  padding-inline: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.mobile-menu__utils .btn:hover {
+  background: var(--color-primary-tint);
 }
 
 /* ---------- Hero ---------- */
@@ -836,20 +792,6 @@
   padding-inline: var(--space-4);
 }
 
-.frame--mobile .gov-strip__inner {
-  gap: var(--space-2) var(--space-3);
-}
-
-.frame--mobile .gov-strip__identity {
-  flex: 1 1 auto;
-  font-size: var(--text-sm);
-}
-
-.frame--mobile .gov-strip__hotlines {
-  order: 3;
-  width: 100%;
-}
-
 .frame--mobile .site-header__inner {
   min-height: 56px;
   gap: var(--space-2);
@@ -857,12 +799,7 @@
 
 .frame--mobile .site-header__menu {
   display: inline-flex;
-  order: -1;
-}
-
-/* Compact mobile chrome: strip tools live in the hamburger menu instead */
-.frame--mobile .gov-strip__tools {
-  display: none;
+  flex: none;
 }
 
 .frame--mobile .brand {
@@ -993,7 +930,7 @@
 }
 
 .frame--mobile .page-head__title-row h1 {
-  font-size: var(--text-h2);
+  font-size: 1.75rem; /* 28px — stays above the mobile section heading */
 }
 
 .frame--mobile .app-layout {
@@ -1018,18 +955,30 @@
   display: none; /* the sticky action bar carries mobile actions */
 }
 
-/* ---------- Sticky action bar (mobile application frame) ---------- */
+/* ---------- Sticky action bar (mobile application frame) ----------
+   DESIGN_NOTES: the captured frame keeps the bar in-flow at the end of
+   the form (Figma Auto Layout). Sticky is a progressive enhancement the
+   JS turns on at runtime via .is-sticky, so it never covers focused
+   fields (see scroll-padding-bottom below). */
 .action-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-3) var(--space-4) var(--space-4);
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
   box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.action-bar.is-sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
+
+html:has(.action-bar.is-sticky) {
+  scroll-padding-bottom: 140px;
 }
 
 .action-bar__row {
@@ -1041,7 +990,8 @@
   flex: 1;
 }
 
-.action-bar__row .btn:first-child {
+.action-bar__row .btn[data-action="back"] {
+  flex: 0 0 auto;
   white-space: nowrap;
   padding-inline: var(--space-3);
 }
