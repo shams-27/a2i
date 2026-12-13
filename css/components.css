@@ -193,6 +193,18 @@
   border-radius: var(--radius-md);
   background: var(--color-primary-tint);
   color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Glyph depth: one shared drop-shadow so icon artwork reads layered, not flat
+   (contrast theme swaps it for a crisp 1px edge — drop-shadow has no spread). */
+.tile__icon svg,
+.upload__icon svg,
+.result__icon svg,
+.confirm__icon svg,
+.doc-list__icon svg,
+.callout__icon svg {
+  filter: drop-shadow(var(--shadow-icon));
 }
 
 .tile__titles {
@@ -233,6 +245,7 @@
   gap: var(--space-2);
   font-weight: 600;
   color: var(--color-primary);
+  margin-top: auto; /* pin to the tile bottom so cues line up across a row */
 }
 
 .tile--featured {
@@ -264,20 +277,28 @@
   color: var(--color-on-dark-muted);
 }
 
+/* Wide tile = the standard tile's structure, just spanned over two grid
+   columns: icon + titles row, then desc, meta and cue full width, cue at the
+   bottom like every other tile. display: contents drops .tile__body into the
+   grid without changing markup (4 rows = head, desc, meta, cue). */
 .tile--wide {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-5);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  gap: var(--space-3);
 }
 .tile--wide .tile__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1;
-  min-width: 0;
+  display: contents;
 }
+.tile--wide .tile__icon,
+.tile--wide .tile__titles {
+  grid-row: 1;
+}
+.tile--wide .tile__desc,
+.tile--wide .tile__meta,
 .tile--wide .tile__cue {
-  flex: none;
+  grid-column: 1 / -1;
 }
 
 /* ---------- Pill / tag / badge ---------- */
@@ -567,6 +588,7 @@ textarea.field__control {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-5); /* detach from the step panel below (matches page-head's bottom rhythm) */
 }
 
 .step {
@@ -595,12 +617,13 @@ textarea.field__control {
   place-items: center;
   width: 32px;
   height: 32px;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 700;
   background: var(--color-surface-sunken);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
 }
 
 .step__label {
@@ -716,12 +739,15 @@ textarea.field__control {
 }
 
 /* ---------- Upload slot ---------- */
+/* Grid + display:contents on .upload__body lays the card out as
+   icon | name+hint | state pill, so the pill sits on the title line. */
 .upload {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  row-gap: var(--space-2);
-  gap: var(--space-3);
+  align-content: start; /* neighbour cards stretch this card; don't stretch the rows inside it */
+  row-gap: 2px;
+  column-gap: var(--space-3);
   width: 100%;
   min-height: 76px;
   padding: var(--space-4);
@@ -740,38 +766,50 @@ textarea.field__control {
 }
 
 .upload__icon {
-  flex: none;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start; /* top-aligned with the title line */
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
   color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
 }
 
 .upload__body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1 1 auto;
-  min-width: 0;
+  display: contents;
 }
 
 .upload__name {
+  grid-column: 2;
+  grid-row: 1;
   font-weight: 700;
   line-height: 1.5;
 }
 
 .upload__hint {
+  grid-column: 2;
+  grid-row: 2;
   font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--color-text-muted);
 }
 
 .upload__state {
-  flex: none;
-  margin-left: auto;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+  padding-inline: var(--space-1); /* keep the pill narrow so the title stays on one line */
+  gap: 4px;
+}
+
+.upload__state svg {
+  width: 14px;
+  height: 14px;
 }
 
 .upload.is-attached {
@@ -1070,6 +1108,7 @@ textarea.field__control {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
 }
 
 .result--progress .result__icon {

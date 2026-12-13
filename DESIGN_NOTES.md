@@ -19,11 +19,11 @@ Design contract for the four frames. Build follows this file; `PRODUCT.md` holds
 | `--ink-900/700/600` | `#0F172A` / `#1E293B` / `#475569` | text, secondary, muted |
 | `--line` | `#E2E8F0` | decorative borders and dividers only (1.2:1, not for inputs) |
 | `--input-border` | `#64748B` | input, select, checkbox, and upload-slot borders (≥3:1) |
-| `--canvas` / `--surface` | `#F7F8F5` / `#FFFFFF` | page ground / cards |
+| `--canvas` / `--surface` | `#FDFAF3` / `#FFFFFF` | cream page ground at 50% strength (50% `#FBF6E7` + 50% white) / cards — white only on cards, controls and chrome; full-width section bands (`.section--sheet`) run `--canvas`, so the cream ground carries the page |
 
 Semantic aliases (`--color-primary`, `--color-text`, `--color-border`, …) are what components consume; `[data-theme="contrast"]` overrides only the semantic layer (black text, `#000` borders, `#00563F` primary, tints become plain white). All text ≥4.5:1, large/UI ≥3:1. Status = icon + text + color, never color alone.
 
-Verified pairs: `#006A4E` on white 6.6:1 · on `#F7F8F5` 6.2:1 · on `#E3F1EC` 5.7:1 · white on `#006A4E` 6.6:1 · white on `#003E2D` 12.2:1 · `#475569` on `#F7F8F5` 7.1:1 · `#B45309` on white 5.0:1 · `#B45309` on `#FEF3E2` 4.6:1 (tight margin: do not lighten the amber or darken the tint). Re-check any new pair before use.
+Verified pairs: `#006A4E` on white 6.6:1 · on `#FDFAF3` 6.4:1 · on `#E3F1EC` 5.7:1 · white on `#006A4E` 6.6:1 · white on `#003E2D` 12.2:1 · `#475569` on `#FDFAF3` 7.3:1 · `#B45309` on white 5.0:1 · `#B45309` on `#FEF3E2` 4.6:1 (tight margin: do not lighten the amber or darken the tint). Re-check any new pair before use.
 
 ## Type
 
@@ -34,7 +34,7 @@ Verified pairs: `#006A4E` on white 6.6:1 · on `#F7F8F5` 6.2:1 · on `#E3F1EC` 5
 
 ## Spacing / shape / depth
 
-Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows carry offset + soft blur (`0 1px 3px`, `0 8px 24px`), no hard offset blocks. Focus ring: `3px solid #0F172A` with `2px` offset (4px + `#000` in strong-focus/contrast mode).
+Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows carry offset + soft blur (`0 1px 3px`, `0 8px 24px`), no hard offset blocks. Icon badges (`.tile__icon`, `.upload__icon`, `.result__icon`, `.confirm__icon`, `.step__index`) sit on `--shadow-sm`, and their SVG glyphs carry `--shadow-icon` (`0 1px 2px rgba(15,23,42,.2)`, applied as `filter: drop-shadow`) so icons read layered; contrast mode replaces both with crisp 1px black edges. Focus ring: `3px solid #0F172A` with `2px` offset (4px + `#000` in strong-focus/contrast mode).
 
 ## Components (css/components.css)
 
@@ -48,7 +48,7 @@ Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows car
 - **Overlay**: dialog with backdrop (fixed only when open; in-flow in `/states/`), focus trap, Esc, close button.
 - **Drawer**: accessibility panel, `aria-expanded` trigger, in-flow variant for states.
 - **Helpline widget**: hotlines ৩৩৩ / ৯৯৯ / ১৬১৫২ as a bottom-right disclosure (`aria-expanded`, Esc and outside-click close). In-flow above the footer in the captured frame, CSS `sticky` while scrolling (never `fixed`), `static` on application pages so it never covers a form field.
-- **Mobile menu**: flat single list where every row is a bordered box (same frame as the status/verify outline buttons; `আবেদন করুন` stays a filled box), each row led by a 20px inline-SVG icon at a shared left column (২০px, `currentColor`, `aria-hidden`) — nav links (হোম / সেবা / কাগজপত্র / বিজ্ঞপ্তি), status + verify, apply, then the globe + language toggle and accessibility button share **one** row box (toggle left, a11y button flush right with a transparent border; the box wraps at 125% text instead of clipping). The hamburger button sits at the right edge of the mobile header (DOM order matches visual order). No identity block (the brand mark carries it in the header) and no helpline group (hotlines live in the helpline widget and footer). On desktop the language toggle and accessibility icon button sit in the header actions instead.
+- **Mobile menu**: flat single list where every row is a bordered box (same frame as the status/verify outline buttons; `আবেদন করুন` stays a filled box), each row led by a 20px inline-SVG icon at a shared left column (২০px, `currentColor`, `aria-hidden`) — nav links (হোম / সেবা / কাগজপত্র / বিজ্ঞপ্তি), status + verify, apply — each row its own box — then the globe sits inside the language-toggle group, so the toggle gets its own 2px `--color-border-strong` box and the accessibility button its own outline box on the same row (the row wraps at 125% text instead of clipping). The hamburger button sits at the right edge of the mobile header (DOM order matches visual order). No identity block (the brand mark carries it in the header) and no helpline group (hotlines live in the helpline widget and footer). On desktop the language toggle and accessibility icon button sit in the header actions instead.
 - **Motif components** (`data-component="Motif/…"`): see below.
 
 ## Motif set and usage rules

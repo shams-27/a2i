@@ -9,7 +9,7 @@
   var I18N = {
     /* ---- Chrome / accessibility ---- */
     "a11y.skip": ["মূল কন্টেন্টে যান", "Skip to main content"],
-    "a11y.open": ["অ্যাক্সেসিবিলিটি", "Accessibility"],
+    "a11y.textSize": ["লেখার আকার", "Text size"],
     "hot.label": ["হটলাইন", "Hotline"],
     "hot.333": ["৩৩৩", "333"],
     "hot.999": ["৯৯৯", "999"],
@@ -25,8 +25,8 @@
     "nav.services": ["সেবা", "Services"],
     "nav.guide": ["কাগজপত্র", "Documents"],
     "nav.notices": ["বিজ্ঞপ্তি", "Notices"],
-    "nav.status": ["আবেদনের অবস্থা", "Application status"],
-    "nav.verify": ["সনদ যাচাই", "Verify certificate"],
+    "nav.status": ["আবেদনের অবস্থা", "Status"],
+    "nav.verify": ["সনদ যাচাই", "Verify"],
     "nav.apply": ["আবেদন করুন", "Apply now"],
     "brand.name": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা", "BDRIS"],
     "brand.tag": ["অনলাইন সেবা", "Online service"],
@@ -41,7 +41,7 @@
     "lookup.go": ["খুঁজুন", "Search"],
     "lookup.hint": ["নম্বরটি সনদের নিচে বা আবেদনের রসিদে পাওয়া যাবে।", "The number is printed at the bottom of the certificate or on the application receipt."],
     "lookup.err": ["১৭ সংখ্যার নম্বর লিখুন — বাংলা ও ইংরেজি দুই ধরনের সংখ্যাই চলবে।", "Enter a 17-digit number — Bengali and English digits both work."],
-    "chip.birth": ["জন্ম নিবন্ধন আবেদন", "Birth registration application"],
+    "chip.birth": ["জন্ম নিবন্ধন আবেদন", "Birth registration"],
     "chip.death": ["মৃত্যু নিবন্ধন", "Death registration"],
     "chip.verify": ["সনদ যাচাই", "Verify certificate"],
     "chip.status": ["আবেদনের অবস্থা", "Application status"],
@@ -55,15 +55,15 @@
     "tile.birth.sub": ["নবজাতকের নিবন্ধন", "Newborn registration"],
     "tile.birth.badge": ["জনপ্রিয়", "Popular"],
     "tile.birth.desc": ["জন্মের ৪৫ দিনের মধ্যে আবেদন করুন। অভিভাবকের পরিচয়পত্র ও হাসপাতালের প্রমাণপত্র যুক্ত করলেই হবে।",
-      "Apply within 45 days of birth — the guardian's ID and the hospital record are enough."],
+      "Apply within 45 days of birth — the guardian's NID and the hospital record are enough."],
     "tile.birth.meta1": ["৪ ধাপ", "4 steps"],
     "tile.birth.meta2": ["৭ কর্মদিবস", "7 working days"],
     "tile.birth.meta3": ["বিনামূল্যে", "Free"],
     "tile.cta": ["আবেদন শুরু করুন", "Start application"],
-    "tile.death.title": ["মৃত্যু নিবন্ধন", "Death registration"],
+    "tile.death.title": ["মৃত্যু নিবন্ধন", "Record a death"],
     "tile.death.sub": ["মৃত্যুর নিবন্ধন", "Recording a death"],
     "tile.death.desc": ["মৃত্যুর তারিখ থেকে ১ বছরের মধ্যে নিবন্ধন করা যায়। মৃত্যুপ্রমাণপত্র ও পরিচয়পত্র প্রয়োজন।",
-      "A death can be registered within one year. A death certificate and an ID are required."],
+      "A death can be registered within one year. A death certificate and an NID are required."],
     "tile.detail": ["বিস্তারিত দেখুন", "View details"],
     "tile.correction.title": ["সংশোধন", "Correction"],
     "tile.correction.sub": ["ভুল তথ্য সংশোধন", "Fix wrong details"],
@@ -80,7 +80,7 @@
     "tile.verify.desc": ["১৭ সংখ্যার সনদনম্বর লিখে সনদটি আসল কি না তা যাচাই করুন।",
       "Enter the 17-digit number to check whether the certificate is genuine."],
     "tile.check": ["এখনই যাচাই করুন", "Verify now"],
-    "tile.status.title": ["আবেদনের অবস্থা", "Application status"],
+    "tile.status.title": ["আবেদনের অবস্থা", "Status"],
     "tile.status.sub": ["কোন ধাপে আছে", "Which step it is at"],
     "tile.status.desc": ["আবেদনের নম্বর দিয়ে দেখুন আপনার আবেদনটি যাচাই হয়েছে না এখনো অপেক্ষমাণ।",
       "Enter the application number to see whether it is verified or still pending."],
@@ -96,17 +96,17 @@
     "qg.tab3": ["প্রাপ্তবয়স্ক (১৮+)", "Adult (18+)"],
     "qg.c1.d1": ["হাসপাতাল বা ক্লিনিকের জন্মপ্রমাণপত্র", "Birth record from the hospital or clinic"],
     "qg.c1.n1": ["মূল কপি ও ফটোকপি — দুটোই", "Original and photocopy — both"],
-    "qg.c1.d2": ["মায়ের জাতীয় পরিচয়পত্রের কপি", "Copy of the mother's national ID"],
+    "qg.c1.d2": ["মায়ের জাতীয় পরিচয়পত্রের কপি", "Copy of the mother's NID"],
     "qg.c1.n2": ["সংখ্যা ও ঠিকানা পরিষ্কার দৃশ্যমান হতে হবে", "Number and address must be clearly visible"],
-    "qg.c1.d3": ["বাবার জাতীয় পরিচয়পত্রের কপি", "Copy of the father's national ID"],
+    "qg.c1.d3": ["বাবার জাতীয় পরিচয়পত্রের কপি", "Copy of the father's NID"],
     "qg.c1.n3": ["NID না থাকলে ভোটার তালিকার কপি চলবে", "Without an NID, a voter roll copy works"],
     "qg.c1.d4": ["বর্তমান ঠিকানার প্রমাণ", "Proof of current address"],
     "qg.c1.n4": ["ইউটিলিটি বিল বা স্থানীয় কাউন্সিলের সনদ", "Utility bill or local council certificate"],
     "qg.c2.d1": ["জন্ম নিবন্ধনের পুরোনো সনদ", "Earlier birth certificate"],
     "qg.c2.n1": ["হারালে পুনঃমুদ্রণের আবেদন করুন", "If lost, apply for a reprint"],
-    "qg.c2.d2": ["অভিভাবকের পরিচয়পত্র", "Guardian's ID"],
+    "qg.c2.d2": ["অভিভাবকের পরিচয়পত্র", "Guardian's NID"],
     "qg.c2.n2": ["মা বা বাবার যেকোনো একটি", "Either the mother's or the father's"],
-    "qg.c2.d3": ["স্কুলের ভর্তির সনদ বা জাতীয় পরিচয়পত্র", "School admission record or national ID"],
+    "qg.c2.d3": ["স্কুলের ভর্তির সনদ বা জাতীয় পরিচয়পত্র", "School admission record or NID"],
     "qg.c2.n3": ["শিক্ষার্থী পরিচয় প্রমাণের জন্য", "As proof of student identity"],
     "qg.c3.d1": ["জাতীয় পরিচয়পত্র (NID)", "National ID (NID)"],
     "qg.c3.n1": ["স্মার্ট কার্ড বা অনলাইন কপি — যেকোনোটি", "Smart card or online copy — either"],
@@ -174,10 +174,14 @@
     "f3.overview": ["চারটি ধাপে আবেদন সম্পন্ন হবে। যেকোনো ধাপে থেমে থাকুন — দেওয়া তথ্য স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।",
       "The application runs in four steps. Stop anywhere — what you entered is saved automatically."],
     "step.aria": ["আবেদনের ধাপ", "Application steps"],
-    "step.1": ["১ যোগ্যতা ও ধরন", "1 Eligibility & type"],
-    "step.2": ["২ শিশুর তথ্য", "2 Child details"],
-    "step.3": ["৩ কাগজপত্র", "3 Documents"],
-    "step.4": ["৪ যাচাই ও দাখিল", "4 Review & submit"],
+    "step.1": ["যোগ্যতা ও ধরন", "Eligibility & type"],
+    "step.2": ["শিশুর তথ্য", "Child details"],
+    "step.3": ["কাগজপত্র", "Documents"],
+    "step.4": ["যাচাই ও দাখিল", "Review & submit"],
+    "step.n1": ["১", "1"],
+    "step.n2": ["২", "2"],
+    "step.n3": ["৩", "3"],
+    "step.n4": ["৪", "4"],
     "step.changed": ["ধাপ পরিবর্তন হয়েছে", "Step changed"],
 
     /* ---- Application: step 1 ---- */
@@ -223,11 +227,11 @@
     "s2.v7": ["ঢাকা মেডিকেল কলেজ হাসপাতাল", "Dhaka Medical College Hospital"],
     "s2.f8": ["মায়ের পূর্ণ নাম", "Mother's full name"],
     "s2.v8": ["সুমাইয়া রহমান", "Sumaiya Rahman"],
-    "s2.f9": ["মায়ের জাতীয় পরিচয়পত্র নম্বর", "Mother's national ID number"],
+    "s2.f9": ["মায়ের জাতীয় পরিচয়পত্র নম্বর", "Mother's NID number"],
     "s2.v9": ["১৯৮৭১২৩৪৫৬৭৮৯০১২", "1987123456789012"],
     "s2.f10": ["বাবার পূর্ণ নাম", "Father's full name"],
     "s2.v10": ["মোঃ হাসান আলী", "Md. Hasan Ali"],
-    "s2.f11": ["বাবার জাতীয় পরিচয়পত্র নম্বর", "Father's national ID number"],
+    "s2.f11": ["বাবার জাতীয় পরিচয়পত্র নম্বর", "Father's NID number"],
     "s2.v11": ["১৯৮৫১২৩৪৫৬৭৮৯০১২", "1985123456789012"],
     "s2.g1": ["পুরুষ", "Male"],
     "s2.g2": ["নারী", "Female"],
@@ -242,9 +246,9 @@
     "s3.docsLegend": ["সংযুক্তি", "Attachments"],
     "s3.u1": ["জন্মপ্রমাণপত্র", "Birth record"],
     "s3.u1h": ["hospital-birth-certificate.pdf", "hospital-birth-certificate.pdf"],
-    "s3.u2": ["মায়ের পরিচয়পত্র", "Mother's ID"],
+    "s3.u2": ["মায়ের পরিচয়পত্র", "Mother's NID"],
     "s3.u2h": ["mother-nid.jpg", "mother-nid.jpg"],
-    "s3.u3": ["বাবার পরিচয়পত্র", "Father's ID"],
+    "s3.u3": ["বাবার পরিচয়পত্র", "Father's NID"],
     "s3.u3h": ["PDF বা JPG, ২ এমবি পর্যন্ত", "PDF or JPG, up to 2 MB"],
     "s3.u4": ["ঠিকানার প্রমাণ", "Address proof"],
     "s3.u4h": ["ইউটিলিটি বিল বা স্থানীয় সনদ", "Utility bill or local certificate"],
@@ -368,33 +372,27 @@
     "svc.death.timing": ["মৃত্যুর ১ বছরের মধ্যে আবেদন করুন, নাহলে উপজেলা কর্মকর্তার অনুমোদন লাগবে।",
       "Apply within one year of death; afterwards the upazila officer's approval is required."],
     "svc.death.d1": ["হাসপাতাল বা চিকিৎসকের মৃত্যুপ্রমাণপত্র", "Death certificate from the hospital or doctor"],
-    "svc.death.d2": ["মৃতের জাতীয় পরিচয়পত্রের কপি", "Copy of the deceased's national ID"],
-    "svc.death.d3": ["আবেদনকারীর পরিচয়পত্র ও সম্পর্কের প্রমাণ", "Applicant's ID and proof of relationship"],
+    "svc.death.d2": ["মৃতের জাতীয় পরিচয়পত্রের কপি", "Copy of the deceased's NID"],
+    "svc.death.d3": ["আবেদনকারীর পরিচয়পত্র ও সম্পর্কের প্রমাণ", "Applicant's NID and proof of relationship"],
     "svc.correction.title": ["সংশোধন", "Correction"],
     "svc.correction.lead": ["সনদের ভুল তথ্য মূল কাগজপত্র দিয়ে ঠিক করা যায়।", "Errors on a certificate can be fixed with the original documents."],
     "svc.correction.timing": ["আবেদনের ১০ কর্মদিবসের মধ্যে সংশোধিত সনদ দেওয়া হয়।", "The corrected certificate is issued within 10 working days."],
     "svc.correction.d1": ["সনদের মূল কপি", "Original certificate"],
     "svc.correction.d2": ["সঠিক তথ্যের প্রমাণ কাগজ", "Document proving the correct detail"],
-    "svc.correction.d3": ["আবেদনকারীর পরিচয়পত্র", "Applicant's ID"],
+    "svc.correction.d3": ["আবেদনকারীর পরিচয়পত্র", "Applicant's NID"],
     "svc.reprint.title": ["পুনঃমুদ্রণ", "Reprint"],
     "svc.reprint.lead": ["হারানো বা নষ্ট সনদের অনুলিপি অনলাইনেই পাওয়া যায়।", "A lost or damaged certificate can be copied online."],
     "svc.reprint.timing": ["আবেদনের ৩ কর্মদিবসের মধ্যে ডাউনলোড লিংক পাওয়া যাবে।", "The download link arrives within 3 working days."],
     "svc.reprint.d1": ["পুরোনো নিবন্ধন নম্বর", "Old registration number"],
-    "svc.reprint.d2": ["আবেদনকারীর পরিচয়পত্র", "Applicant's ID"],
+    "svc.reprint.d2": ["আবেদনকারীর পরিচয়পত্র", "Applicant's NID"],
     "svc.reprint.d3": ["হারানোর তথ্য (প্রযোজ্য ক্ষেত্রে)", "Loss report detail (if applicable)"],
 
-    /* ---- Accessibility drawer ---- */
-    "drawer.title": ["অ্যাক্সেসিবিলিটি সেটিংস", "Accessibility settings"],
-    "drawer.contrast": ["কনট্রাস্ট", "Contrast"],
-    "drawer.normal": ["স্বাভাবিক", "Normal"],
-    "drawer.high": ["উচ্চ কনট্রাস্ট", "High contrast"],
-    "drawer.textSize": ["লেখার আকার", "Text size"],
-    "drawer.motion": ["অ্যানিমেশন", "Animation"],
-    "drawer.motionFull": ["চালু", "On"],
-    "drawer.motionReduced": ["কম গতি", "Reduced"],
-    "drawer.focus": ["ফোকাস রিং", "Focus ring"],
-    "drawer.strong": ["শক্তিশালী", "Strong"],
-    "drawer.reset": ["সব সেটিং রিসেট করুন", "Reset all settings"]
+    "page.home": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — হোম", "Birth & Death Registration Information System — Home"],
+    "page.homeMobile": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — হোম (মোবাইল)", "Birth & Death Registration Information System — Home (mobile)"],
+    "page.apply": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — জন্ম নিবন্ধন আবেদন", "Birth & Death Registration Information System — Birth registration application"],
+    "page.applyMobile": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — জন্ম নিবন্ধন আবেদন (মোবাইল)", "Birth & Death Registration Information System — Birth registration application (mobile)"],
+    "page.submitted": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — আবেদন দাখিল", "Birth & Death Registration Information System — Application submitted"],
+    "page.englishHome": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — হোম (ইংরেজি)", "Birth & Death Registration Information System — Home (English)"]
   };
 
   /* ---------- helpers ---------- */
@@ -808,8 +806,10 @@
 
     var buttons = document.querySelectorAll('[data-setting="' + name + '"]');
     for (var i = 0; i < buttons.length; i++) {
+      var option = buttons[i].getAttribute('data-value');
+      // a button without data-value is a toggle: pressed while the setting is off its default
       buttons[i].setAttribute('aria-pressed',
-        buttons[i].getAttribute('data-value') === value ? 'true' : 'false');
+        (option === null ? value !== SETTING_DEFAULTS[name] : option === value) ? 'true' : 'false');
     }
     if (persist !== false) store('bdris.' + name, value);
   }
@@ -819,11 +819,6 @@
       var saved = load('bdris.' + name);
       if (saved) applySetting(name, saved, false);
     }
-  }
-
-  function resetSettings() {
-    for (var name in SETTING_ATTRS) applySetting(name, SETTING_DEFAULTS[name]);
-    announce(t('drawer.reset'));
   }
 
   /* ---------- lookups ---------- */
@@ -945,7 +940,19 @@
     if (upload) { toggleUpload(upload); return; }
 
     var setting = target.closest('[data-setting]');
-    if (setting) { applySetting(setting.getAttribute('data-setting'), setting.getAttribute('data-value')); return; }
+    if (setting) {
+      var settingName = setting.getAttribute('data-setting');
+      var settingValue = setting.getAttribute('data-value');
+      if (settingValue === null) {
+        // toggle button: flip between the default and data-value-on
+        var current = html.getAttribute(SETTING_ATTRS[settingName]) || SETTING_DEFAULTS[settingName];
+        settingValue = current === SETTING_DEFAULTS[settingName]
+          ? setting.getAttribute('data-value-on')
+          : SETTING_DEFAULTS[settingName];
+      }
+      if (settingValue) applySetting(settingName, settingValue);
+      return;
+    }
 
     var actionEl = target.closest('[data-action]');
     if (!actionEl) return;
@@ -965,17 +972,12 @@
         closeMenu();
         openLayerEl(document.getElementById('overlay-verify'));
         break;
-      case 'open-drawer':
-        closeMenu();
-        openLayerEl(document.getElementById('a11y-drawer'));
-        break;
       case 'open-service':
         closeMenu();
         setService(actionEl.getAttribute('data-service') || 'death');
         openLayerEl(document.getElementById('overlay-service'));
         break;
       case 'close-overlay':
-      case 'close-drawer':
         closeLayer();
         break;
       case 'back':
@@ -989,9 +991,6 @@
         break;
       case 'print':
         window.print();
-        break;
-      case 'reset-a11y':
-        resetSettings();
         break;
     }
   });
