@@ -36,7 +36,7 @@
   --slate-900: #0f172a;
 
   --white: #ffffff;
-  --canvas: #f7f8f5;
+  --canvas: #fdfaf3; /* cream ground at 50% strength (50% #FBF6E7 + 50% white) */
 
   /* ---- Semantic: brand & accents ---- */
   --color-primary: var(--green-700);
@@ -127,6 +127,7 @@
   --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.1), 0 4px 8px rgba(15, 23, 42, 0.05);
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -18px rgba(15, 23, 42, 0.18);
   --shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 26px 52px -20px rgba(15, 23, 42, 0.24);
+  --shadow-icon: 0 1px 2px rgba(15, 23, 42, 0.2); /* SVG glyph drop-shadow (filter) */
 
   /* ---- Focus ring ---- */
   --focus-width: 3px;
@@ -190,6 +191,7 @@
   --shadow-lg: 0 0 0 2px #000000;
   --shadow-card: 0 0 0 1px #000000;
   --shadow-card-hover: 0 0 0 2px #000000;
+  --shadow-icon: 0 1px 0 #000000; /* drop-shadow has no spread — crisp edge instead of blur */
 }
 
 /* ---- Strong focus mode ---- */

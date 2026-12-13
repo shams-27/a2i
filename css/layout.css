@@ -179,7 +179,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4) var(--gutter) var(--space-5);
+  /* space-4, not gutter: matches the mobile container so the 2-col boxes
+     are wide enough for "আবেদনের অবস্থা" to stay on one line at 17px. */
+  padding: var(--space-4) var(--space-4) var(--space-5);
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
@@ -196,41 +198,43 @@
   padding-inline: var(--space-3);
 }
 
-/* Language + accessibility share one box, same line. Wraps instead of
-   clipping when 125% text makes the row too wide; 12px padding + 2px border
-   lands the globe on the shared icon column. */
+/* Six menu options as a 2×3 grid; each option keeps its own outline box.
+   Labels may wrap to two lines at 125% text — boxes grow, never clip. */
+.mobile-menu__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.mobile-menu__links .btn {
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+/* Language and accessibility each carry their own box on one line. Wraps
+   instead of clipping when 125% text makes the row too wide. */
 .mobile-menu__utils {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  min-height: 52px;
+}
+
+/* The globe rides inside the language box */
+.mobile-menu__utils .lang-toggle {
+  gap: var(--space-2);
   padding-inline: var(--space-3);
-  background: var(--color-surface);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-md);
 }
 
-/* The box is the frame here; the pill and the button would double it */
-.mobile-menu__utils .lang-toggle {
-  border: 0;
-  padding: 0;
-}
-
-/* Compact toggle so globe + toggle + label share one line in 298px */
+/* Compact toggle so globe + toggle + label stay on one line */
 .mobile-menu__utils .lang-toggle__btn {
   padding-inline: var(--space-2);
 }
 
 .mobile-menu__utils .btn {
   margin-left: auto;
-  padding-inline: 0;
-  border-color: transparent;
-  background: transparent;
-}
-
-.mobile-menu__utils .btn:hover {
-  background: var(--color-primary-tint);
 }
 
 /* ---------- Hero ---------- */
@@ -350,8 +354,10 @@
   padding-block: var(--space-8);
 }
 
+/* A sheet band is ground, not a card: it runs the page colour through so the
+   white stays on the cards sitting inside it (DESIGN_NOTES: canvas = ground). */
 .section--sheet {
-  background: var(--color-surface);
+  background: var(--color-canvas);
   border-block: 1px solid var(--color-border);
 }
 
@@ -875,6 +881,7 @@
 
 .frame--mobile .chip {
   justify-content: center;
+  width: 100%; /* fill the grid cell — inline-flex chips otherwise hug their label */
   min-height: 48px;
   padding-inline: var(--space-3);
   text-align: center;
@@ -898,12 +905,6 @@
   padding: var(--space-4);
 }
 
-.frame--mobile .tile--wide {
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-3);
-}
-
 .frame--mobile .quick-guide__grid {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -925,6 +926,10 @@
   padding-block: var(--space-5) var(--space-4);
 }
 
+.frame--mobile .stepper {
+  margin-bottom: var(--space-4); /* mobile rhythm: matches page-head's bottom padding */
+}
+
 .frame--mobile .page-head__title-row {
   gap: var(--space-3);
 }
@@ -942,6 +947,18 @@
 
 .frame--mobile .step-panel {
   padding: var(--space-5);
+}
+
+/* Tighter upload card on mobile keeps long Bengali titles on one line
+   beside the status pill (measured worst deficit: 38px at 390px). */
+.frame--mobile .upload {
+  padding: var(--space-3);
+  column-gap: var(--space-2);
+}
+
+.frame--mobile .upload__icon {
+  width: 32px;
+  height: 32px;
 }
 
 .frame--mobile .form-grid,
@@ -1034,6 +1051,7 @@ html:has(.action-bar.is-sticky) {
   background: var(--color-surface);
   color: var(--color-done-fg);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
 }
 
 .confirm__title {

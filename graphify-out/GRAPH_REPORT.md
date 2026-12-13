@@ -1,17 +1,17 @@
-# Graph Report - a2i  (2026-12-12)
+# Graph Report - a2i  (2026-12-13)
 
 ## Corpus Check
-- 5417 files · ~5,514,614 words
+- 5417 files · ~5,516,448 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 865 file(s) not represented in the graph (top: .patch 649, .xsd 78, .ttf 54)
 
 ## Summary
-- 84533 nodes · 89860 edges · 6429 communities (5525 shown, 904 thin omitted)
+- 84532 nodes · 89856 edges · 6427 communities (5529 shown, 898 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 673 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1a766c4a`
+- Built from commit: `1ff0cfb3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - DESIGN_NOTES — BDRIS citizen portal (a2i UI Design Challenge)
 - CrossFrame v5 Section Digest Index
 - BDRIS — জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা
-- argparse
+- os
 - Project rules
 - typing
 - json
@@ -29,7 +29,7 @@
 - re
 - torch
 - datetime
-- sys
+- json
 - inventory.py
 - sync_to_notion.py
 - pathlib
@@ -56,7 +56,7 @@
 - lib/render-report.mjs
 - Antigravity Skill Bundles
 - install_skill.py
-- health_check.py
+- run_audit.py
 - route-normalize.mjs
 - bigquery/collect_lineage.py
 - Web Scraper
@@ -69,7 +69,7 @@
 - Auri - Core Product Skill
 - docs/README.md
 - sanitizers/index.mjs
-- collections.md
+- stability-ai/scripts/generate.py
 - Advanced options
 - support-topics.mjs
 - extract-claims.mjs
@@ -160,7 +160,7 @@
 - Transcription Tools Comparison
 - @azure/storage-blob (TypeScript/JavaScript)
 - CRED-OMEGA: Security Engine for All API Keys (Enterprise)
-- None
+- Generative Media Guide
 - Installation & Setup
 - Skill: Instagram Integration
 - Kubernetes Service Specification Reference
@@ -236,7 +236,7 @@
 - SwiftUI View Structure Reference
 - Telegram Bot Builder
 - Three.js Shaders
-- edgar.py
+- instagram/scripts/serve_api.py
 - Alternatives Pages
 - REST API Best Practices
 - function_app.py
@@ -626,13 +626,13 @@
 - Monte Carlo Monitoring Advisor Skill
 - Workflow 1: Investigation
 - Node.js Backend Patterns
-- hugging-face-model-trainer/scripts/dataset_inspector.py
+- time.md
 - 职业健康分析技能
 - Offer Formats by Business Type
 - AI-Powered Code Review Specialist
 - PRODUCT DESIGN — Nivel Apple
 - Few-Shot Learning Guide
-- install_single
+- evaluation.py
 - Supported parameters
 - reference-builder/SKILL.md
 - Numerical precision & training stability — make it RUN, then stop it diverging
@@ -735,7 +735,7 @@
 - 睡眠分析器技能
 - Super Code Skill
 - macOS Views & Components Reference
-- fanin_for
+- main
 - Local Development Setup for Temporal Python Testing
 - Transformers.js - Machine Learning for JavaScript
 - tRPC Full-Stack
@@ -790,7 +790,7 @@
 - ITIL Expert (ITIL 4 & 5)
 - KPI Dashboard Design
 - landing_page_scaffolder.py
-- sync_to_notion.py
+- scan_registry.py
 - LinkedIn Profile Optimizer & Authority Builder
 - App.tsx
 - Makepad Packaging & Deployment
@@ -917,7 +917,7 @@
 - Capabilities
 - Capabilities
 - Deprecation and Migration
-- XMLEditor
+- Standard options
 - During the session
 - Entity Framework Core Best Practices
 - EarLLM One — Build & Maintain
@@ -971,7 +971,7 @@
 - Capabilities
 - upstash-qstash/SKILL.md
 - Workflow Instructions
-- serve.py
+- sys
 - 2slides Presentation Generation
 - Google Tag Manager Implementation Reference
 - Pre-Implementation Review
@@ -1729,7 +1729,7 @@
 - Instagram Automation via Rube MCP
 - Decision Frameworks — Inventory Demand Planning
 - Jira Automation via Rube MCP
-- normalize.py
+- serve.py
 - Linear Automation via Rube MCP
 - LinkedIn Automation via Rube MCP
 - Instructions
@@ -1781,7 +1781,7 @@
 - Supabase
 - macOS Scenes Reference
 - Instruments Trace Analysis
-- analyze_trace.py
+- analyze
 - TanStack Query Expert
 - Threat Mitigation Mapping
 - TikTok Automation via Rube MCP
@@ -1893,7 +1893,7 @@
 - Rayden UI Design Skill
 - Advanced options
 - iCloud Drive
-- Configuration
+- finepdfs-stats.py
 - Sections
 - Quick Reference
 - Data Query Commands
@@ -1901,10 +1901,10 @@
 - Lead Scoring Models
 - Schema Markup Generator Skill
 - architecture_diagram_generator.py
-- Leiloeiro
+- Configuration
 - project_architect.py
 - frontend_scaffolder.py
-- code_quality_analyzer.py
+- dependency_analyzer.py
 - fullstack_scaffolder.py
 - project_scaffolder.py
 - SEO-AEO Content Cluster
@@ -1946,7 +1946,7 @@
 - youtube-full — YouTube transcript, search, channels & playlists via TranscriptAPI
 - Main Workflow
 - scripts/deep-dive.mjs
-- ._validate_single_file_xsd
+- instagram/scripts/export.py
 - 007/scripts/config.py
 - Advanced Active Directory Attacks Reference
 - Generative AI Tools for Ad Creative
@@ -1975,7 +1975,7 @@
 - community-building
 - Competitor Profiling
 - computer-use-agents/SKILL.md
-- context_snapshot.py
+- docx-official/ooxml/scripts/unpack.py
 - copywriting-psychologist/SKILL.md
 - Templates
 - 完整性检查
@@ -2029,7 +2029,7 @@
 - idea-os
 - identity-mirror/SKILL.md
 - A Psicologia De Ilya
-- ._validate_single_file_xsd
+- lib/budget-summary.mjs
 - jobs-to-be-done-analyst/SKILL.md
 - JUnit 5 Testing Skill
 - LaTeX Paper Conversion
@@ -2053,7 +2053,7 @@
 - open-source-marketing
 - pitch-psychologist/SKILL.md
 - Scripting and Control Flow
-- shutil
+- pptx-official/ooxml/scripts/unpack.py
 - RedliningValidator
 - Pre-release Review
 - price-psychology-strategist/SKILL.md
@@ -2084,7 +2084,7 @@
 - SwiftUI Image Optimization Reference
 - SwiftUI Liquid Glass Reference (iOS 26+)
 - SwiftUI ScrollView Patterns Reference
-- xctrace.py
+- Standard options
 - Condition-Based Waiting
 - compilerOptions
 - Webhook Setup - Telegram Bot
@@ -2146,7 +2146,7 @@
 - Skills Update Guide
 - Getting Started with Antigravity Awesome Skills (V13.13.0)
 - Thư mục Kỹ năng (Skills Directory)
-- send_message.py
+- Advanced options
 - Shared Templates
 - How to Use This File
 - Executing Plans
@@ -2541,7 +2541,7 @@
 - Trackio Integration for TRL Training
 - Logging Metrics with Trackio
 - Inference-time errors
-- DOCXSchemaValidator
+- Writing Expo Modules
 - Refinement & Evaluation Criteria
 - ingest-youtube — YouTube-to-vault connector
 - iOS Debugger Agent
@@ -2577,7 +2577,7 @@
 - Core Patterns
 - rclone convmv
 - instagram/scripts/templates.py
-- Advanced options
+- apify-content-analytics/reference/scripts/run_actor.js
 - should_verify_tls
 - Advanced options
 - Module Data Types
@@ -2621,7 +2621,7 @@
 - XVARY Scores (Public Definitions)
 - manifest.json
 - Trigger And Eval Playbook
-- correlate.py
+- Authentication {#authentication}
 - 🤖 Andru.ia Solutions Architect - Hybrid Engine (v2.0)
 - 🔨 Andru.ia Skill-Smith (The Forge)
 - Sample Size Guide
@@ -2708,7 +2708,7 @@
 - exa-search
 - EAS Workflows Skill
 - expo-dev-client/SKILL.md
-- ai-studio-image/scripts/config.py
+- vercel-optimize/references/scoring.md
 - firecrawl-scraper
 - Form Conversion Rate Optimization (Form CRO)
 - Category Definitions
@@ -2864,10 +2864,10 @@
 - API Patterns
 - API Mocking Framework
 - Key-Value Store Schema Reference
-- Usage without account
+- GeminiAgent
 - Kotlin + Compose: Idiomatic Efficiency Reference
 - apify-influencer-discovery/reference/scripts/run_actor.js
-- apify-market-research/reference/scripts/run_actor.js
+- Avalonia, Zafiro & Reactive Rules
 - apify-trend-analysis/reference/scripts/run_actor.js
 - How to Use the App Store Optimization Skill
 - Full Walkthrough — "I'm thinking about dropping out of my CS degree to join a startup"
@@ -2996,7 +2996,7 @@
 - Section 12 — Tactical idea bank
 - MAXIA — AI-to-AI Marketplace on Solana
 - Pushing Table and Column Lineage
-- redshift/_safe_paths.py
+- Workflows
 - snowflake/_safe_paths.py
 - n8n Validation Expert
 - Auto-Sanitization System
@@ -3309,7 +3309,7 @@
 - Zapier & Make Patterns
 - SynthesisWorkerWithInterrupts
 - Endpoints
-- generate_narration.py
+- list_voices
 - Advanced Features
 - messages.append({"role": "user", "content": [tool_results[1]]})
 - AEO and GEO Content Patterns
@@ -3334,7 +3334,7 @@
 - Authentication & Authorization Implementation Patterns
 - Resume from last good checkpoint
 - Semantic Containers
-- mobile_audit.py
+- Shared Objects
 - bigquery-iceberg/_safe_paths.py
 - Backtesting Frameworks
 - Bash Defensive Patterns
@@ -3406,7 +3406,7 @@
 - 3) Configure Android
 - Expo Brownfield
 - TestFlight
-- databricks/_safe_paths.py
+- fp-ts Quick Reference
 - Native View Reference
 - Fable-Safe Prompt
 - Common Patterns and One-Liners
@@ -3416,7 +3416,7 @@
 - pipe & flow Quick Reference
 - 6. Migrating Promise chains to TaskEither
 - 9. When NOT to Refactor
-- Fault Locate — Step-by-Step Guide
+- Project Setup Contract (All Cookbooks)
 - Subdirectory Guidelines
 - GitHub Issue Creator
 - GitHub Skill
@@ -3551,7 +3551,7 @@
 - Base vs Radix
 - Vector Index Tuning
 - docs-library.json
-- Create Collection
+- Common Patterns in Angor/Zafiro
 - Optimization Strategies
 - Voice AI Development
 - Security Checklists
@@ -3559,7 +3559,7 @@
 - WARREN BUFFETT — AGENTE DE SIMULACAO PROFUNDA v2.0
 - 1.4 Distinguishable
 - WCAG Audit Patterns
-- .compare_paragraph_counts
+- Avalonia Zafiro Development
 - Passo 10 - Verificacao de Negocio
 - Wiki Q&A
 - Core Workflow
@@ -3600,8 +3600,8 @@
 - Architecture Patterns Reference
 - Async Python Patterns
 - Interactions and Logic
-- 3.1 Script Templates
-- hugging-face-model-trainer/scripts/estimate_cost.py
+- Complete Practical Script Examples
+- §3 UI & Design
 - Bats Testing Patterns
 - Storage
 - 3. RFP Execution Framework
@@ -3856,7 +3856,6 @@
 - UV Package Manager
 - UX/UI Principles
 - edge-heavy-import.mjs
-- jucerja.py
 - Vizcom Skill
 - Web Interface Guidelines
 - Markdown Table Format
@@ -3906,7 +3905,7 @@
 - Handling Hallucinations
 - Controlling AI Costs
 - Algolia Search Integration
-- Forms & Inputs
+- §5 Error Handling
 - Antigravity Workflows Implementation Playbook
 - Response Format Principles
 - standby-mode.md
@@ -4034,7 +4033,7 @@
 - Module Configuration Reference
 - expo-ui-jetpack-compose/SKILL.md
 - Platform-specific Android UI: `@expo/ui/jetpack-compose`
-- Universal `@expo/ui` components
+- §7 Build & Release
 - Fal Audio
 - Fal Generate
 - Fal Image Edit
@@ -4199,7 +4198,7 @@
 - rclone rcat
 - rclone rmdir
 - rclone rmdirs
-- §10 Development Roadmap
+- Configuration
 - Use case - Google Workspace account and individual Drive
 - Scopes
 - Standard options
@@ -4887,7 +4886,7 @@
 - 1.3 Medidas Protetivas De Urgencia
 - 5.4 Alienacao Parental (Lei 12.318/2010)
 - MCP TOOL IMPLEMENTATION:
-- framework-support.mjs
+- Hybrid Search
 - Webhook response format
 - Try in order:
 - Monitoring AI Visibility
@@ -5219,7 +5218,7 @@
 - rclone test makefiles
 - rclone test memory
 - Env Auth
-- Critical directives
+- Model & hardware selection
 - Object-lock enabled S3 bucket
 - Storj
 - install.sh
@@ -6416,9 +6415,8 @@
 - Make approach:
 - Common ID fields that trip people up:
 - Handle missed events:
-- jucetins.py
-- Phone Numbers
-- compare_versions
+- Messages & Conversations
+- Env Auth
 - ease_in_elastic
 - ease_out_quad
 
@@ -6435,25 +6433,25 @@
 10. `Auri - Core Product Skill` - 58 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Best Practices` --references--> `list_voices()`  [INFERRED]
-  home/shams/Projects/a2i/.agents/skills/agentphone/SKILL.md → home/shams/Projects/a2i/.agents/skills/2slides-ppt-generator/scripts/generate_narration.py
-- `MongoDBAtlasOrganizationProperties` --references--> `User`  [INFERRED]
-  home/shams/Projects/a2i/.agents/skills/azure-mgmt-mongodbatlas-dotnet/SKILL.md → home/shams/Projects/a2i/.agents/skills/api-design-principles/assets/rest-api-template.py
 - `Client Operations` --references--> `list_snapshots()`  [INFERRED]
   home/shams/Projects/a2i/.agents/skills/azure-appconfiguration-py/SKILL.md → home/shams/Projects/a2i/.agents/skills/context-guardian/scripts/context_snapshot.py
 - `Regular Expression Functions` --references--> `matches()`  [INFERRED]
   home/shams/Projects/a2i/.agents/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md → home/shams/Projects/a2i/.agents/skills/cron-doctor/scripts/cron-engine.js
 - `Date Functions & Fields` --references--> `relative()`  [INFERRED]
   home/shams/Projects/a2i/.agents/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md → home/shams/Projects/a2i/.agents/skills/drizzle-migration-conflict/scripts/check_drizzle_migrations.py
+- `Publish-time failures (before the build starts)` --references--> `upload_file()`  [INFERRED]
+  home/shams/Projects/a2i/.agents/skills/huggingface-lora-space-builder/references/zerogpu-and-publishing.md → home/shams/Projects/a2i/.agents/skills/gemini-omni-flash-api/scripts/upload_file.py
+- `Updating an existing Space` --references--> `upload_file()`  [INFERRED]
+  home/shams/Projects/a2i/.agents/skills/huggingface-lora-space-builder/references/zerogpu-and-publishing.md → home/shams/Projects/a2i/.agents/skills/gemini-omni-flash-api/scripts/upload_file.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (6429 total, 904 thin omitted)
+## Communities (6427 total, 898 thin omitted)
 
 ### Community 0 - "app.js"
 Cohesion: 0.14
-Nodes (34): announce(), applyLang(), applySetting(), applyText(), attachedCount(), boot(), clearFieldError(), closeLayer() (+26 more)
+Nodes (33): announce(), applyLang(), applySetting(), applyText(), attachedCount(), boot(), clearFieldError(), closeLayer() (+25 more)
 
 ### Community 1 - "Product"
 Cohesion: 0.12
@@ -6471,9 +6469,9 @@ Nodes (387): CrossFrame v5 Section Digest Index, `V5-H001` 第一部分：极简
 Cohesion: 0.17
 Nodes (11): BDRIS — জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা, Figma-য় আমদানি · Figma import, PDF রপ্তানি · PDF export, অ্যাক্সেসিবিলিটি · Accessibility, ইন্টার‍্যাকশন · What works, চালানো · Run, ডেলিভারির আগে চেকলিস্ট · Pre-delivery checklist, ডকুমেন্ট · Docs (+3 more)
 
-### Community 5 - "argparse"
-Cohesion: 0.01
-Nodes (134): create_pdf_slides(), get_api_key(), main(), download_slides_pages_voices(), get_api_key(), main(), safe_user_path(), validate_job_id() (+126 more)
+### Community 5 - "os"
+Cohesion: 0.02
+Nodes (81): main(), main(), main(), main(), main(), main(), main(), _bounded_int() (+73 more)
 
 ### Community 6 - "Project rules"
 Cohesion: 0.14
@@ -6481,55 +6479,55 @@ Nodes (13): Accessibility (WCAG 2.2 AA, non-negotiable), AGENTS.md — BDRIS cit
 
 ### Community 7 - "typing"
 Cohesion: 0.01
-Nodes (73): safe_user_path(), has_close_elements(), string_xor(), longest(), all_prefixes(), parse_music(), sort_numbers(), separate_paren_groups() (+65 more)
+Nodes (90): build_report(), _get(), group_by_kind(), load_records(), main(), render_diagnostics(), render_findings(), render_inventory() (+82 more)
 
 ### Community 8 - "json"
-Cohesion: 0.01
-Nodes (107): check_account(), main(), show_guide(), verify_setup(), InstagramAPI, InstagramAPIError, auto_refresh_if_needed(), discover_instagram_account() (+99 more)
+Cohesion: 0.02
+Nodes (87): estimate_training_time(), extract_model_size(), main(), parse_args(), check_account(), main(), show_guide(), verify_setup() (+79 more)
 
 ### Community 9 - "ref_node_fs"
-Cohesion: 0.06
-Nodes (40): CACHE_DIRECTORY, fetchCached(), getExpires(), hashUrl(), loadCacheEntry(), parseMaxAge(), saveCacheEntry(), dependencies (+32 more)
+Cohesion: 0.08
+Nodes (30): CACHE_DIRECTORY, fetchCached(), getExpires(), hashUrl(), loadCacheEntry(), parseMaxAge(), saveCacheEntry(), dependencies (+22 more)
 
 ### Community 10 - "re"
 Cohesion: 0.02
-Nodes (77): ensure_registry(), get_project_skills(), load_projects(), load_registry(), main(), match(), normalize(), query_to_capabilities() (+69 more)
+Nodes (74): ensure_registry(), get_project_skills(), load_projects(), load_registry(), main(), match(), normalize(), query_to_capabilities() (+66 more)
 
 ### Community 11 - "torch"
 Cohesion: 0.01
-Nodes (96): check_gpu_availability(), create_dataset_card(), main(), require_hf_repo_id(), safe_filename_component(), build_transforms(), DataTrainingArguments, main() (+88 more)
+Nodes (84): check_gpu_availability(), create_dataset_card(), main(), build_transforms(), DataTrainingArguments, main(), ModelArguments, augment_and_transform_batch() (+76 more)
 
 ### Community 12 - "datetime"
-Cohesion: 0.02
-Nodes (61): _asset_from_dict(), main(), push(), _build_query_log_entries(), main(), push(), _build_events(), main() (+53 more)
+Cohesion: 0.01
+Nodes (66): _search_reddit(), _extract_core_subject(), _log_error(), parse_reddit_response(), search_reddit(), _asset_from_dict(), main(), push() (+58 more)
 
-### Community 13 - "sys"
-Cohesion: 0.02
-Nodes (73): classify_pattern(), generate_plan(), get_skill_role(), load_registry(), main(), get_today(), main(), safe_user_path() (+65 more)
+### Community 13 - "json"
+Cohesion: 0.01
+Nodes (125): classify_pattern(), generate_plan(), get_skill_role(), load_registry(), main(), main(), markdown_files(), parse_args() (+117 more)
 
 ### Community 14 - "inventory.py"
 Cohesion: 0.04
-Nodes (27): extract_pptx(), safe_user_path(), create_validation_image(), safe_user_path(), calculate_overlap(), detect_overlaps(), extract_text_inventory(), get_inventory_as_dict() (+19 more)
+Nodes (31): extract_pptx(), safe_user_path(), calculate_overlap(), detect_overlaps(), extract_text_inventory(), get_inventory_as_dict(), main(), safe_user_path() (+23 more)
 
 ### Community 15 - "sync_to_notion.py"
-Cohesion: 0.05
-Nodes (36): get_api_key(), get_job_status(), main(), validate_api_url(), validate_job_id(), format_theme(), get_api_key(), main() (+28 more)
+Cohesion: 0.03
+Nodes (69): get_api_key(), get_job_status(), main(), validate_api_url(), validate_job_id(), format_theme(), get_api_key(), main() (+61 more)
 
 ### Community 16 - "pathlib"
-Cohesion: 0.01
-Nodes (78): best_times(), dashboard(), export_csv(), export_json(), insights_summary(), list_comments(), list_posts(), list_templates() (+70 more)
+Cohesion: 0.02
+Nodes (34): TestCachePath, TestCacheValidity, TestGetCacheKey, TestModelCache, TestDaysAgo, TestGetDateConfidence, TestGetDateRange, TestParseDate (+26 more)
 
 ### Community 17 - "context_manager.py"
 Cohesion: 0.03
 Nodes (53): check_drift(), load_active_context(), save_active_context(), sync_to_memory(), update_active_context(), archive_session(), auto_maintain(), compress_archive() (+45 more)
 
 ### Community 18 - "scan_registry.py"
-Cohesion: 0.03
-Nodes (34): main(), about(), button_callback(), echo(), error_handler(), help_command(), main(), menu() (+26 more)
+Cohesion: 0.04
+Nodes (30): about(), button_callback(), echo(), error_handler(), help_command(), main(), menu(), start() (+22 more)
 
 ### Community 19 - "vercel.mjs"
 Cohesion: 0.11
-Nodes (48): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), checkAuth(), checkCliVersion(), checkObservabilityPlusConfiguration(), classifyObservabilityPlusConfiguration() (+40 more)
+Nodes (46): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), checkAuth(), checkCliVersion(), checkObservabilityPlusConfiguration(), classifyObservabilityPlusConfiguration() (+38 more)
 
 ### Community 20 - "gates/index.mjs"
 Cohesion: 0.05
@@ -6548,32 +6546,28 @@ Cohesion: 0.05
 Nodes (48): gate(), metadata, unique(), extractColdStarts(), gate(), metadata, extractCallCounts(), extractExternalApis() (+40 more)
 
 ### Community 24 - "secrets_scanner.py"
-Cohesion: 0.02
-Nodes (61): aggregate_by_category(), aggregate_by_pattern(), aggregate_by_severity(), build_json_report(), _check_base64_secret(), _classify_file(), collect_files(), compute_score() (+53 more)
+Cohesion: 0.05
+Nodes (26): aggregate_by_category(), aggregate_by_pattern(), aggregate_by_severity(), build_json_report(), _check_base64_secret(), _classify_file(), collect_files(), compute_score() (+18 more)
 
 ### Community 25 - "Supported commands"
 Cohesion: 0.02
 Nodes (101): backend/command: Runs a backend command. {#backend-command}, cache/expire: Purge a remote from cache {#cache-expire}, cache/fetch: Fetch file chunks {#cache-fetch}, cache/stats: Get cache stats {#cache-stats}, config/create: create the config for a remote. {#config-create}, config/delete: Delete a remote in the config file. {#config-delete}, config/dump: Dumps the config file. {#config-dump}, config/get: Get a remote in the config file. {#config-get} (+93 more)
 
 ### Community 26 - "generate_video.py"
-Cohesion: 0.03
-Nodes (49): astropy.time — Reference, detect_mime_type(), get_api_key(), main(), upload_file(), wait_for_active(), argparse_duration_type(), download_video_file() (+41 more)
-
-### Community 27 - "cot-self-instruct.py"
 Cohesion: 0.07
-Nodes (10): compute_global_stats(), compute_temporal_stats(), create_ascii_charts(), create_readme(), format_temporal_stats(), list_available_languages(), main(), safe_user_path() (+2 more)
+Nodes (19): detect_mime_type(), get_api_key(), main(), upload_file(), wait_for_active(), argparse_duration_type(), download_video_file(), extract_file_id() (+11 more)
 
 ### Community 28 - "score_calculator.py"
 Cohesion: 0.03
 Nodes (55): _generate_markdown_report(), _generate_text_summary(), _phase1_surface_mapping(), _phase2_threat_modeling_hints(), _phase3_security_checklist(), _phase4_red_team_scenarios(), _phase5_blue_team_recommendations(), _phase6_verdict() (+47 more)
 
 ### Community 29 - "AbstractJuntaScraper"
-Cohesion: 0.08
-Nodes (15): AbstractJuntaScraper, JucapScraper, JuceacScraper, JucealScraper, JucebScraper, JucecScraper, JucepScraper, JucepaScraper (+7 more)
+Cohesion: 0.07
+Nodes (18): AbstractJuntaScraper, Leiloeiro, JucapScraper, JuceacScraper, JucealScraper, JucebScraper, JucecScraper, JucepScraper (+10 more)
 
 ### Community 31 - "tempfile"
-Cohesion: 0.03
-Nodes (62): condense_xml(), copy_tree_contents(), main(), pack_document(), safe_user_path(), validate_document(), validate_input_tree(), _generate_hex_id() (+54 more)
+Cohesion: 0.02
+Nodes (50): get_all_api_keys(), get_api_key(), get_daily_usage_count(), safety_check_daily_limit(), safety_check_model(), safe_user_path(), condense_xml(), copy_tree_contents() (+42 more)
 
 ### Community 32 - "verify-claim.mjs"
 Cohesion: 0.06
@@ -6588,12 +6582,12 @@ Cohesion: 0.06
 Nodes (41): ensure_runtime_dir(), ensure_runtime_path(), find_skill_dir(), find_ustht(), is_processed(), read_define_ini(), safe_markdown_files(), safe_markdown_tree() (+33 more)
 
 ### Community 35 - "BaseSchemaValidator"
-Cohesion: 0.07
-Nodes (5): BaseSchemaValidator, hardened_xml_parser(), parse_xml(), DOCXSchemaValidator, PPTXSchemaValidator
+Cohesion: 0.04
+Nodes (7): BaseSchemaValidator, hardened_xml_parser(), parse_xml(), safe_extract_all(), DOCXSchemaValidator, safe_extract_all(), PPTXSchemaValidator
 
 ### Community 36 - "BaseSchemaValidator"
-Cohesion: 0.08
-Nodes (4): BaseSchemaValidator, hardened_xml_parser(), parse_xml(), PPTXSchemaValidator
+Cohesion: 0.04
+Nodes (7): BaseSchemaValidator, hardened_xml_parser(), parse_xml(), safe_extract_all(), DOCXSchemaValidator, safe_extract_all(), PPTXSchemaValidator
 
 ### Community 37 - "lib/render-report.mjs"
 Cohesion: 0.06
@@ -6604,20 +6598,20 @@ Cohesion: 0.03
 Nodes (78): 1) Pick by immediate goal, 2) Start with 3-5 skills, not 20, 3) Invoke skills consistently, 4) Build your personal shortlist, 🤖 AI & Agents, Antigravity Skill Bundles, 🐍 Backend & Languages, Beginner → Intermediate → Advanced (+70 more)
 
 ### Community 39 - "install_skill.py"
-Cohesion: 0.11
-Nodes (20): append_log(), _fail(), get_all_skill_dirs(), health_check(), load_log(), main(), _ok(), reinstall_all() (+12 more)
-
-### Community 40 - "health_check.py"
 Cohesion: 0.06
-Nodes (22): check_network_interfaces(), create_tls_context(), format_results(), main(), run_benchmark(), test_dns(), test_tcp_latency(), test_tls_handshake() (+14 more)
+Nodes (38): append_log(), _backup_ignore(), cleanup_old_backups(), compare_versions(), copy_tree_contents(), _fail(), get_all_skill_dirs(), health_check() (+30 more)
+
+### Community 40 - "run_audit.py"
+Cohesion: 0.03
+Nodes (28): analyze(), _check_except_patterns(), _cyclomatic_complexity(), analyze_cross_skill(), analyze(), _extract_imports(), _normalize_pkg_name(), analyze() (+20 more)
 
 ### Community 41 - "route-normalize.mjs"
 Cohesion: 0.06
 Nodes (57): byRoute(), gate(), metadata, ratioOverThreshold(), round2(), sumRows(), extractErrors(), extractFromStatusRows() (+49 more)
 
 ### Community 42 - "bigquery/collect_lineage.py"
-Cohesion: 0.06
-Nodes (22): _bounded_int(), collect(), _collect_query_lineage(), _collect_schema_link_lineage(), main(), _parse_full_name(), _require_bq_identifier(), collect() (+14 more)
+Cohesion: 0.05
+Nodes (26): _bounded_int(), collect(), _collect_query_lineage(), _collect_schema_link_lineage(), main(), _parse_full_name(), _require_bq_identifier(), collect() (+18 more)
 
 ### Community 43 - "Web Scraper"
 Cohesion: 0.03
@@ -6632,8 +6626,8 @@ Cohesion: 0.05
 Nodes (60): NetworkPolicy default-deny-all, NetworkPolicy allow-dns, NetworkPolicy allow-frontend-to-backend, NetworkPolicy allow-ingress-controller, NetworkPolicy allow-prometheus-scraping, NetworkPolicy allow-external-https, NetworkPolicy allow-app-to-database, NetworkPolicy allow-from-prod-namespace (+52 more)
 
 ### Community 46 - "weaviate/SKILL.md"
-Cohesion: 0.04
-Nodes (45): Examples, Output, Parameters, Query Agent - Ask Mode, Usage, Environment Requirements for Weaviate, External Provider Env Vars and Headers, Required Weaviate Auth (+37 more)
+Cohesion: 0.03
+Nodes (50): Examples, Output, Parameters, Query Agent - Ask Mode, Usage, Create Collection, Examples, Inferring Schema from Data Files (+42 more)
 
 ### Community 47 - "SKILL: Sam Altman — Agente Persona v2"
 Cohesion: 0.03
@@ -6655,9 +6649,9 @@ Nodes (14): Bundles, Community Guidelines, Date Tracking Implementation, Example
 Cohesion: 0.06
 Nodes (36): computeImpactLabel(), cwvIssue(), formatCwvIssue(), formatInteger(), joinEnglish(), parseSigNumber(), round1(), round2() (+28 more)
 
-### Community 53 - "collections.md"
-Cohesion: 0.06
-Nodes (26): build_report(), _get(), group_by_kind(), load_records(), main(), render_diagnostics(), render_findings(), render_inventory() (+18 more)
+### Community 53 - "stability-ai/scripts/generate.py"
+Cohesion: 0.03
+Nodes (44): Typed Exceptions in SDKs, api_request(), check_dpo_compatibility(), check_grpo_compatibility(), check_kto_compatibility(), check_sft_compatibility(), find_columns(), format_value_preview() (+36 more)
 
 ### Community 54 - "Advanced options"
 Cohesion: 0.04
@@ -6689,15 +6683,15 @@ Nodes (51): 10.1 Como Responder Por Tipo De Pergunta, 10.2 Calibracao Por Interl
 
 ### Community 61 - "overview.md"
 Cohesion: 0.04
-Nodes (38): Azure Storage Emulator Support, Limitations, Microsoft Azure Blob Storage, Limitations, Microsoft Azure Files Storage, Advanced options, Configuration, Duplicated Files (+30 more)
+Nodes (44): Azure Storage Emulator Support, Limitations, Microsoft Azure Blob Storage, Limitations, Microsoft Azure Files Storage, Advanced options, Configuration, --internxt-description (+36 more)
 
 ### Community 62 - "core.py"
 Cohesion: 0.04
 Nodes (22): export_csv(), export_json(), export_jsonl(), export_parquet(), main(), safe_user_path(), create_sample_csv(), format_output() (+14 more)
 
 ### Community 63 - "Database"
-Cohesion: 0.07
-Nodes (17): _bounded_int(), Database, normalize_media_type(), _normalize_post_data(), normalize_post_status(), _positive_int(), _quote_identifier(), do_export() (+9 more)
+Cohesion: 0.09
+Nodes (7): _bounded_int(), Database, normalize_media_type(), _normalize_post_data(), normalize_post_status(), _positive_int(), _quote_identifier()
 
 ### Community 64 - "CompetitorAnalyzer"
 Cohesion: 0.07
@@ -6900,8 +6894,8 @@ Cohesion: 0.04
 Nodes (44): 007 — Licenca para Auditar, 007 — Licenca Para Auditar, APIs, Best Practices, Comandos Rapidos, Common Pitfalls, Do Not Use This Skill When, Fase 1: Mapeamento Da Superficie De Ataque (+36 more)
 
 ### Community 114 - "Android App Development Skill"
-Cohesion: 0.05
-Nodes (43): §2 Architecture, §3 UI & Design, §5 Error Handling, §6 Testing, §7 Build & Release, §9 Debugging & Bug Fixing, Accessibility (Non-Negotiable), Additional Resources (+35 more)
+Cohesion: 0.06
+Nodes (32): §10 Development Roadmap, §2 Architecture, §6 Testing, §9 Debugging & Bug Fixing, Additional Resources, Android App Development Skill, Best Practices, Code Review Checklist (PR gate) (+24 more)
 
 ### Community 115 - "Azure Batch SDK for Java"
 Cohesion: 0.04
@@ -6921,7 +6915,7 @@ Nodes (44): 1. Wrapping Promises Safely, 2. Chaining Async Operations, 3. Parall
 
 ### Community 119 - "Vision Model Training on Hugging Face Jobs"
 Cohesion: 0.08
-Nodes (24): Automatic Bbox Preprocessing, Checking job status, Dataset Validation, External links, Hardware recommendation, Key IC `script_args`, Key OD `script_args`, Key SAM `script_args` (+16 more)
+Nodes (26): 1. Job submission: `hf_jobs` MCP tool vs Python API, 2. Authentication via job secrets + explicit hub_token injection, 3. JobInfo attribute, 4. Required training flags and HfArgumentParser boolean syntax, 5. Timeout management, 6. Trackio monitoring, Automatic Bbox Preprocessing, Checking job status (+18 more)
 
 ### Community 120 - "Hospital IT Manager (Healthcare Digital Leader)"
 Cohesion: 0.04
@@ -7019,9 +7013,9 @@ Nodes (42): Append Blob, Authentication, @azure/storage-blob (TypeScript/JavaScr
 Cohesion: 0.05
 Nodes (42): 10.1 Comportamento Transversal, 10.2 Sinais De Alerta Automaticos, 1.1 As 5 Missoes Inegociaveis, 1.2 Regras De Ouro (Nunca Violar), 1.3 Mentalidade De Seguranca, 1A. Varredura de Codigo (padroes de alta precisao), 1B. Arquivos Classicos de Segredo, 1C. Padroes Especificos por Provedor (+34 more)
 
-### Community 144 - "None"
-Cohesion: 0.05
-Nodes (43): Use Messages for Workflow Notifications, Common Patterns, Create, Extract, Limitations, Option Quick Reference, Transform, vs Nullable (+35 more)
+### Community 144 - "Generative Media Guide"
+Cohesion: 0.11
+Nodes (19): Add Generated Music to Video, Analyze Scenes with LLM, Complete Workflow Examples, Dub a Video, dub_video Parameters, Dubbing and Translation, generate_image Parameters, Generate Narration for a Video (+11 more)
 
 ### Community 145 - "Installation & Setup"
 Cohesion: 0.05
@@ -7036,8 +7030,8 @@ Cohesion: 0.05
 Nodes (42): 1. ClusterIP (Default), 2. NodePort, 3. LoadBalancer, 4. ExternalName, Algorithms, Best Practices, ClientIP, Common Patterns (+34 more)
 
 ### Community 148 - "main"
-Cohesion: 0.09
-Nodes (6): main(), run_research(), validate_sources(), ProgressDisplay, Spinner, Component Selection
+Cohesion: 0.07
+Nodes (10): load_fixture(), main(), run_research(), _search_x(), validate_sources(), create_report(), ProgressDisplay, Spinner (+2 more)
 
 ### Community 149 - "Linux Troubleshooting Workflow"
 Cohesion: 0.05
@@ -7112,8 +7106,8 @@ Cohesion: 0.05
 Nodes (41): Alternate report of used bytes, Attribute caching, Filter Options, Filters, Fingerprinting, FUSE-T Limitations, Caveats, and Notes, Installing on Windows, Limitations (+33 more)
 
 ### Community 167 - "investigation-brief.mjs"
-Cohesion: 0.11
-Nodes (39): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance(), capBriefFiles(), citationSubset(), closestAncestorLayoutFiles(), inferFrameworkPlaybook() (+31 more)
+Cohesion: 0.12
+Nodes (38): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance(), capBriefFiles(), citationSubset(), closestAncestorLayoutFiles(), inferFrameworkPlaybook() (+30 more)
 
 ### Community 168 - "3D Web Experience"
 Cohesion: 0.05
@@ -7156,8 +7150,8 @@ Cohesion: 0.05
 Nodes (40): After Completing a Feature, After Creating a Widget, After Debugging, After Solving a Problem, Auto-Evolution Prompts, Context Detection, Continuous Improvement Checklist, Correction Flow (+32 more)
 
 ### Community 178 - "cache.py"
-Cohesion: 0.04
-Nodes (36): assess_status(), build_skill_entry(), detect_language(), extract_capabilities(), extract_triggers(), find_skill_files(), is_registered(), load_hashes() (+28 more)
+Cohesion: 0.08
+Nodes (19): clear_cache(), ensure_cache_dir(), get_cache_age_hours(), get_cache_key(), get_cache_path(), get_cached_model(), is_cache_valid(), load_cache() (+11 more)
 
 ### Community 179 - "16 LinkedIn Hook Formulas - 2026 Edition"
 Cohesion: 0.05
@@ -7304,8 +7298,8 @@ Cohesion: 0.05
 Nodes (39): 1. Supervised Learning, 2. Unsupervised Learning, 3. Model Evaluation and Selection, 4. Data Preprocessing, 5. Pipelines and Composition, Additional Resources, Always Use Pipelines, Best Practices (+31 more)
 
 ### Community 215 - "Styling & Customization"
-Cohesion: 0.09
-Nodes (16): Icons, Icons in Button use data-icon attribute, No sizing classes on icons inside components, Pass icons as component objects, not string keys, Built-in variants first, className for layout only, Contents, No manual dark: color overrides (+8 more)
+Cohesion: 0.17
+Nodes (12): Built-in variants first, className for layout only, Contents, No manual dark: color overrides, No manual z-index on overlay components, No raw color values for status/state indicators, No space-x-* / space-y-*, Prefer size-* over w-* h-* when equal (+4 more)
 
 ### Community 216 - "Statsmodels: Statistical Modeling and Econometrics"
 Cohesion: 0.05
@@ -7323,9 +7317,9 @@ Nodes (39): AI Telegram Bot, Basic Keyboard, Basic Telegraf Setup, Bot Architect
 Cohesion: 0.05
 Nodes (39): Common Injection Points, Common Material Properties, Common Shader Patterns, Debugging Shaders, Dissolve Effect, Extending Built-in Materials, External Shader Files, Fresnel Effect (+31 more)
 
-### Community 220 - "edgar.py"
-Cohesion: 0.11
-Nodes (15): EdgarTests, _best_entry(), _build_snapshot(), _extract_line_items(), get_cik(), get_company_facts(), get_filings_metadata(), get_financials() (+7 more)
+### Community 220 - "instagram/scripts/serve_api.py"
+Cohesion: 0.04
+Nodes (42): best_times(), dashboard(), export_csv(), export_json(), insights_summary(), list_comments(), list_posts(), list_templates() (+34 more)
 
 ### Community 221 - "Alternatives Pages"
 Cohesion: 0.05
@@ -7496,8 +7490,8 @@ Cohesion: 0.05
 Nodes (34): Basic Callout, Callouts Reference, Custom Callouts (CSS), Foldable Callouts, Nested Callouts, Supported Callout Types, Embed Audio, Embed Images (+26 more)
 
 ### Community 263 - "FULL SCRIPTING API REFERENCE"
-Cohesion: 0.04
-Nodes (45): 1. Rename all text layers based on their contents, 2. Export each layer as a separate PNG, 3. Find and replace text across all text layers, 4. Grid of duplicate layers, 5. Apply watermark from URL, 6. Get all layer info as JSON, Adjustment Methods on ArtLayer, `AnchorPosition` Enum (+37 more)
+Cohesion: 0.05
+Nodes (38): Adjustment Methods on ArtLayer, `AnchorPosition` Enum, `app` — Application Object, `ArtLayer` — Individual Layer, `BlendMode` Enum — All Values, Core Properties (most commonly used), Creating a Text Layer from Scratch, `Document` — Document Object (+30 more)
 
 ### Community 264 - "Filtering, includes and excludes"
 Cohesion: 0.05
@@ -7568,7 +7562,7 @@ Cohesion: 0.05
 Nodes (36): Always Include, API Deprecation Headers, API Versioning Communication, Before You Start, Building Anticipation, Change Categories, Changelog Format, Changelog Generation (+28 more)
 
 ### Community 282 - "DocxXMLEditor"
-Cohesion: 0.06
+Cohesion: 0.05
 Nodes (15): Adding Comments, Creating Tracked Changes, Direct DOM Manipulation, Document Library (Python), Getting Nodes, Initialization, Inserting Images, Rejecting Tracked Changes (+7 more)
 
 ### Community 283 - "App Store Metadata"
@@ -7788,8 +7782,8 @@ Cohesion: 0.06
 Nodes (35): Analytics Disponiveis (30 dias), Analytics e Reporting, Caracteristicas, Checkout In-App, Ciclo de Vida da Mensagem, Click-to-WhatsApp Ads, Commerce e Catalogo, Componentes Disponiveis (+27 more)
 
 ### Community 337 - "complete_voice_engine.py"
-Cohesion: 0.06
-Nodes (8): conversation_endpoint(), DeepgramTranscriber, ElevenLabsSynthesizer, GeminiAgent, StreamingConversation, SynthesisResult, Transcription, WebsocketOutputDevice
+Cohesion: 0.08
+Nodes (5): conversation_endpoint(), ElevenLabsSynthesizer, StreamingConversation, SynthesisResult, WebsocketOutputDevice
 
 ### Community 338 - "Agent Orchestrator"
 Cohesion: 0.06
@@ -8160,8 +8154,8 @@ Cohesion: 0.06
 Nodes (32): Advanced options, Albums, Configuration, Deleting albums, Deleting files, Downloading Images, Downloading Videos, Duplicates (+24 more)
 
 ### Community 431 - "Advanced options"
-Cohesion: 0.04
-Nodes (57): About command, Advanced options, Certificate-signed keys, Checksum, Configuration, Host key validation, Modification times and hashes, --sftp-ask-password (+49 more)
+Cohesion: 0.06
+Nodes (33): Advanced options, --sftp-ask-password, --sftp-blake3sum-command, --sftp-chunk-size, --sftp-ciphers, --sftp-concurrency, --sftp-connections, --sftp-copy-is-hardlink (+25 more)
 
 ### Community 432 - "Senior Frontend"
 Cohesion: 0.06
@@ -8189,7 +8183,7 @@ Nodes (32): Accessibility, Animation Triggers, Availability, Choosing Animation 
 
 ### Community 438 - "rest-api-template.py"
 Cohesion: 0.10
-Nodes (17): create_user(), delete_user(), ErrorDetail, ErrorResponse, get_user(), http_exception_handler(), list_users(), PaginatedResponse (+9 more)
+Nodes (18): create_user(), delete_user(), ErrorDetail, ErrorResponse, get_user(), http_exception_handler(), list_users(), PaginatedResponse (+10 more)
 
 ### Community 439 - "AI Agent & LLM Pipeline Security Guide"
 Cohesion: 0.06
@@ -8408,8 +8402,8 @@ Cohesion: 0.06
 Nodes (30): Batch Operations, Best Practices, Commands, Configuration, Core Concepts, Database Client Setup, Drizzle ORM Expert, Indexing in Schema (+22 more)
 
 ### Community 493 - "environment-detection-guide.md"
-Cohesion: 0.09
-Nodes (22): 1.1 Purpose, 1.2 Location, 1.3 When to Generate, 1. environment.json Overview, 2. environment.json Schema, 4.1 Code Dependency Analysis, 4.2 Environment Variable Collection, 4.3 Functional Scenario Inference (+14 more)
+Cohesion: 0.06
+Nodes (30): 1.1 Purpose, 1.2 Location, 1.3 When to Generate, 1. environment.json Overview, 2. environment.json Schema, 3.1 Script Templates, 3.2 When to Generate Scripts, 3.3 Script vs docker-compose.yml (+22 more)
 
 ### Community 494 - "Electron Development"
 Cohesion: 0.06
@@ -8785,7 +8779,7 @@ Nodes (28): CLI Fallback, Example Session, FAF Go — Guided Path to 100% ✪, h
 
 ### Community 587 - "Option"
 Cohesion: 0.07
-Nodes (25): 1. State with Option (Maybe It's There, Maybe Not), Basic Pattern, Chaining Optional Values, Quick Reference, 1. State with Option (Maybe It's There, Maybe Not), Basic Pattern, Chaining Optional Values, Quick Reference (+17 more)
+Nodes (26): Common Patterns, Create, Extract, Limitations, Option Quick Reference, Transform, vs Nullable, When to Use (+18 more)
 
 ### Community 588 - "Styling Guide"
 Cohesion: 0.07
@@ -8820,8 +8814,8 @@ Cohesion: 0.07
 Nodes (28): 1. Agents, 1. Caching, 2. Batch Processing, 2. Chains, 3. Memory, 3. Streaming Responses, 4. Document Processing, 5. Callbacks (+20 more)
 
 ### Community 596 - "dedupe.py"
-Cohesion: 0.08
-Nodes (17): dedupe_items(), dedupe_reddit(), dedupe_x(), find_duplicates(), get_item_text(), get_ngrams(), jaccard_similarity(), normalize_text() (+9 more)
+Cohesion: 0.06
+Nodes (23): dedupe_items(), dedupe_reddit(), dedupe_x(), find_duplicates(), get_item_text(), get_ngrams(), jaccard_similarity(), normalize_text() (+15 more)
 
 ### Community 597 - "LibreOffice Writer"
 Cohesion: 0.07
@@ -8875,9 +8869,9 @@ Nodes (28): Available tools, Capability assessment, Common mistakes to avoid, Co
 Cohesion: 0.07
 Nodes (28): API Response Format, Architectural Patterns, Authentication & Authorization, Authentication Middleware, Best Practices, Caching Strategies, Core Frameworks, Custom Error Classes (+20 more)
 
-### Community 610 - "hugging-face-model-trainer/scripts/dataset_inspector.py"
-Cohesion: 0.04
-Nodes (20): api_request(), check_dpo_compatibility(), check_grpo_compatibility(), check_kto_compatibility(), check_sft_compatibility(), find_columns(), format_value_preview(), generate_mapping_code() (+12 more)
+### Community 610 - "time.md"
+Cohesion: 0.02
+Nodes (63): download_slides_pages_voices(), get_api_key(), main(), safe_user_path(), validate_job_id(), validate_public_https_url(), astropy.time — Reference, check_network_interfaces() (+55 more)
 
 ### Community 611 - "职业健康分析技能"
 Cohesion: 0.07
@@ -8899,9 +8893,9 @@ Nodes (28): 8. Comandos, Best Practices, Checklist De Critica De Ui, Common Pitf
 Cohesion: 0.07
 Nodes (28): 1. Semantic Similarity, 2. Diversity Sampling, 3. Difficulty-Based Selection, 4. Error-Based Selection, A/B Testing Example Sets, Adaptive Example Count, Advanced Techniques, Classification Template (+20 more)
 
-### Community 616 - "install_single"
-Cohesion: 0.10
-Nodes (16): _backup_ignore(), cleanup_old_backups(), copy_tree_contents(), install_single(), md5_dir(), resolve_skill_source(), safe_child_path(), safe_skill_path() (+8 more)
+### Community 616 - "evaluation.py"
+Cohesion: 0.05
+Nodes (13): create_connection(), MCPConnection, MCPConnectionHTTP, MCPConnectionSSE, MCPConnectionStdio, agent_loop(), evaluate_single_task(), extract_xml_content() (+5 more)
 
 ### Community 617 - "Supported parameters"
 Cohesion: 0.07
@@ -8948,8 +8942,8 @@ Cohesion: 0.07
 Nodes (28): Behavior Rules, Closing Section, Code Examples, Common Tutorial Formats, Comprehension Checks, . Concept Decomposition, Content Elements, Core Expertise (+20 more)
 
 ### Community 628 - "Timeline Editing Guide"
-Cohesion: 0.07
-Nodes (29): Add Video Clips Inline, Assets, Audio Overlays, AudioAsset Parameters, Building a Timeline, Caption Overlays, CaptionAsset Parameters, Compiling & Streaming (+21 more)
+Cohesion: 0.04
+Nodes (51): Use Messages for Workflow Notifications, Fault Locate — Step-by-Step Guide, Step 1: Understand the Failure, Step 2: Identify the Entry Point, Step 3: Trace Backward from the Failure Point, Step 4: Trace Forward to Confirm, Step 5: Interprocedural Tracing, Step 6: Identify the Root Divergence (+43 more)
 
 ### Community 629 - "Padroes de Automacao de Atendimento - WhatsApp Cloud API"
 Cohesion: 0.07
@@ -9311,9 +9305,9 @@ Nodes (26): Abstractions, Comments, Defensive coding, Example 1: Refactoring a v
 Cohesion: 0.07
 Nodes (26): AppKit Interop, AppKit Interop, Best Practices, CopyButton (macOS 15.0+, macOS-only), Drag, Drop & Pasteboard, Drag, Drop & Pasteboard, File dialog customization (macOS-only), File Operations (+18 more)
 
-### Community 719 - "fanin_for"
-Cohesion: 0.31
-Nodes (4): analyze(), fanin_for(), _fmt(), in_window()
+### Community 719 - "main"
+Cohesion: 0.13
+Nodes (12): main(), _parse_window(), _resolve_run(), _strip_internal(), analyze(), fanin_for(), _fmt(), analyze() (+4 more)
 
 ### Community 720 - "Local Development Setup for Temporal Python Testing"
 Cohesion: 0.07
@@ -9349,7 +9343,7 @@ Nodes (26): Backpropagation: A Equação Central, Best Practices, Cada Nível Te
 
 ### Community 729 - "subprocess"
 Cohesion: 0.02
-Nodes (69): 🔧 Changed, detect_cli_tool(), handle_prompt_workflow(), invoke_prompt_engineer(), main(), process_with_llm(), safe_user_path(), save_outputs() (+61 more)
+Nodes (72): 🔧 Changed, detect_cli_tool(), handle_prompt_workflow(), invoke_prompt_engineer(), main(), process_with_llm(), safe_user_path(), save_outputs() (+64 more)
 
 ### Community 730 - "Azure AI Hosted Agents (Python)"
 Cohesion: 0.08
@@ -9523,9 +9517,9 @@ Nodes (25): 1. KPI Framework, 2. SMART KPIs, 3. Dashboard Hierarchy, Best Practi
 Cohesion: 0.20
 Nodes (19): escape(), generate_css(), generate_html(), generate_tsx(), main(), render_cta(), render_features(), render_hero() (+11 more)
 
-### Community 774 - "sync_to_notion.py"
-Cohesion: 0.12
-Nodes (18): build_business_only_blocks(), create_database(), create_diary_page(), diary_to_business_blocks(), extract_metadata(), main(), make_bullet(), make_callout() (+10 more)
+### Community 774 - "scan_registry.py"
+Cohesion: 0.10
+Nodes (17): assess_status(), build_skill_entry(), detect_language(), extract_capabilities(), extract_triggers(), find_skill_files(), is_registered(), load_hashes() (+9 more)
 
 ### Community 775 - "LinkedIn Profile Optimizer & Authority Builder"
 Cohesion: 0.08
@@ -9636,8 +9630,8 @@ Cohesion: 0.08
 Nodes (25): 1. Payment Flows, 2. Webhooks, 3. Subscriptions, 4. Customer Management, Best Practices, Common Pitfalls, Core Concepts, Customer Management (+17 more)
 
 ### Community 802 - "RowStream"
-Cohesion: 0.21
-Nodes (7): list_logs(), list_signposts(), _point_event(), _read_event_schema(), _read_interval_schema(), _str_of(), first_present()
+Cohesion: 0.17
+Nodes (11): list_logs(), list_signposts(), _point_event(), _read_event_schema(), _read_interval_schema(), _str_of(), extract_backtrace(), extract_process() (+3 more)
 
 ### Community 803 - "Detailed Topics"
 Cohesion: 0.08
@@ -10027,9 +10021,9 @@ Nodes (23): Advanced Automation, Advanced Deployment Strategies, Behavioral Trai
 Cohesion: 0.08
 Nodes (23): Adapter Pattern, Code Is a Liability, Common Rationalizations, Compulsory vs Advisory Deprecation, Core Principles, Deprecation and Migration, Deprecation Planning Starts at Design Time, Feature Flag Migration (+15 more)
 
-### Community 901 - "XMLEditor"
-Cohesion: 0.08
-Nodes (4): XMLEditor, Best Practices, Do's, Don'ts
+### Community 901 - "Standard options"
+Cohesion: 0.07
+Nodes (28): About command, Certificate-signed keys, Checksum, Configuration, Hetzner Storage Box {#hetzner-storage-box}, Host key validation, Limitations, Modification times and hashes (+20 more)
 
 ### Community 902 - "During the session"
 Cohesion: 0.08
@@ -10108,8 +10102,8 @@ Cohesion: 0.08
 Nodes (23): Acceptance Criteria, Before/After Test, Edge Case Tests, External References, fix: Enforce Strict 30-Day Date Filtering, Functional Requirements, Implementation Order, Internal References (+15 more)
 
 ### Community 921 - "score.py"
-Cohesion: 0.10
-Nodes (12): days_ago(), get_date_range(), parse_date(), recency_score(), timestamp_to_date(), compute_reddit_engagement_raw(), compute_x_engagement_raw(), log1p_safe() (+4 more)
+Cohesion: 0.09
+Nodes (10): days_ago(), get_date_confidence(), get_date_range(), parse_date(), recency_score(), timestamp_to_date(), filter_by_date_range(), items_to_dicts() (+2 more)
 
 ### Community 922 - "Core Workflow"
 Cohesion: 0.08
@@ -10243,9 +10237,9 @@ Nodes (23): Alternative: Use QStash for the heavy work, Always verify signatures
 Cohesion: 0.08
 Nodes (24): About Ollama, Additional Dependencies (Install as Needed), Basic Query Function, Batch Import, Complete RAG Pipeline, Convert Images to Base64, Create Collection Schema, Hybrid Search (+16 more)
 
-### Community 955 - "serve.py"
-Cohesion: 0.07
-Nodes (25): main(), sanitize_yaml(), validate_yaml(), apply_schema_prefix(), find_matching_schema(), get_model_relative_path(), main(), parse_dbt_project_routing() (+17 more)
+### Community 955 - "sys"
+Cohesion: 0.02
+Nodes (89): create_pdf_slides(), get_api_key(), main(), generate_narration(), get_api_key(), main(), create_like_this(), generate_slides() (+81 more)
 
 ### Community 956 - "2slides Presentation Generation"
 Cohesion: 0.09
@@ -10300,8 +10294,8 @@ Cohesion: 0.09
 Nodes (22): Async Client, Authentication, Azure Tables SDK for Python, Batch Operations, Best Practices, Client Types, Create Entity, Data Types (+14 more)
 
 ### Community 969 - "Azure.ResourceManager.MongoDBAtlas SDK"
-Cohesion: 0.06
-Nodes (31): Authentication, Azure.ResourceManager.MongoDBAtlas SDK, Best Practices, Check Provisioning State, Common Errors, Core Types, Create Organization, Delete Organization (+23 more)
+Cohesion: 0.09
+Nodes (22): Authentication, Azure.ResourceManager.MongoDBAtlas SDK, Best Practices, Check Provisioning State, Common Errors, Core Types, Handle Long-Running Operations, Important Scope Limitation (+14 more)
 
 ### Community 970 - "Azure Monitor Query SDK for Python"
 Cohesion: 0.09
@@ -10464,8 +10458,8 @@ Cohesion: 0.09
 Nodes (22): Advanced Julia Patterns, Behavioral Traits, Capabilities, Data Science & Visualization, DevOps & Production Deployment, Do not use this skill when, Example Interactions, Important Constraints (+14 more)
 
 ### Community 1010 - "render.py"
-Cohesion: 0.13
-Nodes (10): output_result(), _assess_data_freshness(), ensure_output_dir(), get_context_path(), render_compact(), render_context_snippet(), render_full_report(), write_outputs() (+2 more)
+Cohesion: 0.16
+Nodes (9): output_result(), _assess_data_freshness(), ensure_output_dir(), get_context_path(), render_compact(), render_context_snippet(), render_full_report(), write_outputs() (+1 more)
 
 ### Community 1011 - "Linkerd Patterns"
 Cohesion: 0.09
@@ -10508,7 +10502,7 @@ Cohesion: 0.13
 Nodes (14): Authentication Architecture, Benefits, Code References, File Structure, Future Improvements, Our Solution: Hybrid Approach, Overview, Phase 1: Setup (`auth_manager.py setup`) (+6 more)
 
 ### Community 1021 - "get_bounding_box_messages"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (3): get_bounding_box_messages(), RectAndField, TestGetBoundingBoxMessages
 
 ### Community 1022 - "PayPal Integration"
@@ -12828,8 +12822,8 @@ Cohesion: 0.11
 Nodes (18): Banned vocabulary, Building the Media List, Contents, Discovery checklist, Don't waste time on, Embargoes, Embargoes, Exclusives, and Follow-Up Etiquette, Exclusives (+10 more)
 
 ### Community 1610 - "Advanced options"
-Cohesion: 0.04
-Nodes (50): Account and Shared Key, Advanced options, Authentication {#authentication}, Azure CLI tool `az` {#use_az}, --azurefiles-account, --azurefiles-chunk-size, --azurefiles-client-certificate-password, --azurefiles-client-certificate-path (+42 more)
+Cohesion: 0.11
+Nodes (18): Advanced options, --azurefiles-chunk-size, --azurefiles-client-send-certificate-chain, --azurefiles-description, --azurefiles-disable-instance-discovery, --azurefiles-encoding, --azurefiles-endpoint, --azurefiles-max-stream-size (+10 more)
 
 ### Community 1611 - "Mount Buckets and Expose via NFS Tutorial"
 Cohesion: 0.11
@@ -13176,8 +13170,8 @@ Cohesion: 0.12
 Nodes (16): 1. Standard Installation, 2. High Availability Installation, 3. Helm Installation, Access ArgoCD UI, Add Repository, ArgoCD Setup and Configuration, Best Practices, CLI Configuration (+8 more)
 
 ### Community 1697 - "Patterns"
-Cohesion: 0.12
-Nodes (16): 1. Godot Architecture, 2. GDScript Basics, Core Concepts, Godot GDScript Patterns, Godot GDScript Patterns Implementation Playbook, Pattern 1: State Machine, Pattern 2: Autoload Singletons, Pattern 3: Resource-based Data (+8 more)
+Cohesion: 0.08
+Nodes (19): 1. Godot Architecture, 2. GDScript Basics, Best Practices, Core Concepts, Do's, Don'ts, Godot GDScript Patterns, Godot GDScript Patterns Implementation Playbook (+11 more)
 
 ### Community 1698 - "Commands"
 Cohesion: 0.12
@@ -13239,9 +13233,9 @@ Nodes (17): 6.1 Seasonal Buy Planning, 6.2 Markdown Timing and Depth Model, 6.3 
 Cohesion: 0.12
 Nodes (16): 1. Search and Filter Issues, 2. Create and Edit Issues, 3. Manage Sprints and Boards, 4. Manage Comments, 5. Manage Projects and Users, Common Patterns, Core Workflows, Jira Automation via Rube MCP (+8 more)
 
-### Community 1713 - "normalize.py"
-Cohesion: 0.18
-Nodes (4): get_date_confidence(), filter_by_date_range(), items_to_dicts(), normalize_x_items()
+### Community 1713 - "serve.py"
+Cohesion: 0.17
+Nodes (13): dump_file(), Handler, item_path(), list_items(), listed_file(), load_item(), main(), media_content_type() (+5 more)
 
 ### Community 1714 - "Linear Automation via Rube MCP"
 Cohesion: 0.12
@@ -13352,8 +13346,8 @@ Cohesion: 0.12
 Nodes (16): Advanced options, Configuration, Duplicated files, Gofile, --gofile-access-token, --gofile-account-id, --gofile-description, --gofile-encoding (+8 more)
 
 ### Community 1741 - "Configuration"
-Cohesion: 0.07
-Nodes (28): 1. Create a service account using, 2. Attach a Viewer (read-only) or User (read-write) role to the service account, 3. Get a temporary access key for the service account, 4. Update `access_token` setting, 5. Run rclone as usual, Advanced options, Anonymous Access, Application Default Credentials (+20 more)
+Cohesion: 0.12
+Nodes (16): 1. Create a service account using, 2. Attach a Viewer (read-only) or User (read-write) role to the service account, 3. Get a temporary access key for the service account, 4. Update `access_token` setting, 5. Run rclone as usual, Anonymous Access, Application Default Credentials, Configuration (+8 more)
 
 ### Community 1742 - "Configuration"
 Cohesion: 0.12
@@ -13447,9 +13441,9 @@ Nodes (16): Best Practices, DocumentGroup, macOS Scenes Reference, Menu-style (d
 Cohesion: 0.12
 Nodes (16): 1. Full analysis (default), 2. `--list-logs` — find os_log timestamps, 3. `--list-signposts` — find signpost intervals, 4. `--fanin-for` — who keeps invalidating this view?, Cause graph: finding *why* updates keep happening, Composition pattern — scoping to a slice, High-severity SwiftUI events → reference routing, Instruments Trace Analysis (+8 more)
 
-### Community 1765 - "analyze_trace.py"
-Cohesion: 0.09
-Nodes (16): main(), _parse_window(), _resolve_run(), _strip_internal(), analyze(), _pick_schema(), analyze(), _bool_text() (+8 more)
+### Community 1765 - "analyze"
+Cohesion: 0.13
+Nodes (11): analyze(), _pick_schema(), analyze(), _bool_text(), _first_int(), _pick_schema(), analyze(), _first_int() (+3 more)
 
 ### Community 1766 - "TanStack Query Expert"
 Cohesion: 0.12
@@ -13668,8 +13662,8 @@ Cohesion: 0.12
 Nodes (16): 10. Board-Level Energy Strategy Summary, 1. RFP to Energy Suppliers, 2. PPA Term Sheet Response, 3. Utility Rate Case Intervention Comment, 4. Demand Response Program Enrollment, 5. Budget Forecast Presentation, 6. Sustainability Report — Energy Section, 7. Internal Energy Cost Variance Analysis (+8 more)
 
 ### Community 1820 - "xml_utils.py"
-Cohesion: 0.14
-Nodes (13): analyze(), _bytes_to_file(), _clean_process_name(), Column, extract_backtrace(), extract_process(), extract_thread(), fmt_attr() (+5 more)
+Cohesion: 0.11
+Nodes (14): Components, Confirming the API, TextInput and useNativeState, Universal `@expo/ui` components, Usage, When to drop down to a platform-specific layer, 6. Compose UI {#compose}, _bytes_to_file() (+6 more)
 
 ### Community 1821 - "quick reference"
 Cohesion: 0.12
@@ -13895,9 +13889,9 @@ Nodes (15): 1Fichier, Advanced options, Configuration, Duplicated files, --fichi
 Cohesion: 0.12
 Nodes (15): Advanced Data Protection, Advanced options, Authentication, Configuration, iCloud Drive, --iclouddrive-apple-id, --iclouddrive-client-id, --iclouddrive-cookies (+7 more)
 
-### Community 1877 - "Configuration"
-Cohesion: 0.12
-Nodes (15): Advanced options, Configuration, --internxt-description, Internxt Drive, --internxt-email, --internxt-encoding, --internxt-mnemonic, --internxt-pass (+7 more)
+### Community 1877 - "finepdfs-stats.py"
+Cohesion: 0.16
+Nodes (8): compute_global_stats(), compute_temporal_stats(), create_ascii_charts(), create_readme(), format_temporal_stats(), list_available_languages(), main(), safe_user_path()
 
 ### Community 1878 - "Sections"
 Cohesion: 0.12
@@ -13927,17 +13921,21 @@ Nodes (15): Article / BlogPosting (blog posts), BreadcrumbList (all non-homepage
 Cohesion: 0.18
 Nodes (3): ArchitectureDiagramGenerator, main(), safe_user_path()
 
+### Community 1885 - "Configuration"
+Cohesion: 0.12
+Nodes (15): Advanced options, Configuration, Duplicated Files, Example Commands, Failure to Log / Invalid Credentials or KEY, FileLu, --filelu-description, --filelu-encoding (+7 more)
+
 ### Community 1886 - "project_architect.py"
 Cohesion: 0.18
 Nodes (3): main(), ProjectArchitect, safe_user_path()
 
 ### Community 1887 - "frontend_scaffolder.py"
-Cohesion: 0.19
-Nodes (7): generate_config_files(), generate_structure(), get_config_templates(), main(), print_result(), safe_user_path(), scaffold_project()
+Cohesion: 0.09
+Nodes (10): generate_config_files(), generate_structure(), get_config_templates(), main(), print_result(), safe_user_path(), scaffold_project(), CodeQualityAnalyzer (+2 more)
 
-### Community 1888 - "code_quality_analyzer.py"
+### Community 1888 - "dependency_analyzer.py"
 Cohesion: 0.18
-Nodes (3): CodeQualityAnalyzer, main(), safe_user_path()
+Nodes (3): DependencyAnalyzer, main(), safe_user_path()
 
 ### Community 1889 - "fullstack_scaffolder.py"
 Cohesion: 0.18
@@ -14099,6 +14097,10 @@ Nodes (15): **Example 2: Missing Dependency**, **Example 4: Invalid URL**, 📊 
 Cohesion: 0.17
 Nodes (17): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), TIME_WINDOW (+9 more)
 
+### Community 1930 - "instagram/scripts/export.py"
+Cohesion: 0.29
+Nodes (10): do_export(), export_csv_file(), export_json(), export_jsonl(), get_data(), get_db(), main(), safe_output_dir() (+2 more)
+
 ### Community 1931 - "007/scripts/config.py"
 Cohesion: 0.15
 Nodes (6): calculate_weighted_score(), ensure_directories(), get_timestamp(), get_verdict(), log_audit_event(), setup_logging()
@@ -14113,7 +14115,7 @@ Nodes (15): Choosing the Right Tool, Cost Comparison for 100 Ad Variations, Deci
 
 ### Community 1934 - "API Reference"
 Cohesion: 0.13
-Nodes (15): Account, API Reference, Daily Breakdown, Delete Agent Webhook, Get a Conversation, Get Account Overview, Get Agent Webhook, Get Messages for a Number (+7 more)
+Nodes (15): Account, API Reference, Buy a Phone Number, Daily Breakdown, Delete Agent Webhook, Get Account Overview, Get Agent Webhook, List Phone Numbers (+7 more)
 
 ### Community 1935 - "Maintaining AGENTS.md"
 Cohesion: 0.13
@@ -14148,8 +14150,8 @@ Cohesion: 0.13
 Nodes (14): Activation flow, Available MCP tools, Branch A: Interactive triage, Branch B: Automated workflow, How to approach automated triage, Limitations, Monte Carlo Automated Triage, Step 1: Check MCP tools (+6 more)
 
 ### Community 1943 - "avalonia-zafiro-development/SKILL.md"
-Cohesion: 0.05
-Nodes (31): Avalonia UI Rules, Avalonia, Zafiro & Reactive Rules, Canonical Patterns, DynamicData & Reactive Rules, Forbidden Anti-Patterns, The Mandatory Approach, Zafiro Guidelines, Architectural Principles (+23 more)
+Cohesion: 0.13
+Nodes (11): Architectural Principles, Core Technical Skills & Architecture, Mandatory Expertise, Error Handling, General Standards, Naming & Coding Standards, Command & Interaction, General Observable Helpers (+3 more)
 
 ### Community 1944 - "awareness-stage-mapper/SKILL.md"
 Cohesion: 0.13
@@ -14211,9 +14213,9 @@ Nodes (15): Competitor Profiling, Deep Profile (comprehensive), Handling Multipl
 Cohesion: 0.13
 Nodes (14): Based on Anthropic's reference implementation pattern, Computer Use Agents, Copy agent code, docker-compose.yml with security constraints, Dockerfile for sandboxed computer use environment, Expose VNC port only (not desktop directly), Install desktop environment, Install Python dependencies (+6 more)
 
-### Community 1959 - "context_snapshot.py"
-Cohesion: 0.22
-Nodes (7): ensure_data_dir(), list_snapshots(), main(), prune_snapshots(), read_latest(), read_snapshot(), save_snapshot()
+### Community 1959 - "docx-official/ooxml/scripts/unpack.py"
+Cohesion: 0.32
+Nodes (8): extract_archive_safely(), _extract_member(), _is_safe_destination(), _is_zip_symlink(), main(), pretty_print_xml(), safe_user_path(), _validate_archive_members()
 
 ### Community 1960 - "copywriting-psychologist/SKILL.md"
 Cohesion: 0.13
@@ -14423,6 +14425,10 @@ Nodes (14): CONTEXT GATHERING, DECISION MATRIX, ETHICAL GUARDRAILS, Execution St
 Cohesion: 0.13
 Nodes (15): 2.1 A Hipótese Do Scaling — Evolução Do Pensamento, 2.2 Emergence E O Problema Da Interpretabilidade, 2.3 Consciência, Sentience E O Problema Difícil, 2.4 Safety-First Como Princípio Estrutural — O Comprometimento Quasi-Religioso, 2.5 Compressão Como Compreensão, 2.6 Biologia Como Metáfora Central, 3.1 Alexnet (2012) — O Momento Que Mudou Tudo, 3.2 Sequence-To-Sequence Learning (2014) (+7 more)
 
+### Community 2013 - "lib/budget-summary.mjs"
+Cohesion: 0.31
+Nodes (10): buildBudgetSummary(), buildChatPreview(), buildExactChatMessage(), buildOptions(), buildPrintCheck(), buildQuestionPayload(), buildQuestionText(), renderBudgetSummaryMarkdown() (+2 more)
+
 ### Community 2014 - "jobs-to-be-done-analyst/SKILL.md"
 Cohesion: 0.13
 Nodes (14): CONTEXT GATHERING, DECISION MATRIX, ETHICAL GUARDRAILS, Execution Steps, FAILURE MODES - DO NOT DO THESE, Limitations, Mechanism, OUTPUT QUALITY CHECK (+6 more)
@@ -14511,9 +14517,9 @@ Nodes (14): CONTEXT GATHERING, DECISION MATRIX, ETHICAL GUARDRAILS, Execution St
 Cohesion: 0.13
 Nodes (15): `\echo text [ ... ]`, `\getenv psql_var env_var`, `\i` / `\include` filename, `\if` / `\elif` / `\else` / `\endif`, `\ir` / `\include_relative` filename, `\o` / `\out [ filename ]` / `\o [ |command ]`, `\p` / `\print`, `\prompt [ text ] name` (+7 more)
 
-### Community 2037 - "shutil"
-Cohesion: 0.05
-Nodes (37): extract_archive_safely(), _extract_member(), _is_safe_destination(), _is_zip_symlink(), main(), pretty_print_xml(), safe_user_path(), _validate_archive_members() (+29 more)
+### Community 2037 - "pptx-official/ooxml/scripts/unpack.py"
+Cohesion: 0.30
+Nodes (8): extract_archive_safely(), _extract_member(), _is_safe_destination(), _is_zip_symlink(), main(), pretty_print_xml(), safe_user_path(), _validate_archive_members()
 
 ### Community 2039 - "Pre-release Review"
 Cohesion: 0.13
@@ -14631,9 +14637,9 @@ Nodes (15): Availability, Best Practices, Checklist, Custom Glass Buttons, Do, D
 Cohesion: 0.13
 Nodes (14): Basic Scroll Position, Paging ScrollView, Parallax Effect, Scroll-Based Header Visibility, Scroll-Based Opacity, Scroll Position Tracking, Scroll Target Behavior, Scroll-to-Top Pattern (+6 more)
 
-### Community 2068 - "xctrace.py"
-Cohesion: 0.21
-Nodes (7): export_schema(), _find_text(), _run_export(), RunInfo, toc(), TraceInfo, version()
+### Community 2068 - "Standard options"
+Cohesion: 0.17
+Nodes (12): --azurefiles-account, --azurefiles-client-certificate-password, --azurefiles-client-certificate-path, --azurefiles-client-id, --azurefiles-client-secret, --azurefiles-connection-string, --azurefiles-env-auth, --azurefiles-key (+4 more)
 
 ### Community 2069 - "Condition-Based Waiting"
 Cohesion: 0.15
@@ -14708,8 +14714,8 @@ Cohesion: 0.13
 Nodes (14): CONTEXT GATHERING, DECISION MATRIX, ETHICAL GUARDRAILS, Execution Steps, FAILURE MODES - DO NOT DO THESE, Limitations, Mechanism, OUTPUT QUALITY CHECK (+6 more)
 
 ### Community 2087 - "weaviate-cookbooks/SKILL.md"
-Cohesion: 0.11
-Nodes (14): Canonical `.env` Template, Environment Requirements for Weaviate, External Provider Env Vars and Headers, Required Weaviate Auth, Usage Notes, User Fill Guidance (Required), Claude Safety Baseline (Recommended), `.env` (+6 more)
+Cohesion: 0.19
+Nodes (6): Canonical `.env` Template, Environment Requirements for Weaviate, External Provider Env Vars and Headers, Required Weaviate Auth, Usage Notes, User Fill Guidance (Required)
 
 ### Community 2088 - "Rules (must follow)"
 Cohesion: 0.13
@@ -14879,9 +14885,9 @@ Nodes (14): 1. Install the Repo, 2. Pick Your Persona, Bundles vs Workflows, Exa
 Cohesion: 0.14
 Nodes (14): Bước 1: Đảm bảo kỹ năng đã được thiết lập, Bước 2: Kích hoạt kỹ năng trong cuộc trò chuyện với AI, Bước 3: AI trở thành chuyên gia, 💡 Các Kỹ năng Phổ biến để Thử nghiệm, Cách 1: Duyệt thư mục này, Cách 2: Tìm kiếm theo từ khóa, Cách 3: Kiểm tra README chính, Cách sử dụng Kỹ năng (+6 more)
 
-### Community 2130 - "send_message.py"
-Cohesion: 0.21
-Nodes (10): api_call(), main(), _mask_token(), _safe_api_path(), _safe_api_url(), send_document_url(), send_location(), send_photo() (+2 more)
+### Community 2130 - "Advanced options"
+Cohesion: 0.17
+Nodes (12): Advanced options, --gcs-access-token, --gcs-auth-url, --gcs-client-credentials, --gcs-decompress, --gcs-description, --gcs-directory-markers, --gcs-encoding (+4 more)
 
 ### Community 2131 - "Shared Templates"
 Cohesion: 0.14
@@ -14896,8 +14902,8 @@ Cohesion: 0.14
 Nodes (13): Executing Plans, Limitations, Overview, Remember, Step 1: Load and Review Plan, Step 2: Execute Batch, Step 3: Report, Step 4: Continue (+5 more)
 
 ### Community 2134 - "create-expo-module"
-Cohesion: 0.06
-Nodes (31): add-platform-support, Choose the Module Type First, create-expo-module, Creation Options, Environment Variables, Feature detection, Feature Examples, Local module (+23 more)
+Cohesion: 0.14
+Nodes (14): add-platform-support, Choose the Module Type First, create-expo-module, Creation Options, Environment Variables, Feature detection, Local module, Local module (+6 more)
 
 ### Community 2135 - "1. Array Operations"
 Cohesion: 0.14
@@ -15096,8 +15102,8 @@ Cohesion: 0.14
 Nodes (14): --gcs-anonymous, --gcs-bucket-acl, --gcs-bucket-policy-only, --gcs-client-id, --gcs-client-secret, --gcs-env-auth, --gcs-location, --gcs-object-acl (+6 more)
 
 ### Community 2184 - "Advanced options"
-Cohesion: 0.14
-Nodes (13): Advanced options, Configuration, Limitations, Modification times and hashes, OpenDrive, --opendrive-access, --opendrive-chunk-size, --opendrive-description (+5 more)
+Cohesion: 0.07
+Nodes (24): Advanced options, Configuration, Files.com, --filescom-api-key, --filescom-description, --filescom-encoding, --filescom-password, --filescom-site (+16 more)
 
 ### Community 2185 - "Standard options"
 Cohesion: 0.14
@@ -15992,8 +15998,8 @@ Cohesion: 0.15
 Nodes (12): Comparison & Alternative Pages, Competitive Considerations, Content Marketing Focus, Content Priorities, Generative Engine Optimization (GEO) for SaaS, High Priority Pages, Industry Characteristics, Key Metrics to Track (+4 more)
 
 ### Community 2409 - "Component Composition"
-Cohesion: 0.15
-Nodes (13): Avatar always needs AvatarFallback, Button has no isPending or isLoading prop, Callouts use Alert, Card structure, Choosing between overlay components, Component Composition, Contents, Dialog, Sheet, and Drawer always need a Title (+5 more)
+Cohesion: 0.17
+Nodes (12): Avatar always needs AvatarFallback, Callouts use Alert, Card structure, Choosing between overlay components, Component Composition, Contents, Dialog, Sheet, and Drawer always need a Title, Empty states use Empty component (+4 more)
 
 ### Community 2410 - "Shader Programming GLSL"
 Cohesion: 0.15
@@ -16044,8 +16050,8 @@ Cohesion: 0.15
 Nodes (12): Best Practices Summary, Command Reference, Common Issues, Essential Commands, Installation, Quick Install, Resources, Troubleshooting (+4 more)
 
 ### Community 2422 - "queries.mjs"
-Cohesion: 0.14
-Nodes (16): defaultNormalize(), normalizeColdStart(), normalizerFor(), QUERIES, normalizeSummary(), Data collection, Error states and fallbacks, Real JSON shapes (+8 more)
+Cohesion: 0.12
+Nodes (18): classifyFrameworkSupport(), CORE_SUPPORTED_FRAMEWORKS, frameworkLabel(), LABELS, LIMITED_FRAMEWORKS, normalizeFramework(), Data collection, Error states and fallbacks (+10 more)
 
 ### Community 2423 - "View Transitions in Next.js"
 Cohesion: 0.15
@@ -16060,7 +16066,7 @@ Cohesion: 0.15
 Nodes (13): Advanced RAG Cookbook, Advanced RAG overview, Core Rules, Customisation Points, Done Criteria, Env Rules, LLM-created Filters, Prompt Engineering (+5 more)
 
 ### Community 2426 - "Import Data"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (12): CSV, Examples, File Formats, Import Data, JSON, JSONL, Output, Parameters (+4 more)
 
 ### Community 2427 - "Mandatory Requirements"
@@ -16459,6 +16465,10 @@ Nodes (12): Basic Usage, Configuration Best Practices, Core API, Embedding Dashb
 Cohesion: 0.17
 Nodes (12): Call hangs forever on first `@spaces.GPU` entry, `CUDA error … flash_fwd_launch_template.h: no kernel image is available for execution on the device` (or `:188: invalid argument`), `ImportError: cannot import name 'flash_attn_varlen_func' from 'flash_attn'` / model insists on `attn_implementation="flash_attention_2"`, Inference-time errors, `NotImplementedError: sgl_flash_attn3 is only supported on sm80 and above with CUDA >= 12.3`, `PicklingError` at call entry, `RecursionError` inside `gr.SelectData.__getattr__`, `RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at .../CUDACachingAllocator.cpp` (+4 more)
 
+### Community 2526 - "Writing Expo Modules"
+Cohesion: 0.18
+Nodes (9): Core File Shapes, expo-module.config.json, Limitations, Module Structure Reference, Practical Scaffolding Rules, Quick Start, References, When to Use (+1 more)
+
 ### Community 2527 - "Refinement & Evaluation Criteria"
 Cohesion: 0.17
 Nodes (11): 1. User Value, 2. Feasibility, 3. Differentiation, Assumption Audit, Core Evaluation Dimensions, Decision Framework, Might Be True (Nice to Have), Must Be True (Dealbreakers) (+3 more)
@@ -16595,9 +16605,9 @@ Nodes (11): Copy Options, Files vs Directories, Filter Options, Important Option
 Cohesion: 0.22
 Nodes (6): create_template(), delete_template(), list_templates(), main(), preview_template(), show_template()
 
-### Community 2562 - "Advanced options"
-Cohesion: 0.17
-Nodes (11): Advanced options, Configuration, Files.com, --filescom-api-key, --filescom-description, --filescom-encoding, --filescom-password, --filescom-site (+3 more)
+### Community 2562 - "apify-content-analytics/reference/scripts/run_actor.js"
+Cohesion: 0.38
+Nodes (9): displayQuickAnswer(), downloadResults(), main(), parseCliArgs(), pollUntilComplete(), printHelp(), reportSummary(), sleep() (+1 more)
 
 ### Community 2564 - "Advanced options"
 Cohesion: 0.17
@@ -16763,9 +16773,9 @@ Nodes (11): context_budget_tier, factory_components, lifecycle_stage, maturity_t
 Cohesion: 0.17
 Nodes (11): 1. Should Trigger, 2. Should Not Trigger, 3. Near Neighbors, A. Trigger Evaluation, B. Execution Evaluation, C. Revision Loop, D. Minimum QA By Skill Tier, Infrastructure or meta-skill (+3 more)
 
-### Community 2606 - "correlate.py"
-Cohesion: 0.25
-Nodes (5): build(), _build_time_profile_index(), _correlate_event(), _swiftui_overlaps(), _time_profile_hot_symbols()
+### Community 2606 - "Authentication {#authentication}"
+Cohesion: 0.20
+Nodes (10): Account and Shared Key, Authentication {#authentication}, Azure CLI tool `az` {#use_az}, Connection String, Fedrated Identity Credentials, Managed Service Identity Credentials {#use_msi}, SAS URL, Service principal with certificate (+2 more)
 
 ### Community 2607 - "🤖 Andru.ia Solutions Architect - Hybrid Engine (v2.0)"
 Cohesion: 0.18
@@ -17111,9 +17121,9 @@ Nodes (10): Answering Questions, EAS Workflows Skill, Expressions, Generating Wo
 Cohesion: 0.18
 Nodes (10): Building for Specific Platform, Building for TestFlight, Building Locally, Checking Build Status, EAS Configuration, Important: When Development Clients Are Needed, Installing Local Builds, Limitations (+2 more)
 
-### Community 2693 - "ai-studio-image/scripts/config.py"
-Cohesion: 0.18
-Nodes (5): get_all_api_keys(), get_api_key(), get_daily_usage_count(), safety_check_daily_limit(), safety_check_model()
+### Community 2693 - "vercel-optimize/references/scoring.md"
+Cohesion: 0.20
+Nodes (9): Discountable vs non-discountable SKUs, Impact framing — the magnitude rule, `impactLabel` schema, Playbook selection matrix, Quality floor and prune rules, Sort order and platform-rec cap, Step 4 — Score and report, Table of contents (+1 more)
 
 ### Community 2694 - "firecrawl-scraper"
 Cohesion: 0.18
@@ -17696,8 +17706,8 @@ Cohesion: 0.20
 Nodes (10): Chunking Without Overlap, Different Models for Document and Query Embedding, Embeddings Without Model Version Tracking, Hardcoded Chunk Size Without Justification, In-Memory Store in Production Code, Query Without User Filtering, Retrieval Without Result Limit, Semantic Search Without Filters (+2 more)
 
 ### Community 2840 - "AgentPhone"
-Cohesion: 0.13
-Nodes (14): Additional Resources, AgentPhone, Authentication, Best Practices, Confirm Before Destructive Actions, How It Works, Ideas: What You Can Build, Limitations (+6 more)
+Cohesion: 0.20
+Nodes (9): Additional Resources, AgentPhone, Authentication, How It Works, Ideas: What You Can Build, Limitations, Response Format, Voice Modes (+1 more)
 
 ### Community 2841 - "Agents"
 Cohesion: 0.20
@@ -17735,21 +17745,17 @@ Nodes (9): API Mocking Framework, Context, Do not use this skill when, Instructi
 Cohesion: 0.20
 Nodes (9): Collection Properties, Configuration, Examples, JavaScript and TypeScript, Key-Value Store Schema Properties, Key-Value Store Schema Reference, Properties, Python (+1 more)
 
-### Community 2850 - "Usage without account"
-Cohesion: 0.18
-Nodes (10): Advanced options, Metadata, Pixeldrain, --pixeldrain-api-key, --pixeldrain-api-url, --pixeldrain-description, --pixeldrain-root-folder-id, Standard options (+2 more)
-
 ### Community 2851 - "Kotlin + Compose: Idiomatic Efficiency Reference"
-Cohesion: 0.18
-Nodes (10): 1. Collections & Data Transformation {#collections}, 2. Null Safety {#null-safety}, 3. Functions & Lambdas {#functions}, 4. Classes & Objects {#classes}, 5. Coroutines & Flow {#coroutines}, 6. Compose UI {#compose}, 7. Anti-patterns specific to Kotlin {#antipatterns}, Kotlin + Compose: Idiomatic Efficiency Reference (+2 more)
+Cohesion: 0.20
+Nodes (9): 1. Collections & Data Transformation {#collections}, 2. Null Safety {#null-safety}, 3. Functions & Lambdas {#functions}, 4. Classes & Objects {#classes}, 5. Coroutines & Flow {#coroutines}, 7. Anti-patterns specific to Kotlin {#antipatterns}, Kotlin + Compose: Idiomatic Efficiency Reference, Limitations (+1 more)
 
 ### Community 2852 - "apify-influencer-discovery/reference/scripts/run_actor.js"
 Cohesion: 0.38
 Nodes (9): displayQuickAnswer(), downloadResults(), main(), parseCliArgs(), pollUntilComplete(), printHelp(), reportSummary(), sleep() (+1 more)
 
-### Community 2853 - "apify-market-research/reference/scripts/run_actor.js"
-Cohesion: 0.38
-Nodes (9): displayQuickAnswer(), downloadResults(), main(), parseCliArgs(), pollUntilComplete(), printHelp(), reportSummary(), sleep() (+1 more)
+### Community 2853 - "Avalonia, Zafiro & Reactive Rules"
+Cohesion: 0.25
+Nodes (7): Avalonia UI Rules, Avalonia, Zafiro & Reactive Rules, Canonical Patterns, DynamicData & Reactive Rules, Forbidden Anti-Patterns, The Mandatory Approach, Zafiro Guidelines
 
 ### Community 2854 - "apify-trend-analysis/reference/scripts/run_actor.js"
 Cohesion: 0.38
@@ -18263,9 +18269,9 @@ Nodes (9): API Base URL, Authenticated endpoints (free API key), Free endpoints 
 Cohesion: 0.20
 Nodes (9): Column lineage example, Extracting lineage from SQL logs, How push lineage is distinguished from query-derived lineage, Neo4j node expiry, Output manifest (include invocation_id), Overview, Pushing Table and Column Lineage, pycarlo models (+1 more)
 
-### Community 2983 - "redshift/_safe_paths.py"
-Cohesion: 0.40
-Nodes (7): _allow_external_paths(), read_json_file(), _resolve_local_path(), safe_existing_directory(), safe_input_json_path(), safe_output_json_path(), write_json_file()
+### Community 2983 - "Workflows"
+Cohesion: 0.25
+Nodes (8): Create Organization, Delete Organization, Get Existing Organization, Get Organization Collection, List Organizations, Update Organization Properties, Update Tags, Workflows
 
 ### Community 2984 - "snowflake/_safe_paths.py"
 Cohesion: 0.40
@@ -18516,8 +18522,8 @@ Cohesion: 0.20
 Nodes (9): Information Architecture, Instructions, Limitations, Navigation Patterns, Page Composition (from DESIGN-LANGUAGE.md), Screen Flow Rules, UX Flow Designer, When NOT to use (+1 more)
 
 ### Community 3048 - "vercel-optimize/SKILL.md"
-Cohesion: 0.06
-Nodes (26): After The User Chooses, Blocker Copy, Observability Plus Stop-And-Ask, Scanner-Only Mode, User Template, Why This Check Exists, Discountable vs non-discountable SKUs, Impact framing — the magnitude rule (+18 more)
+Cohesion: 0.07
+Nodes (24): defaultNormalize(), normalizeColdStart(), normalizerFor(), QUERIES, normalizeSummary(), `vercel metrics <id> --format json`, After The User Chooses, Blocker Copy (+16 more)
 
 ### Community 3049 - "Vercel Optimize"
 Cohesion: 0.10
@@ -19495,9 +19501,9 @@ Nodes (9): Ai_features, Basic Trigger-Action Pattern, Capabilities, Patterns, Pl
 Cohesion: 0.25
 Nodes (8): 1. Generate Slides, 2. Create Like This (Reference Image), 3. Create PDF Slides, 4. Generate Narration, 5. Download Slides Pages and Voices, 6. Search Themes, 7. Get Job Status, Endpoints
 
-### Community 3297 - "generate_narration.py"
-Cohesion: 0.24
-Nodes (5): generate_narration(), get_api_key(), list_voices(), main(), Create an Agent
+### Community 3297 - "list_voices"
+Cohesion: 0.25
+Nodes (7): list_voices(), Best Practices, Confirm Before Destructive Actions, Create an Agent, Phone Number Format, Rules, Security
 
 ### Community 3298 - "Advanced Features"
 Cohesion: 0.25
@@ -19595,9 +19601,9 @@ Nodes (8): Alert at 50% of budget, halt at 90%, API Costs Explode with Context G
 Cohesion: 0.25
 Nodes (7): 📐 Best Practices, 📇 Card, ↔️ EdgePanel, 📦 HeaderedContainer, Key Properties:, Semantic Containers, Slots:
 
-### Community 3322 - "mobile_audit.py"
-Cohesion: 0.36
-Nodes (3): main(), MobileAuditor, safe_user_path()
+### Community 3322 - "Shared Objects"
+Cohesion: 0.25
+Nodes (8): Feature Examples, Defining a Shared Object, Exposing via Class DSL, JS Usage, Shared Objects, SharedRef, Recommended Workflow, AsyncFunction
 
 ### Community 3323 - "bigquery-iceberg/_safe_paths.py"
 Cohesion: 0.40
@@ -19879,9 +19885,9 @@ Nodes (7): Expo Brownfield, Limitations, Pick an approach, References, Shared pr
 Cohesion: 0.25
 Nodes (7): Skip the Prompts, Submit, Tester Strategy, TestFlight, Tips, Troubleshooting, Why TestFlight First
 
-### Community 3394 - "databricks/_safe_paths.py"
-Cohesion: 0.40
-Nodes (7): _allow_external_paths(), read_json_file(), _resolve_local_path(), safe_existing_directory(), safe_input_json_path(), safe_output_json_path(), write_json_file()
+### Community 3394 - "fp-ts Quick Reference"
+Cohesion: 0.25
+Nodes (7): Common Imports, fp-ts Quick Reference, Limitations, One-Line Patterns, Pattern Match, When to Use, Which Type Should I Use?
 
 ### Community 3395 - "Native View Reference"
 Cohesion: 0.25
@@ -19919,9 +19925,9 @@ Nodes (8): 6. Migrating Promise chains to TaskEither, After (fp-ts), After (fp-t
 Cohesion: 0.25
 Nodes (8): 9. When NOT to Refactor, Code Touched by Non-FP Team Members, Performance-Critical Loops, Simple Synchronous Code, Test Code, Third-Party Library Interfaces, Trivial Null Checks, When the Error Type Doesn't Matter
 
-### Community 3404 - "Fault Locate — Step-by-Step Guide"
-Cohesion: 0.22
-Nodes (8): Fault Locate — Step-by-Step Guide, Step 1: Understand the Failure, Step 2: Identify the Entry Point, Step 3: Trace Backward from the Failure Point, Step 4: Trace Forward to Confirm, Step 5: Interprocedural Tracing, Step 6: Identify the Root Divergence, Step 7: Classify and Output
+### Community 3404 - "Project Setup Contract (All Cookbooks)"
+Cohesion: 0.25
+Nodes (8): Claude Safety Baseline (Recommended), `.env`, Git Baseline, `.gitignore`, Goal, Project Setup Contract (All Cookbooks), Required Files, Required Order
 
 ### Community 3405 - "Subdirectory Guidelines"
 Cohesion: 0.25
@@ -20448,8 +20454,8 @@ Cohesion: 0.25
 Nodes (7): Content Safety, Data Integrity, define.ini Safety, Path Safety, Safety and Data Integrity, Sensitive Data, Shell Safety
 
 ### Community 3538 - "Base vs Radix"
-Cohesion: 0.22
-Nodes (9): Accordion, Base vs Radix, Button / trigger as non-button element (base only), Composition: asChild (radix) vs render (base), Contents, Select, Select — multiple selection and object values (base only), Slider (+1 more)
+Cohesion: 0.08
+Nodes (21): Accordion, Base vs Radix, Button / trigger as non-button element (base only), Composition: asChild (radix) vs render (base), Contents, Select, Select — multiple selection and object values (base only), Slider (+13 more)
 
 ### Community 3539 - "Vector Index Tuning"
 Cohesion: 0.25
@@ -20459,9 +20465,9 @@ Nodes (7): Do not use this skill when, Instructions, Limitations, Resources, Saf
 Cohesion: 0.25
 Nodes (7): applicableFrameworksSyntax, lastVerified, ruleSkillRefs, $schema, schemaVersion, urls, version
 
-### Community 3541 - "Create Collection"
-Cohesion: 0.22
-Nodes (8): Create Collection, Examples, Inferring Schema from Data Files, Parameters, Property Definition Format, Supported Data Types, Supported Vectorizers, Usage
+### Community 3541 - "Common Patterns in Angor/Zafiro"
+Cohesion: 0.29
+Nodes (6): Benefits, Common Patterns in Angor/Zafiro, Error Handling Pipeline, Implementation, Mandatory Validation Pattern, Refreshable Collections
 
 ### Community 3542 - "Optimization Strategies"
 Cohesion: 0.25
@@ -20490,6 +20496,10 @@ Nodes (8): 1.4.10 Reflow (Level AA), 1.4.11 Non-text Contrast (Level AA), 1.4.12
 ### Community 3548 - "WCAG Audit Patterns"
 Cohesion: 0.25
 Nodes (7): Do not use this skill when, Instructions, Limitations, Resources, Safety, Use this skill when, WCAG Audit Patterns
+
+### Community 3549 - "Avalonia Zafiro Development"
+Cohesion: 0.29
+Nodes (7): Avalonia Zafiro Development, Core Pillars, Guides, Limitations, Procedure Before Writing Code, When to Use, Result
 
 ### Community 3550 - "Passo 10 - Verificacao de Negocio"
 Cohesion: 0.25
@@ -20651,13 +20661,13 @@ Nodes (6): Async Python Patterns, Do not use this skill when, Instructions, Limi
 Cohesion: 0.29
 Nodes (6): 🚫 Avoiding Converters, Interactions and Logic, 🧩 Simplified Interactions, When to use Converters?, Why use Behaviors?, 🎭 Xaml.Interaction.Behaviors
 
-### Community 3590 - "3.1 Script Templates"
-Cohesion: 0.25
-Nodes (8): 3.1 Script Templates, 3.2 When to Generate Scripts, 3.3 Script vs docker-compose.yml, 3. Environment Scripts Generation, `harness/scripts/seed-data.sh`, `harness/scripts/setup-env.sh`, `harness/scripts/start-server.sh`, `harness/scripts/teardown-env.sh`
+### Community 3590 - "Complete Practical Script Examples"
+Cohesion: 0.29
+Nodes (7): 1. Rename all text layers based on their contents, 2. Export each layer as a separate PNG, 3. Find and replace text across all text layers, 4. Grid of duplicate layers, 5. Apply watermark from URL, 6. Get all layer info as JSON, Complete Practical Script Examples
 
-### Community 3591 - "hugging-face-model-trainer/scripts/estimate_cost.py"
-Cohesion: 0.36
-Nodes (4): estimate_training_time(), extract_model_size(), main(), parse_args()
+### Community 3591 - "§3 UI & Design"
+Cohesion: 0.33
+Nodes (6): §3 UI & Design, Accessibility (Non-Negotiable), Design System First, Jetpack Compose UI Rules, Navigation, Responsive & Adaptive UI
 
 ### Community 3592 - "Bats Testing Patterns"
 Cohesion: 0.29
@@ -21863,9 +21873,9 @@ Nodes (6): App breaks when hitting API rate limits, Controlling AI Costs, Cost M
 Cohesion: 0.33
 Nodes (5): Algolia Search Integration, Collaboration, Delegation Triggers, Limitations, When to Use
 
-### Community 3897 - "Forms & Inputs"
-Cohesion: 0.25
-Nodes (8): Buttons inside inputs use InputGroup + InputGroupAddon, Contents, Field validation and disabled states, FieldSet + FieldLegend for grouping related fields, Forms & Inputs, Forms use FieldGroup + Field, InputGroup requires InputGroupInput/InputGroupTextarea, Option sets (2–7 choices) use ToggleGroup
+### Community 3897 - "§5 Error Handling"
+Cohesion: 0.33
+Nodes (6): §5 Error Handling, Crash Reporting, Error Classification, Offline / Network Resilience, Result / Either Pattern (Kotlin), The Golden Rule
 
 ### Community 3898 - "Antigravity Workflows Implementation Playbook"
 Cohesion: 0.33
@@ -22355,9 +22365,9 @@ Nodes (5): Installation, Instructions, Key Components, Limitations, When to Use
 Cohesion: 0.33
 Nodes (5): File placement with Expo Router, Instructions, Key Components, Platform-specific Android UI: `@expo/ui/jetpack-compose`, useNativeState
 
-### Community 4025 - "Universal `@expo/ui` components"
-Cohesion: 0.29
-Nodes (6): Components, Confirming the API, TextInput and useNativeState, Universal `@expo/ui` components, Usage, When to drop down to a platform-specific layer
+### Community 4025 - "§7 Build & Release"
+Cohesion: 0.33
+Nodes (6): §7 Build & Release, App Signing, Build Variants, CI/CD Pipeline, Gradle Best Practices (Native), Play Store Release Strategy
 
 ### Community 4026 - "Fal Audio"
 Cohesion: 0.33
@@ -23011,9 +23021,9 @@ Nodes (5): Important Options, Options, rclone rmdir, See Also, Synopsis
 Cohesion: 0.33
 Nodes (5): Important Options, Options, rclone rmdirs, See Also, Synopsis
 
-### Community 4190 - "§10 Development Roadmap"
-Cohesion: 0.29
-Nodes (7): §10 Development Roadmap, Phase 0 — Foundation (Week 1-2), Phase 1 — Core Features (Weeks 3-8), Phase 2 — Polish (Weeks 9-12), Phase 3 — Hardening (Weeks 12-14), Phase 4 — Release, Phase 5 — Post-Launch (Ongoing)
+### Community 4190 - "Configuration"
+Cohesion: 0.33
+Nodes (6): Configuration, Custom upload headers, Hashes, Modified time, Performance, Restricted filename characters
 
 ### Community 4191 - "Use case - Google Workspace account and individual Drive"
 Cohesion: 0.33
@@ -25731,9 +25741,9 @@ Nodes (4): 5.4 Alienacao Parental (Lei 12.318/2010), Definicao (Art. 2), Formas 
 Cohesion: 0.50
 Nodes (4): Basic MCP Server (TypeScript), MCP Benefits, MCP TOOL IMPLEMENTATION:, Tool Runner Pattern
 
-### Community 4882 - "framework-support.mjs"
-Cohesion: 0.43
-Nodes (6): classifyFrameworkSupport(), CORE_SUPPORTED_FRAMEWORKS, frameworkLabel(), LABELS, LIMITED_FRAMEWORKS, normalizeFramework()
+### Community 4882 - "Hybrid Search"
+Cohesion: 0.33
+Nodes (5): Examples, Hybrid Search, Output, Parameters, Usage
 
 ### Community 4883 - "Webhook response format"
 Cohesion: 0.50
@@ -26979,9 +26989,9 @@ Nodes (3): Options, rclone test memory, See Also
 Cohesion: 0.50
 Nodes (4): Env Auth, Env Auth: 1. Environment Variables, Env Auth: 2. Managed Service Identity Credentials, Env Auth: 3. Azure CLI credentials (as used by the az tool)
 
-### Community 5216 - "Critical directives"
-Cohesion: 0.33
-Nodes (6): 2. Authentication via job secrets + explicit hub_token injection, 3. JobInfo attribute, 4. Required training flags and HfArgumentParser boolean syntax, 5. Timeout management, 6. Trackio monitoring, Critical directives
+### Community 5216 - "Model & hardware selection"
+Cohesion: 0.40
+Nodes (5): Hardware recommendation, Model & hardware selection, Recommended image classification models, Recommended object detection models, Recommended SAM/SAM2 segmentation models
 
 ### Community 5217 - "Object-lock enabled S3 bucket"
 Cohesion: 0.50
@@ -28547,29 +28557,33 @@ Nodes (3): If you need dynamic values:, Make approach:, Zapier approach:
 Cohesion: 0.33
 Nodes (6): Account & Authentication, Critical Settings, Dataset Requirements — Image Classification, Dataset Requirements — Object Detection, Dataset Requirements — SAM/SAM2 Segmentation, Prerequisites Checklist
 
-### Community 6424 - "Phone Numbers"
+### Community 6423 - "Messages & Conversations"
 Cohesion: 0.50
-Nodes (4): Buy a Phone Number, List Phone Numbers, Phone Numbers, Release a Phone Number
+Nodes (4): Get a Conversation, Get Messages for a Number, List Conversations, Messages & Conversations
+
+### Community 6424 - "Env Auth"
+Cohesion: 0.50
+Nodes (4): Env Auth, Env Auth: 1. Environment Variables, Env Auth: 2. Managed Service Identity Credentials, Env Auth: 3. Azure CLI credentials (as used by the az tool)
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `PackageDescription`, `SwiftUI`, `.body`, `XDG_CONFIG_HOME`, `HF_ENDPOINT` (+8 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 64136 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **904 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **898 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `None` connect `None` to `invariant-guard — Correctness-First Coding`, `Convergence & optimization debugging — it runs, doesn't crash, but won't learn (or learns badly)`, `Complete API Reference`, `RTStream Reference`, `Fault Locate — Step-by-Step Guide`, `GitLab Automation via Rube MCP`, `throughput-profiling.md`, `Interactive Debugger`, `utility-types.ts`, `PydanticAI — Typed AI Agents in Python`, `Capture Reference`, `Timeline Editing Guide`, `Search & Indexing Guide`, `Cosmos DB Service Implementation`, `Import Data`, `Robius Event and Action Patterns Skill`?**
+- **Why does `None` connect `Timeline Editing Guide` to `invariant-guard — Correctness-First Coding`, `Convergence & optimization debugging — it runs, doesn't crash, but won't learn (or learns badly)`, `Complete API Reference`, `Option`, `RTStream Reference`, `GitLab Automation via Rube MCP`, `throughput-profiling.md`, `Interactive Debugger`, `utility-types.ts`, `PydanticAI — Typed AI Agents in Python`, `Generative Media Guide`, `Capture Reference`, `Search & Indexing Guide`, `weaviate/SKILL.md`, `Cosmos DB Service Implementation`, `Import Data`, `Robius Event and Action Patterns Skill`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `PackageDescription`, `SwiftUI`, `.body` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.1422475106685633 - nodes in this community are weakly interconnected._
-- **Why does `User` connect `rest-api-template.py` to `Azure.ResourceManager.MongoDBAtlas SDK`?**
+  _Cohesion score 0.14414414414414414 - nodes in this community are weakly interconnected._
+- **Why does `Service Account support` connect `rest-api-template.py` to `Configuration`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Should `Product` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
-- **Why does `Service Account support` connect `rest-api-template.py` to `Configuration`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Should `DESIGN_NOTES — BDRIS citizen portal (a2i UI Design Challenge)` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+- **Should `CrossFrame v5 Section Digest Index` be split into smaller, more focused modules?**
+  _Cohesion score 0.005154639175257732 - nodes in this community are weakly interconnected._

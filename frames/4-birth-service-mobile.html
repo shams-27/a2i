@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — জন্ম নিবন্ধন আবেদন (মোবাইল)</title>
+  <title data-i18n="page.applyMobile">জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — জন্ম নিবন্ধন আবেদন (মোবাইল)</title>
   <meta name="description" content="জন্ম ও মৃত্যু নিবন্ধনের আবেদন, আবেদনের অবস্থা ও সনদ যাচাইয়ের অনলাইন সেবা।">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,16 +61,18 @@
       </div>
 
       <div class="mobile-menu" id="mobile-menu" hidden data-component="Nav/MobileMenu">
+        <div class="mobile-menu__links" data-component="Nav/MenuLinks">
         <a class="btn btn--outline" href="2-home-mobile.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span data-i18n="nav.home">হোম</span></a>
         <a class="btn btn--outline" href="#services"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span data-i18n="nav.services">সেবা</span></a>
         <a class="btn btn--outline" href="#guide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span data-i18n="nav.guide">কাগজপত্র</span></a>
         <a class="btn btn--outline" href="#notices"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span data-i18n="nav.notices">বিজ্ঞপ্তি</span></a>
         <button class="btn btn--outline" type="button" data-action="open-status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-i18n="nav.status">আবেদনের অবস্থা</span></button>
         <button class="btn btn--outline" type="button" data-action="open-verify"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav.verify">সনদ যাচাই</span></button>
+        </div>
         <a class="btn btn--primary btn--block" href="4-birth-service-mobile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="nav.apply">আবেদন করুন</span></a>
         <div class="mobile-menu__utils" data-component="Nav/MenuUtils">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>
           <div class="lang-toggle" role="group" data-i18n-aria="lang.group" aria-label="ভাষা নির্বাচন" data-component="Control/LangToggle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>
             <button class="lang-toggle__btn is-active" type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
             <span class="lang-toggle__sep" aria-hidden="true">|</span>
             <button class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -117,28 +119,28 @@
             <span class="step__index" aria-hidden="true">১</span>
             <span class="step__label">
               <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
-              <span data-i18n="step.1">১ যোগ্যতা ও ধরন</span>
+              <span data-i18n="step.1">যোগ্যতা ও ধরন</span>
             </span>
           </button>
           <button class="step is-complete" type="button" data-step="2">
             <span class="step__index" aria-hidden="true">২</span>
             <span class="step__label">
               <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
-              <span data-i18n="step.2">২ শিশুর তথ্য</span>
+              <span data-i18n="step.2">শিশুর তথ্য</span>
             </span>
           </button>
           <button class="step is-active" type="button" data-step="3" aria-current="step">
             <span class="step__index" aria-hidden="true">৩</span>
             <span class="step__label">
               <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
-              <span data-i18n="step.3">৩ কাগজপত্র</span>
+              <span data-i18n="step.3">কাগজপত্র</span>
             </span>
           </button>
           <button class="step" type="button" data-step="4">
             <span class="step__index" aria-hidden="true">৪</span>
             <span class="step__label">
               <svg class="step__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4 10-10"/></svg>
-              <span data-i18n="step.4">৪ যাচাই ও দাখিল</span>
+              <span data-i18n="step.4">যাচাই ও দাখিল</span>
             </span>
           </button>
         </nav>
@@ -827,8 +829,8 @@
     <fieldset class="drawer__group">
       <legend class="drawer__legend" data-i18n="drawer.textSize">লেখার আকার</legend>
       <div class="segmented" role="group" data-i18n-aria="drawer.textSize" aria-label="লেখার আকার">
-        <button class="segmented__btn" type="button" data-setting="text-scale" data-value="100" aria-pressed="true"><span class="num">১০০%</span></button>
-        <button class="segmented__btn" type="button" data-setting="text-scale" data-value="125" aria-pressed="false"><span class="num">১২৫%</span></button>
+        <button class="segmented__btn" type="button" data-setting="text-scale" data-value="100" aria-pressed="true"><span class="num" data-i18n="scale.100">১০০%</span></button>
+        <button class="segmented__btn" type="button" data-setting="text-scale" data-value="125" aria-pressed="false"><span class="num" data-i18n="scale.125">১২৫%</span></button>
       </div>
     </fieldset>
 
