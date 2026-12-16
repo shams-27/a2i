@@ -246,6 +246,21 @@
   font-weight: 600;
   color: var(--color-primary);
   margin-top: auto; /* pin to the tile bottom so cues line up across a row */
+  border-top: 1px dashed var(--color-border); /* dashed rule above the action */
+  padding-top: var(--space-3);
+}
+
+/* Hairline after the titles, before the description (the flex/grid gap spaces it evenly) */
+.tile__rule {
+  border-top: 1px solid var(--color-border);
+}
+
+.tile--featured .tile__rule {
+  border-top-color: var(--color-on-dark-muted); /* dark-green ground needs a light rule */
+}
+
+.tile--featured .tile__cue {
+  border-top-color: var(--color-on-dark-muted);
 }
 
 .tile--featured {
@@ -284,7 +299,7 @@
 .tile--wide {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr; /* +1 row for the titles divider */
   align-items: start;
   gap: var(--space-3);
 }
@@ -294,6 +309,10 @@
 .tile--wide .tile__icon,
 .tile--wide .tile__titles {
   grid-row: 1;
+}
+.tile--wide .tile__rule {
+  grid-column: 1 / -1;
+  grid-row: 2;
 }
 .tile--wide .tile__desc,
 .tile--wide .tile__meta,
@@ -406,7 +425,7 @@
 }
 
 .field__control:hover {
-  border-color: var(--slate-400);
+  border-color: var(--slate-600);
 }
 
 .field__control:focus {
@@ -535,7 +554,7 @@ textarea.field__control {
   width: 52px;
   height: 30px;
   background: var(--slate-300);
-  border: 2px solid var(--slate-400);
+  border: 2px solid var(--slate-500);
   border-radius: var(--radius-pill);
   transition: background-color var(--dur-fast) var(--ease-out);
 }
@@ -1013,77 +1032,6 @@ textarea.field__control {
   overflow: visible;
 }
 
-/* ---------- Accessibility drawer ---------- */
-.drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 55;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  width: min(400px, 100%);
-  height: 100%;
-  padding: var(--space-5);
-  overflow: auto;
-  background: var(--color-surface);
-  border-left: 1px solid var(--color-border);
-  box-shadow: var(--shadow-lg);
-}
-
-.drawer[hidden] {
-  display: none;
-}
-
-.drawer--inflow {
-  position: static;
-  height: auto;
-  border-left: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.drawer__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.drawer__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.drawer__legend {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  text-transform: none;
-  color: var(--color-text-muted);
-}
-
-.segmented {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.segmented__btn {
-  flex: 1;
-  min-height: 44px;
-  font-weight: 600;
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  color: var(--color-text-muted);
-}
-
-.segmented__btn[aria-pressed="true"] {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
 /* ---------- Result block (overlay lookups) ---------- */
 .result {
   display: flex;
@@ -1211,16 +1159,40 @@ textarea.field__control {
   margin: var(--space-6) var(--gutter) var(--space-4) 0;
 }
 
-body:has(.app-layout) .helpline {
+/* Application pages keep the bottom widget in-flow so it never sits over a
+   form field; the header disclosure is a separate, positioned variant. */
+body:has(.app-layout) .frame > .helpline {
   position: static;
+}
+
+/* Desktop frames: the trigger lives in the header actions (left of the
+   language toggle). The panel is absolute only while open, so the default
+   captured frame still contains no overlay. */
+.site-header .helpline {
+  position: relative;
+  inset: auto; /* neutralize the widget's sticky lift (bottom: space-4) */
+  z-index: 32;
+  flex-direction: row;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.site-header .helpline__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
 }
 
 .helpline__panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  min-width: 240px;
-  padding: var(--space-4);
+  gap: var(--space-2);
+  width: min(380px, calc(100vw - 2 * var(--space-2))); /* 8px edge margins on mobile so the 2x phone number fits one line */
+  max-height: calc(100dvh - 112px); /* short screens scroll instead of clipping */
+  overflow-y: auto;
+  padding: var(--space-3);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -1232,7 +1204,7 @@ body:has(.app-layout) .helpline {
 }
 
 .helpline__title {
-  margin: 0 0 var(--space-1);
+  margin: 0; /* the panel's flex gap does the spacing */
   font-size: var(--text-md);
   font-weight: 700;
   line-height: var(--leading-heading);
@@ -1252,15 +1224,79 @@ body:has(.app-layout) .helpline {
 }
 
 .helpline__link:hover {
-  background: var(--color-primary-tint);
+  background: var(--color-primary-edge); /* tint-strong is taken by the hotline row — edge reads on every row */
 }
 
-.helpline__desc {
-  margin-left: auto;
+/* Contact numbers render at 2x body size; they wrap instead of clipping when
+   the panel is narrower than the digits (mobile, 125% text) */
+.helpline__panel .helpline__link {
+  padding-inline: var(--space-1); /* reclaim width so the 2x number stays on one line */
+  gap: var(--space-1);
+}
+
+.helpline__panel .helpline__link[href^="tel"] {
+  font-size: 2em;
+  overflow-wrap: anywhere;
+}
+
+.helpline__panel .helpline__link[href^="tel"] svg {
+  width: 0.7em; /* keep the icon optically matched to the bigger digits */
+  height: 0.7em;
+  flex: none;
+}
+
+.helpline__link svg,
+.helpline__toggle svg {
+  transform: translateY(-0.07em); /* center on the text ink, not the 1.65 line box */
+}
+
+html[lang="en"] .helpline__link[href^="tel"] svg {
+  transform: translateY(-0.135em); /* Latin digits have no descenders, so their ink sits higher */
+}
+
+/* Contact card rows: each contact method sits in its own bordered container */
+.contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.contact-row__label {
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-muted);
 }
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Hairline between stacked emails (only the email row has sibling items) */
+.contact-item + .contact-item {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-1);
+}
+
+.contact-row__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.contact-row__addr {
+  font-style: normal;
+}
+
+/* Distinct background per contact method (panel children: title + 4 rows) */
+.helpline__panel .contact-row:nth-of-type(1) { background: var(--color-primary-tint-strong); } /* হটলাইন */
+.helpline__panel .contact-row:nth-of-type(2) { background: var(--color-surface-sunken); }       /* ফোন */
+.helpline__panel .contact-row:nth-of-type(3) { background: var(--color-info-bg); }             /* ইমেইল */
+.helpline__panel .contact-row:nth-of-type(4) { background: var(--color-alert-tint); }          /* ঠিকানা */
 
 .helpline__toggle {
   min-height: 48px;

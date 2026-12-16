@@ -211,30 +211,34 @@
   padding-inline: var(--space-2);
 }
 
-/* Language and accessibility each carry their own box on one line. Wraps
-   instead of clipping when 125% text makes the row too wide. */
+/* The language row spans the full menu width so it reads as one more
+   bordered row instead of a stranded box: globe + label at the shared left
+   column, toggle pushed to the right edge. Wraps instead of clipping when
+   125% text makes the row too wide. */
 .mobile-menu__utils {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
 }
 
-/* The globe rides inside the language box */
 .mobile-menu__utils .lang-toggle {
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   padding-inline: var(--space-3);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-md);
 }
 
-/* Compact toggle so globe + toggle + label stay on one line */
-.mobile-menu__utils .lang-toggle__btn {
-  padding-inline: var(--space-2);
+/* Grows so the toggle group sits flush with the other rows' right edge */
+.mobile-menu__utils .lang-toggle__label {
+  flex: 1;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
-.mobile-menu__utils .btn {
-  margin-left: auto;
+/* Compact buttons so globe + label + toggle hold one line at 390px */
+.mobile-menu__utils .lang-toggle__btn {
+  padding-inline: var(--space-2);
 }
 
 /* ---------- Hero ---------- */
@@ -299,40 +303,6 @@
   color: var(--color-text-muted);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  list-style: none;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text);
-  text-decoration: none;
-  background: var(--color-surface);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-sm);
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.chip:hover {
-  border-color: var(--color-primary-edge);
-  color: var(--color-primary-hover);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
 
 .hero__art {
   display: flex;
@@ -347,6 +317,11 @@
   justify-content: center;
   gap: var(--space-4);
   width: 100%;
+}
+
+.hero__art-row svg {
+  width: 100%; /* fill the art column instead of the fixed 360px */
+  height: auto; /* keep the viewBox ratio when width is set */
 }
 
 /* ---------- Sections ---------- */
@@ -872,21 +847,6 @@
   flex-direction: column;
 }
 
-/* Quick actions: even 2×2 grid instead of a ragged wrap */
-.frame--mobile .chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.frame--mobile .chip {
-  justify-content: center;
-  width: 100%; /* fill the grid cell — inline-flex chips otherwise hug their label */
-  min-height: 48px;
-  padding-inline: var(--space-3);
-  text-align: center;
-}
-
 .frame--mobile .section {
   padding-block: var(--space-7);
 }
@@ -941,6 +901,9 @@
 .frame--mobile .app-layout {
   display: flex;
   flex-direction: column;
+  /* The desktop grid rule's align-items: start also kills cross-axis stretch
+     here, so the sidebar collapsed to fit-content (252px of 358px). */
+  align-items: stretch;
   gap: var(--space-4);
   padding-bottom: var(--space-5);
 }
@@ -1005,6 +968,9 @@ html:has(.action-bar.is-sticky) {
 
 .action-bar__row .btn {
   flex: 1;
+  /* Compact: 12px sides keeps "সংরক্ষণ করে এগিয়ে যান" on one line at 390px
+     (back button already sits at 12px). 125% text wraps instead of clipping. */
+  padding-inline: var(--space-3);
 }
 
 .action-bar__row .btn[data-action="back"] {
@@ -1099,13 +1065,6 @@ html:has(.action-bar.is-sticky) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-}
-
-/* ---------- Accessibility drawer content ---------- */
-.drawer__footer {
-  margin-top: auto;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
 }
 
 /* ---------- Component sheet / launcher (not capture frames) ---------- */

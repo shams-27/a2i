@@ -16,14 +16,14 @@ Design contract for the four frames. Build follows this file; `PRODUCT.md` holds
 | `--green-100/50` | `#E3F1EC` / `#F1F8F5` | tinted icon badges, tonal surfaces |
 | `--red-600` | `#F42A41` | small highlights only — never errors, never text (4.0:1 on white fails) |
 | `--amber-700/100` | `#B45309` / `#FEF3E2` | alerts, 45-day window, active step |
-| `--ink-900/700/600` | `#0F172A` / `#1E293B` / `#475569` | text, secondary, muted |
-| `--line` | `#E2E8F0` | decorative borders and dividers only (1.2:1, not for inputs) |
-| `--input-border` | `#64748B` | input, select, checkbox, and upload-slot borders (≥3:1) |
+| `--color-text` / `-muted` / `-faint` (slate-900/700/600) | `#0F172A` / `#334155` / `#475569` | text, secondary, muted — contrast-raised one step within the slate family (≥7:1 on the cream ground) |
+| `--color-border` (slate-400) | `#94A3B8` | card, pill, tab, divider, and menu-box chrome (2.6:1 on white — structure, not control boundaries) |
+| `--color-border-strong` (slate-500) | `#64748B` | control boundaries: input, select, outline button, upload slot, language box (4.8:1 on white, ≥3:1) |
 | `--canvas` / `--surface` | `#FDFAF3` / `#FFFFFF` | cream page ground at 50% strength (50% `#FBF6E7` + 50% white) / cards — white only on cards, controls and chrome; full-width section bands (`.section--sheet`) run `--canvas`, so the cream ground carries the page |
 
 Semantic aliases (`--color-primary`, `--color-text`, `--color-border`, …) are what components consume; `[data-theme="contrast"]` overrides only the semantic layer (black text, `#000` borders, `#00563F` primary, tints become plain white). All text ≥4.5:1, large/UI ≥3:1. Status = icon + text + color, never color alone.
 
-Verified pairs: `#006A4E` on white 6.6:1 · on `#FDFAF3` 6.4:1 · on `#E3F1EC` 5.7:1 · white on `#006A4E` 6.6:1 · white on `#003E2D` 12.2:1 · `#475569` on `#FDFAF3` 7.3:1 · `#B45309` on white 5.0:1 · `#B45309` on `#FEF3E2` 4.6:1 (tight margin: do not lighten the amber or darken the tint). Re-check any new pair before use.
+Verified pairs: `#006A4E` on white 6.6:1 · on `#FDFAF3` 6.4:1 · on `#E3F1EC` 5.7:1 · white on `#006A4E` 6.6:1 · white on `#003E2D` 12.2:1 · `#334155` on `#FDFAF3` 9.9:1 (muted) · `#475569` on `#FDFAF3` 7.3:1 (faint) · `#64748B` on white 4.8:1 (control boundary) · `#B45309` on white 5.0:1 · `#B45309` on `#FEF3E2` 4.6:1 (tight margin: do not lighten the amber or darken the tint). Re-check any new pair before use.
 
 ## Type
 
@@ -39,16 +39,15 @@ Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows car
 ## Components (css/components.css)
 
 - **Button** `primary | secondary | outline | ghost | icon`, states `default hover focus disabled loading`, ≥44px (mobile primary 48), wrapping labels, action-verb copy.
-- **Card / Tile**: surface card, tinted icon badge (36px inline SVG, 1.75–2px stroke, `currentColor`), title, 1–2 line benefit, metadata pills, action cue. Varied sizes: one featured (dark green, spans 2), one wide checklist (spans 2), four standard.
-- **Pill / Badge / Tag**: metadata chips, status badges (icon+text+color), tag pills for notices.
-- **Input**: label above, hint via `aria-describedby`, border `--input-border`, error `.is-error` with icon+text.
+- **Card / Tile**: surface card, tinted icon badge (36px inline SVG, 1.75–2px stroke, `currentColor`), title, hairline `--color-border` divider after the titles (`--color-on-dark-muted` on the featured tile; empty `Tile/Divider` span so Figma imports it as a layer), 1–2 line benefit, metadata pills, action cue preceded by a dashed `--color-border` rule (border-top on the cue itself). Varied sizes: one featured (dark green, spans 2), one wide checklist (spans 2), four standard.
+- **Pill / Badge / Tag**: metadata chips, status badges (icon+text+color), tag pills for notices. (The hero's four quick-action pills were removed at the owner's request — no `.chip` markup or CSS remains.)
+- **Input**: label above, hint via `aria-describedby`, border `--color-border-strong`, error `.is-error` with icon+text.
 - **Stepper**: 4 steps, `aria-current="step"`, active = amber ground + icon, complete = green check, clickable, wraps on mobile.
 - **Upload slot**: button that cycles `প্রয়োজন → সংযুক্ত হয়েছে` (state class `.is-attached`), file-type/size reminder.
 - **Tab / Tabpanel**: pill tabs with `role=tablist`, keyboard arrows.
 - **Overlay**: dialog with backdrop (fixed only when open; in-flow in `/states/`), focus trap, Esc, close button.
-- **Drawer**: accessibility panel, `aria-expanded` trigger, in-flow variant for states.
-- **Helpline widget**: hotlines ৩৩৩ / ৯৯৯ / ১৬১৫২ as a bottom-right disclosure (`aria-expanded`, Esc and outside-click close). In-flow above the footer in the captured frame, CSS `sticky` while scrolling (never `fixed`), `static` on application pages so it never covers a form field.
-- **Mobile menu**: flat single list where every row is a bordered box (same frame as the status/verify outline buttons; `আবেদন করুন` stays a filled box), each row led by a 20px inline-SVG icon at a shared left column (২০px, `currentColor`, `aria-hidden`) — nav links (হোম / সেবা / কাগজপত্র / বিজ্ঞপ্তি), status + verify, apply — each row its own box — then the globe sits inside the language-toggle group, so the toggle gets its own 2px `--color-border-strong` box and the accessibility button its own outline box on the same row (the row wraps at 125% text instead of clipping). The hamburger button sits at the right edge of the mobile header (DOM order matches visual order). No identity block (the brand mark carries it in the header) and no helpline group (hotlines live in the helpline widget and footer). On desktop the language toggle and accessibility icon button sit in the header actions instead.
+- **Helpline**: hotline ১৬১৫২ as a disclosure (`aria-expanded`, Esc and outside-click close). The panel is a contact card: title `যোগাযোগ` plus four bordered `Contact/Row` containers, each with its own token tint — হটলাইন `--color-primary-tint-strong`, ফোন `--color-surface-sunken`, ইমেইল `--color-info-bg`, ঠিকানা `--color-alert-tint` (status tokens reused as decorative row tints; link hover is `--color-primary-edge` so it reads on every tint) — হটলাইন ১৬১৫২ (with the free-call note), ফোন `+৮৮০২২২৩৩৫৫৮৮৪`, ইমেইল ×3 (`help@` citizen/applicant, `support@` software, `grievance@` complaints, separated by hairline `--color-border` dividers), ঠিকানা (Local Government Division, Paribahan Pool Bhaban 9th floor) — every value a `tel:`/`mailto:` link; the two contact numbers render at 2× body size (`font-size: 2em` on `[href^="tel"]`, so they scale with 125% text) and must stay on one line at 390px: the panel is `min(380px, 100vw − 16px)` (8px edge margins on mobile) with `space-2` row padding and `space-1` link padding/gap, which fits the 286px-wide Bengali number; at 125% text it wraps instead of clipping (panel scrolls internally) — these contact details are owner-supplied, not invented. On desktop frames the trigger sits in the header actions (left of the `বাংলা | EN` toggle) and the panel drops below it; on mobile frames it stays a bottom-right widget — in-flow above the footer in the captured frame, CSS `sticky` while scrolling (never `fixed`), `static` on the mobile application page so it never covers a form field.
+- **Mobile menu**: flat single list where every row is a bordered box (same frame as the status/verify outline buttons; `আবেদন করুন` stays a filled box), each row led by a 20px inline-SVG icon at a shared left column (২০px, `currentColor`, `aria-hidden`) — nav links (হোম / সেবা / কাগজপত্র / বিজ্ঞপ্তি), status + verify, apply — each row its own box — then the language row is one full-width 2px `--color-border-strong` box — globe and the `ভাষা` (`Language`) label at that same shared left column, the `বাংলা | EN` toggle flush right (the row wraps at 125% text instead of clipping). The hamburger button sits at the right edge of the mobile header (DOM order matches visual order). No identity block (the brand mark carries it in the header) and no helpline group (hotlines live in the helpline widget on mobile, the header actions on desktop, and the footer). On desktop the language toggle sits in the header actions instead.
 - **Motif components** (`data-component="Motif/…"`): see below.
 
 ## Motif set and usage rules
@@ -67,16 +66,16 @@ If a motif competes with legibility, it is removed, not dimmed further.
 
 | Frame | File | Width | Notes |
 |---|---|---|---|
-| 1 Home Desktop | `frames/1-home-desktop.html` | 1440 | header (brand, nav, accessibility, language), hero + chips, 6 tiles (varied), quick-guide tabs, notices, support footer |
+| 1 Home Desktop | `frames/1-home-desktop.html` | 1440 | header (brand, nav, accessibility, language), hero + lookup, 6 tiles (varied), quick-guide tabs, notices, support footer |
 | 2 Home Mobile | `frames/2-home-mobile.html` | 390 | compact header + menu, action bar, stacked/2-col tiles, ≥48px targets |
-| 3 Birth App Desktop | `frames/3-birth-service-desktop.html` | 1440 | breadcrumb, 4-step stepper (default step 3), form, summary sidebar, help callout |
+| 3 Birth App Desktop | `frames/3-birth-service-desktop.html` | 1440 | breadcrumb, 4-step stepper (default step 3), form, summary sidebar |
 | 4 Birth App Mobile | `frames/4-birth-service-mobile.html` | 390 | compact stepper, single column, bottom action bar (see Bottom action bar rule) |
 
-Extras: `index.html` launcher, `components/components.html` sheet, `states/` (`home-english`, `birth-submitted` required; optional states reuse `.is-active`, `.is-complete`, `.is-error`, `[data-theme="contrast"]`, `[data-text-scale="125"]`).
+Extras: `index.html` launcher, `components/components.html` sheet, `states/` (`home-english`, `birth-submitted` required; optional states reuse `.is-active`, `.is-complete`, `.is-error`, `[data-theme="contrast"]`).
 
 ## Interaction inventory (light by design)
 
-Stepper (switch/save/submit→confirmation) · address toggle · upload cycle · status/verify overlays with 17-digit dual-script validation and sample lookup (pending ↔ issued) · accessibility drawer (contrast, text scale 100/125, reduced motion, strong focus) · `বাংলা | EN` toggle · mobile menu. All state persisted in `localStorage` inside `try/catch`.
+Stepper (switch/save/submit→confirmation) · address toggle · upload cycle · status/verify overlays with 17-digit dual-script validation and sample lookup (pending ↔ issued) · `বাংলা | EN` toggle · mobile menu. All state persisted in `localStorage` inside `try/catch`. Contrast/motion/focus have no UI and stay attribute/localStorage-only.
 
 ## Copy rules
 
@@ -118,12 +117,12 @@ Every flow and component must have a designed state, in both languages:
 
 ## Sample data
 
-All identifiers and notices are fictional: certificate `১৯৯০০১২৩৪৫৬৭৮৯০১২`, application `২০২৬-জন্ম-০১২৮৪৭`, hotlines ৩৩৩ / ৯৯৯ / ১৬১৫২ (as supplied by the brief). Do not replace them with real-looking personal data.
+All identifiers and notices are fictional: certificate `১৯৯০০১২৩৪৫৬৭৮৯০১২`, application `২০২৬-জন্ম-০১২৮৪৭`, hotline `১৬১৫২` (the brief supplied ৩৩৩ / ৯৯৯ / ১৬১৫২; only ১৬১৫২ is kept as relevant to this site). Do not replace them with real-looking personal data.
 
 ## Definition of done (per frame)
 
 - [ ] Uses only tokens; no raw hex outside `tokens.css`
-- [ ] Contrast verified for any new color pair; input borders use `--input-border`
+- [ ] Contrast verified for any new color pair; input borders use `--color-border-strong` (≥3:1)
 - [ ] Bengali and English both complete; no clipping at 125% text
 - [ ] Default state passes the Figma-import CSS rules (no fixed/backdrop-filter/clip-path/blend)
 - [ ] Keyboard and screen-reader pass; focus visible everywhere

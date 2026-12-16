@@ -116,7 +116,7 @@ textarea {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--slate-400) var(--slate-100);
+  scrollbar-color: var(--slate-500) var(--slate-100);
 }
 
 ::-webkit-scrollbar {
@@ -129,13 +129,13 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--slate-400);
+  background: var(--slate-500);
   border-radius: var(--radius-pill);
   border: 2px solid var(--slate-100);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--slate-500);
+  background: var(--slate-600);
 }
 
 /* ---- Focus: visible ring ≥3:1, never removed ---- */
