@@ -24,7 +24,7 @@ Citizen-first re-presentation of bdris.gov.bd: card/tile service discovery, a pl
 
 ## Operating Context
 
-Static site opened via `python3 -m http.server` or GitHub Pages; frames captured at fixed widths (1440px desktop, 390px mobile) and imported to Figma via html.to.design or Figma MCP as one frame per page. One 4-page PDF exported Frame 1→4. Light vanilla-JS interactivity only (stepper, overlays, a11y drawer, language toggle with localStorage).
+Static site opened via `python3 -m http.server` or GitHub Pages; frames captured at fixed widths (1440px desktop, 390px mobile) and imported to Figma via html.to.design or Figma MCP as one frame per page. One 4-page PDF exported Frame 1→4. Light vanilla-JS interactivity only (stepper, overlays, text-size toggle, language toggle with localStorage).
 
 ## Capabilities and Constraints
 
@@ -34,7 +34,7 @@ Static site opened via `python3 -m http.server` or GitHub Pages; frames captured
 - Live text only (never text in images), inline SVG icons, no icon fonts, no emoji icons. Sole raster exception: the challenge-supplied official logos `bd-logo-bengali.png` / `bd-logo-english.png`, used for the brand mark and footer mark.
 - Body ≥17px, line-height ≥1.65 for Bengali; touch targets ≥44px (mobile primary 48px).
 - No Figma MCP calls during the build. No lorem ipsum. No fake logos: the only logos are the official `bd-logo-*.png` files supplied with the brief.
-- Decided facts: exact UI strings and terminology are pinned by the brief (see `DESIGN_NOTES.md`); hotline numbers ৩৩৩ / ৯৯৯ / ১৬১৫২ supplied by the brief and listed as assumptions in README.
+- Decided facts: exact UI strings and terminology are pinned by the brief (see `DESIGN_NOTES.md`); hotline number ১৬১৫২ only — the brief supplied ৩৩৩ / ৯৯৯ / ১৬১৫২, but ৩৩৩ and ৯৯৯ were dropped as not relevant to this site (owner decision) and listed as an assumption in README.
 - All sample data (certificate numbers, application numbers, notices, lookup results) is fictional demo data and is labelled as such; real-looking personal data is never used.
 - Fees, deadlines (e.g., the 45-day window), and required documents come only from the brief or an official source; anything unverified is listed under README assumptions.
 
@@ -58,7 +58,7 @@ The official challenge brief (challenge.gov.bd) with pinned strings, terminology
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA required by the challenge: skip link, visible focus ≥3:1, labeled inputs with `aria-describedby` hints, `aria-live` status, `aria-current="step"`, focus trap + Esc in overlays, high-contrast theme, 100%/125% text scale, `prefers-reduced-motion`, no information by color alone, ≥44px targets.
+WCAG 2.2 AA required by the challenge: skip link, visible focus ≥3:1, labeled inputs with `aria-describedby` hints, `aria-live` status, `aria-current="step"`, focus trap + Esc in overlays, high-contrast theme, `prefers-reduced-motion`, no information by color alone, ≥44px targets.
 
 ## Success Criteria
 
@@ -68,7 +68,7 @@ A reviewer or first-time citizen can, without help:
 2. See, on the first screen, which documents to bring and how long it takes.
 3. Complete the 4-step birth application flow and reach a confirmation with an application number.
 4. Check an application status and verify a 17-digit certificate (Bengali or Latin digits) and understand the result.
-5. Switch language, text size, and contrast without losing their place or entered data.
+5. Switch language and contrast without losing their place or entered data.
 6. Complete the same flows by keyboard only, and with 125% text scale, with no clipped content.
 
 Delivery success: four frames import into Figma as editable layers with meaningful names, the 4-page PDF exports cleanly (Frame 1→4), and the view-only prototype link works.

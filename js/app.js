@@ -9,13 +9,10 @@
   var I18N = {
     /* ---- Chrome / accessibility ---- */
     "a11y.skip": ["মূল কন্টেন্টে যান", "Skip to main content"],
-    "a11y.textSize": ["লেখার আকার", "Text size"],
     "hot.label": ["হটলাইন", "Hotline"],
-    "hot.333": ["৩৩৩", "333"],
-    "hot.999": ["৯৯৯", "999"],
-    "hot.999t": ["জরুরি সেবা", "Emergency services"],
     "hot.16152": ["১৬১৫২", "16152"],
     "lang.group": ["ভাষা নির্বাচন", "Language selection"],
+    "lang.label": ["ভাষা", "Language"],
     "lang.changed": ["ভাষা পরিবর্তন হয়েছে", "Language changed"],
     "menu.toggle": ["মেনু খুলুন", "Open menu"],
     "menu.close": ["মেনু বন্ধ করুন", "Close menu"],
@@ -41,19 +38,13 @@
     "lookup.go": ["খুঁজুন", "Search"],
     "lookup.hint": ["নম্বরটি সনদের নিচে বা আবেদনের রসিদে পাওয়া যাবে।", "The number is printed at the bottom of the certificate or on the application receipt."],
     "lookup.err": ["১৭ সংখ্যার নম্বর লিখুন — বাংলা ও ইংরেজি দুই ধরনের সংখ্যাই চলবে।", "Enter a 17-digit number — Bengali and English digits both work."],
-    "chip.birth": ["জন্ম নিবন্ধন আবেদন", "Birth registration"],
-    "chip.death": ["মৃত্যু নিবন্ধন", "Death registration"],
-    "chip.verify": ["সনদ যাচাই", "Verify certificate"],
-    "chip.status": ["আবেদনের অবস্থা", "Application status"],
 
     /* ---- Home: services ---- */
     "sec.services.title": ["সেবাসমূহ", "Services"],
     "sec.services.intro": ["যে সেবাটি দরকার সেটি বেছে নিন। প্রতিটি আবেদন চারটি ধাপে সম্পন্ন হয় এবং অগ্রগতি সংরক্ষিত থাকে।",
       "Pick the service you need. Every application runs in four steps and your progress is saved."],
-    "sec.services.count": ["৬টি অনলাইন সেবা", "6 online services"],
     "tile.birth.title": ["জন্ম নিবন্ধন", "Birth registration"],
     "tile.birth.sub": ["নবজাতকের নিবন্ধন", "Newborn registration"],
-    "tile.birth.badge": ["জনপ্রিয়", "Popular"],
     "tile.birth.desc": ["জন্মের ৪৫ দিনের মধ্যে আবেদন করুন। অভিভাবকের পরিচয়পত্র ও হাসপাতালের প্রমাণপত্র যুক্ত করলেই হবে।",
       "Apply within 45 days of birth — the guardian's NID and the hospital record are enough."],
     "tile.birth.meta1": ["৪ ধাপ", "4 steps"],
@@ -302,8 +293,18 @@
     "sum.docsValue": ["২ / ৪ সংযুক্ত", "2 of 4 attached"],
     "sum.docsAria": ["দুটি কাগজ সংযুক্ত হয়েছে", "Two documents attached"],
     "help.title": ["সহায়তা প্রয়োজন?", "Need help?"],
-    "help.text": ["আবেদন সম্পর্কে কোনো প্রশ্ন থাকলে হটলাইনে কল করুন।", "Call the hotline with any question about your application."],
-    "help.call": ["কল করুন", "Call"],
+    "help.contact": ["যোগাযোগ", "Contact"],
+    "help.phoneLabel": ["ফোন", "Phone"],
+    "help.phoneNum": ["+৮৮০২২২৩৩৫৫৮৮৪", "+8802223355884"],
+    "help.free": ["অফিস সময়ে মোবাইল বা ল্যান্ডলাইন থেকে ফ্রি কল",
+      "Free call from mobile or landline during office hours"],
+    "help.emailLabel": ["ইমেইল", "Email"],
+    "help.emailHelp": ["নাগরিক/আবেদনকারী সহায়তা", "Citizen / applicant support"],
+    "help.emailSupport": ["BDRIS সফটওয়্যার সমস্যা", "BDRIS software issues"],
+    "help.emailGrievance": ["সেবা অভিযোগ", "Service complaints"],
+    "help.addrLabel": ["ঠিকানা", "Office address"],
+    "help.addrValue": ["স্থানীয় সরকার বিভাগ, পরিবহন পুল ভবন (৯ম তলা), সেক্রেটারিয়াট লিংক রোড, ঢাকা",
+      "Local Government Division, Paribahan Pool Bhaban (9th Floor), Secretariat Link Road, Dhaka"],
 
     /* ---- Confirmation ---- */
     "confirm.title": ["আবেদন দাখিল হয়েছে", "Application submitted"],
@@ -550,7 +551,7 @@
     }
   }
 
-  /* ---------- layers: overlays + drawer (focus trap, Esc) ---------- */
+  /* ---------- layers: overlays (focus trap, Esc) ---------- */
   var openLayer = null;
   var layerOpener = null;
 
@@ -792,11 +793,10 @@
   /* ---------- accessibility settings ---------- */
   var SETTING_ATTRS = {
     contrast: 'data-theme',
-    'text-scale': 'data-text-scale',
     motion: 'data-motion',
     focus: 'data-focus'
   };
-  var SETTING_DEFAULTS = { contrast: 'normal', 'text-scale': '100', motion: 'full', focus: 'normal' };
+  var SETTING_DEFAULTS = { contrast: 'normal', motion: 'full', focus: 'normal' };
 
   function applySetting(name, value, persist) {
     var attribute = SETTING_ATTRS[name];
@@ -804,13 +804,6 @@
     if (value === SETTING_DEFAULTS[name]) html.removeAttribute(attribute);
     else html.setAttribute(attribute, value);
 
-    var buttons = document.querySelectorAll('[data-setting="' + name + '"]');
-    for (var i = 0; i < buttons.length; i++) {
-      var option = buttons[i].getAttribute('data-value');
-      // a button without data-value is a toggle: pressed while the setting is off its default
-      buttons[i].setAttribute('aria-pressed',
-        (option === null ? value !== SETTING_DEFAULTS[name] : option === value) ? 'true' : 'false');
-    }
     if (persist !== false) store('bdris.' + name, value);
   }
 
@@ -938,21 +931,6 @@
 
     var upload = target.closest('[data-upload]');
     if (upload) { toggleUpload(upload); return; }
-
-    var setting = target.closest('[data-setting]');
-    if (setting) {
-      var settingName = setting.getAttribute('data-setting');
-      var settingValue = setting.getAttribute('data-value');
-      if (settingValue === null) {
-        // toggle button: flip between the default and data-value-on
-        var current = html.getAttribute(SETTING_ATTRS[settingName]) || SETTING_DEFAULTS[settingName];
-        settingValue = current === SETTING_DEFAULTS[settingName]
-          ? setting.getAttribute('data-value-on')
-          : SETTING_DEFAULTS[settingName];
-      }
-      if (settingValue) applySetting(settingName, settingValue);
-      return;
-    }
 
     var actionEl = target.closest('[data-action]');
     if (!actionEl) return;

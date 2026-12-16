@@ -59,16 +59,16 @@
 
   /* ---- Semantic: text, surfaces, lines ---- */
   --color-text: var(--slate-900);
-  --color-text-muted: var(--slate-600);
-  --color-text-faint: var(--slate-500); /* ≥14px only */
+  --color-text-muted: var(--slate-700); /* contrast-raised: was slate-600 */
+  --color-text-faint: var(--slate-600); /* ≥14px only; contrast-raised: was slate-500 */
   --color-on-dark: var(--white);
   --color-on-dark-muted: var(--green-200);
 
   --color-canvas: var(--canvas);
   --color-surface: var(--white);
   --color-surface-sunken: var(--slate-50);
-  --color-border: var(--slate-200);
-  --color-border-strong: var(--slate-300);
+  --color-border: var(--slate-400); /* structure chrome; contrast-raised: was slate-200 */
+  --color-border-strong: var(--slate-500); /* control boundaries ≥3:1; was slate-300 (1.5:1, failed) */
   --color-scrim: rgba(15, 23, 42, 0.55);
 
   --color-focus: var(--slate-900);
@@ -143,11 +143,6 @@
   --dur-fast: 120ms;
   --dur: 200ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ---- Text scale (accessibility drawer) ---- */
-[data-text-scale="125"] {
-  font-size: 125%;
 }
 
 /* ---- High-contrast theme: overrides semantics only ---- */
