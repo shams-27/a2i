@@ -274,8 +274,8 @@
   border-color: transparent;
 }
 .tile--featured .tile__icon {
-  background: var(--green-800);
-  color: var(--green-200);
+  background: var(--color-surface); /* white chip — must stay readable, so the glyph takes the deep primary */
+  color: var(--color-primary);
 }
 .tile--featured .tile__desc {
   color: var(--color-on-dark-muted);
@@ -296,7 +296,7 @@
    six services read as six distinct boxes (mint/peach are fill aliases — the
    matching --*-edge tokens turn black in contrast mode). The badge flips to a
    white chip with a hue-deep glyph, keeping the invariant "chip contrasts its
-   ground" that the featured tile's dark chip follows. */
+   ground" that the featured tile's white chip follows. */
 .tile--tint-slate { background: var(--color-surface-sunken); }
 .tile--tint-peach { background: var(--color-surface-peach); }
 .tile--tint-pink { background: var(--color-accent-tint); }
