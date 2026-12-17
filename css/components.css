@@ -1171,17 +1171,14 @@ textarea.field__control {
   height: auto;
 }
 
-/* Margin-band motifs (corner, rail) sit outside the 1200px container, in the
-   outer page margin. That band only clears the container once the frame is
-   near its captured 1440px width — below that they would reach into the text
-   column, so they stay hidden. shortcut: hides them on 1280/1366 laptops,
-   show them again if a narrower capture is ever added. */
-.frame--desktop .motif--corner,
+/* Margin-band motifs sit in the outer margin of the fixed-width desktop frame
+   (`.frame--desktop` is always var(--frame-desktop) wide and never reflows),
+   so that margin exists at every viewport — no visibility gate needed. The
+   rail keeps its gate: it needs the full 120px band, corners do not. */
 .frame--desktop .motif--rail {
   display: none;
 }
 @media (min-width: 1410px) {
-  .frame--desktop .motif--corner,
   .frame--desktop .motif--rail {
     display: block;
   }
@@ -1192,6 +1189,15 @@ textarea.field__control {
 .hero > .motif--corner {
   top: var(--space-4);
   left: var(--space-2);
+}
+/* Mobile home hero: no outer margin, so the only empty pocket is top-right
+   above the tag line — the corner shrinks to 64px and sits there. */
+.frame--mobile .hero > .motif--corner {
+  left: auto;
+  right: var(--space-2);
+  top: var(--space-2);
+  width: 64px;
+  height: 64px;
 }
 .page-head > .motif--corner {
   right: 0;
