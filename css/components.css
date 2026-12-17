@@ -292,6 +292,30 @@
   color: var(--color-on-dark-muted);
 }
 
+/* Per-service tonal fills: each tile takes its own hue from the palette so the
+   six services read as six distinct boxes (mint/peach are fill aliases — the
+   matching --*-edge tokens turn black in contrast mode). The badge flips to a
+   white chip with a hue-deep glyph, keeping the invariant "chip contrasts its
+   ground" that the featured tile's dark chip follows. */
+.tile--tint-slate { background: var(--color-surface-sunken); }
+.tile--tint-peach { background: var(--color-surface-peach); }
+.tile--tint-pink { background: var(--color-accent-tint); }
+.tile--tint-blue { background: var(--color-info-bg); }
+.tile--tint-mint { background: var(--color-surface-mint); }
+
+.tile--tint-slate .tile__icon,
+.tile--tint-peach .tile__icon,
+.tile--tint-pink .tile__icon,
+.tile--tint-blue .tile__icon,
+.tile--tint-mint .tile__icon {
+  background: var(--color-surface);
+}
+.tile--tint-slate .tile__icon { color: var(--color-text-muted); }
+.tile--tint-peach .tile__icon { color: var(--color-alert); }
+.tile--tint-pink .tile__icon { color: var(--color-accent-text); }
+.tile--tint-blue .tile__icon { color: var(--color-info-fg); }
+.tile--tint-mint .tile__icon { color: var(--color-primary); }
+
 /* Wide tile = the standard tile's structure, just spanned over two grid
    columns: icon + titles row, then desc, meta and cue full width, cue at the
    bottom like every other tile. display: contents drops .tile__body into the
@@ -1302,4 +1326,23 @@ html[lang="en"] .helpline__link[href^="tel"] svg {
   min-height: 48px;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
+}
+
+/* Inside the mobile menu the panel is a menu row, not a floating card:
+   the header's absolute placement would throw it out of the menu, the 380px
+   cap would overflow the inner column, and the menu's own shadow is enough.
+   No internal scroll box either — the page is the one scroll context. */
+.mobile-menu .helpline__panel {
+  position: static;
+  inset: auto;
+  width: 100%;
+  max-height: none;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+/* 2em digits need 380px of panel; the menu's inner column is 358px, so the
+   number would break mid-digit. 1.6em keeps it on one line with room to spare. */
+.mobile-menu .helpline__panel .helpline__link[href^="tel"] {
+  font-size: 1.6em;
 }

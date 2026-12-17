@@ -29,17 +29,85 @@
   padding-inline: var(--gutter);
 }
 
-/* ---------- Language toggle (header + mobile menu) ---------- */
+/* ---------- Language switch (desktop header) — one glyph-pair button ----------
+   The desktop header spends a single compact control on language instead of two
+   segments: both scripts sit side by side, the current one in primary, and hover
+   or focus lights the other one to show where the press goes. Mobile headers and
+   the menu keep the segmented control below. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  background: var(--color-primary-tint-strong);
+  /* control boundary, so ≥3:1 — same reason as the segmented track */
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.lang-switch__bn,
+.lang-switch__en,
+.lang-switch__slash {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.lang-switch__slash {
+  color: var(--color-text-muted);
+}
+
+/* Current language reads as the chosen one */
+.lang-switch[data-current="bn"] .lang-switch__bn,
+.lang-switch[data-current="en"] .lang-switch__en {
+  color: var(--color-primary);
+}
+
+/* Hover/focus steps every glyph up so the target script lights toward primary */
+.lang-switch:hover,
+.lang-switch:focus-visible {
+  background: var(--color-surface-mint);
+}
+.lang-switch:hover .lang-switch__bn,
+.lang-switch:hover .lang-switch__en,
+.lang-switch:focus-visible .lang-switch__bn,
+.lang-switch:focus-visible .lang-switch__en {
+  color: var(--color-primary-hover);
+}
+
+/* The global :focus-visible rule stamps radius-xs (8px); keep the pill shape. */
+.lang-switch:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Language toggle (mobile header + menu) — segmented control ----------
+   Two equal segments on one sunken track; the split reads from adjacency, so the
+   "|" separator is dropped. Desktop: pill track + pill segments. The mobile menu
+   box overrides the track radius and softens its segments to radius-lg. */
 .lang-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 2px;
-  border: 1px solid var(--color-border);
+  padding: var(--space-1);
+  background: var(--color-surface-sunken);
+  /* control boundary, so ≥3:1 — --color-border is only 2.6:1 on white */
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
 }
 
 .lang-toggle__btn {
+  flex: 1 1 0;
+  /* Equal segments need an equal floor: flex-basis 0 alone leaves the auto-width
+     container at min-content, so EN would stay narrower than বাংলা. 80px clears
+     বাংলা at 125% text (≈80px). The half-width menu cell overrides this down. */
+  min-width: 80px;
   min-height: 44px;
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-sm);
@@ -48,10 +116,21 @@
   background: transparent;
   border: 0;
   border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
+/* The global :focus-visible rule stamps radius-xs (8px) on whatever it rings;
+   without this the pill segment would snap to a rounded-rect while focused. */
+.lang-toggle__btn:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* tint-strong, not tint: on the sunken track the plain tint is invisible */
 .lang-toggle__btn:hover {
-  background: var(--color-primary-tint);
+  background: var(--color-primary-tint-strong);
+  color: var(--color-primary-hover);
 }
 
 .lang-toggle__btn.is-active,
@@ -61,7 +140,7 @@
 }
 
 .lang-toggle__sep {
-  color: var(--color-text-muted);
+  display: none;
 }
 
 /* ---------- Header ---------- */
@@ -198,6 +277,16 @@
   padding-inline: var(--space-3);
 }
 
+/* Every menu option carries the green tint instead of sitting on plain white.
+   The strong boundary is kept: the tint alone is ~1:1 against the surface and
+   would fail the 3:1 control-boundary floor. আবেদন করুন keeps btn--primary. */
+.mobile-menu .btn--outline {
+  background: var(--color-primary-tint);
+}
+.mobile-menu .btn--outline:hover {
+  background: var(--color-primary-tint-strong);
+}
+
 /* Six menu options as a 2×3 grid; each option keeps its own outline box.
    Labels may wrap to two lines at 125% text — boxes grow, never clip. */
 .mobile-menu__links {
@@ -211,34 +300,64 @@
   padding-inline: var(--space-2);
 }
 
-/* The language row spans the full menu width so it reads as one more
-   bordered row instead of a stranded box: globe + label at the shared left
-   column, toggle pushed to the right edge. Wraps instead of clipping when
-   125% text makes the row too wide. */
+/* One row, two equal-width boxes: সহায়তা on the left, the language box on
+   the right (globe anchored left, বাংলা | EN flush right); the helpline panel
+   opens as a full-width row beneath the pair. Grid, not flex — two `minmax(0,
+   1fr)` cells stay exactly equal, where flex split them 179/171 because of
+   the button's intrinsic sizing. auto-fit, not a fixed 2-col template: the
+   desktop frames' menus carry only the language box in this row and must
+   stay full width. Wraps instead of clipping if 125% text ever makes a box
+   too wide. */
 .mobile-menu__utils {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
 .mobile-menu__utils .lang-toggle {
-  flex: 1;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  padding-inline: var(--space-3);
+  /* space-1/space-2, not space-2/space-3: inside the half-width cell the
+     wider spacing pushed EN onto a second line at 125% text. */
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  background: var(--color-primary-tint);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-md);
 }
+/* Inactive option sits on the box's own tint now, so hover needs the next step. */
+.mobile-menu__utils .lang-toggle__btn:hover {
+  background: var(--color-primary-tint-strong);
+}
 
-/* Grows so the toggle group sits flush with the other rows' right edge */
+/* Globe anchors the left edge; auto margin keeps the toggle flush right now
+   that the flex-grow ভাষা label is gone (it cost a line at 125% text). */
+.mobile-menu__utils .lang-toggle > svg {
+  margin-inline-end: auto;
+}
+
+/* Fills the gap so the toggle sits flush right where the ভাষা label exists
+   (the desktop frames' menu); the mobile frames dropped that label. */
 .mobile-menu__utils .lang-toggle__label {
   flex: 1;
   font-weight: 600;
   color: var(--color-text);
 }
 
-/* Compact buttons so globe + label + toggle hold one line at 390px */
+/* Compact buttons so globe + label + toggle hold one line at 390px.
+   62px floor, not the base 80px: the cell's content box is 155px and globe +
+   gaps take 28, so 2×64 would wrap at 100% text. At 125% বাংলা no longer fits
+   beside EN — the box wraps to a second line rather than clipping (contract).
+   Softer corners than the header's pill: radius-lg (16) inside the box's
+   radius-md (12); the focus ring follows the same radius. */
 .mobile-menu__utils .lang-toggle__btn {
   padding-inline: var(--space-2);
+  min-width: 62px;
+  border-radius: var(--radius-lg);
+}
+
+.mobile-menu__utils .lang-toggle__btn:focus-visible {
+  border-radius: var(--radius-lg);
 }
 
 /* ---------- Hero ---------- */
@@ -354,6 +473,12 @@
 .section__intro {
   color: var(--color-text-muted);
   max-width: 70ch;
+}
+
+/* Services intro ships on one line in the 1440 frame (Figma import). */
+.section__intro--single {
+  max-width: none;
+  font-size: var(--text-md);
 }
 
 /* ---------- Service tiles ---------- */

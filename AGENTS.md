@@ -73,4 +73,5 @@ Many skills are installed. Use them without being asked.
 2. Keyboard-only pass through stepper, overlays, drawer, and language toggle.
 3. No console errors, no missing i18n keys, no horizontal scroll at 390px.
 4. Report what changed, what you verified, and anything you could not verify.
+5. Then commit and push automatically: stage everything (`git add -A` — `.gitignore` covers local tool state), write one Conventional Commits message describing the completed task (`type(scope): subject`, imperative, subject ≤72 chars, body lists the user-visible changes), and `git push origin main`. Do this for every successfully verified task, including verified subagent output you integrated. If verification failed or the push fails (no credentials/network), do not commit or retry in a loop — report it instead.
 
