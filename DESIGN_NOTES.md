@@ -55,11 +55,11 @@ Space scale 4·8·12·16·24·32·48·64. Radii 8·12·16·24·pill. Shadows car
 
 ## Motif set and usage rules
 
-All inline SVG, `aria-hidden="true"`, low contrast, token colors, never behind text, never a CSS background image, at most one or two families per page.
+All inline SVG, `aria-hidden="true"`, low contrast, token colors, never behind text, never a CSS background image, at most one or two families per page (approved exception: home carries three — kantha + jamdani + alpona — per the AlponaCorner placement decision).
 
 1. **`Motif/KanthaDivider`** — dashed running-stitch line with jamdani diamonds; section dividers, under hero, above footer.
-2. **`Motif/AlponaCorner`** — concentric arcs + petal lines; hero and footer corners, in empty margin space only.
-3. **`Motif/Shapla`** — stylized water-lily rosette (distinct from the national emblem); tile accent and hero illustration core. (The brand mark itself uses the official `bd-logo-*.png` supplied with the brief.)
+2. **`Motif/AlponaCorner`** — concentric arcs + petal lines; hero and footer corners (desktop `--br` rotation in the outer margin, mobile in the footer link-column pocket), page-head bottom-right clear of the pills, and the top-right band of narrow state pages — empty margin space only, hidden below 1410px where the outer margin disappears.
+3. **`Motif/Shapla`** — stylized water-lily rosette (distinct from the national emblem); tile accent and hero illustration core. **`Motif/ShaplaRail`** — the same rosette strung on a dashed stitch line, vertical in the outer margin beside the application form (desktop ≥1410px only). (The brand mark itself uses the official `bd-logo-*.png` supplied with the brief.)
 4. **`Motif/JamdaniBand`** — diamond lattice band; footer top band, featured-tile edge accent.
 5. **`Illustration/FamilyWelcome`** — line-art family + certificate scene for the hero right column, framed by shapla and kantha dashes.
 
