@@ -104,11 +104,9 @@
               <span data-i18n="help.title">হেল্পলাইন</span>
             </button>
           </aside>
-          <div class="lang-toggle" role="group" data-i18n-aria="lang.group" aria-label="ভাষা নির্বাচন" data-component="Control/LangToggle">
-            <a class="lang-toggle__btn" href="../frames/1-home-desktop.html" hreflang="bn">বাংলা</a>
-            <span class="lang-toggle__sep" aria-hidden="true">|</span>
-            <span class="lang-toggle__btn is-active" aria-current="true">EN</span>
-          </div>
+          <a class="lang-switch" href="../frames/1-home-desktop.html" hreflang="bn" data-current="en" data-i18n-aria="lang.switchToBn" data-component="Control/LangSwitch">
+            <span class="lang-switch__bn">অ</span><span class="lang-switch__slash" aria-hidden="true">/</span><span class="lang-switch__en">a</span>
+          </a>
         </div>
       </div>
 
@@ -190,7 +188,7 @@
           <div class="section__head">
             <div class="section__heading">
               <h2 id="services-title" data-i18n="sec.services.title">সেবাসমূহ</h2>
-              <p class="section__intro" data-i18n="sec.services.intro">যে সেবাটি দরকার সেটি বেছে নিন। প্রতিটি আবেদন চারটি ধাপে সম্পন্ন হয় এবং অগ্রগতি সংরক্ষিত থাকে।</p>
+              <p class="section__intro section__intro--single" data-i18n="sec.services.intro">যে সেবাটি দরকার সেটি বেছে নিন। প্রতিটি আবেদন চারটি ধাপে সম্পন্ন হয় এবং অগ্রগতি সংরক্ষিত থাকে।</p>
             </div>
           </div>
 
@@ -219,7 +217,7 @@
               </span>
             </a>
 
-            <button class="tile" type="button" data-action="open-service" data-service="death" data-component="Tile/DeathRegistration">
+            <button class="tile tile--tint-slate" type="button" data-action="open-service" data-service="death" data-component="Tile/DeathRegistration">
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M7 8h10M6 13h12M8 18h8"/><circle cx="12" cy="3" r="1.6" fill="currentColor"/></svg>
@@ -237,7 +235,7 @@
               </span>
             </button>
 
-            <button class="tile" type="button" data-action="open-service" data-service="correction" data-component="Tile/Correction">
+            <button class="tile tile--tint-peach" type="button" data-action="open-service" data-service="correction" data-component="Tile/Correction">
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14 6.5 17.5 10"/></svg>
@@ -255,7 +253,7 @@
               </span>
             </button>
 
-            <button class="tile tile--wide" type="button" data-action="open-service" data-service="reprint" data-component="Tile/Reprint">
+            <button class="tile tile--wide tile--tint-pink" type="button" data-action="open-service" data-service="reprint" data-component="Tile/Reprint">
               <span class="tile__icon" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
               </span>
@@ -277,7 +275,7 @@
               </span>
             </button>
 
-            <button class="tile" type="button" data-action="open-verify" data-component="Tile/Verify">
+            <button class="tile tile--tint-blue" type="button" data-action="open-verify" data-component="Tile/Verify">
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -295,7 +293,7 @@
               </span>
             </button>
 
-            <button class="tile" type="button" data-action="open-status" data-component="Tile/Status">
+            <button class="tile tile--tint-mint" type="button" data-action="open-status" data-component="Tile/Status">
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>

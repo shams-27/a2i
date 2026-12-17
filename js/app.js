@@ -14,6 +14,8 @@
     "lang.group": ["ভাষা নির্বাচন", "Language selection"],
     "lang.label": ["ভাষা", "Language"],
     "lang.changed": ["ভাষা পরিবর্তন হয়েছে", "Language changed"],
+    "lang.switchToEn": ["ইংরেজিতে পরিবর্তন করুন", "Switch to English"],
+    "lang.switchToBn": ["বাংলায় পরিবর্তন করুন", "Switch to Bengali"],
     "menu.toggle": ["মেনু খুলুন", "Open menu"],
     "menu.close": ["মেনু বন্ধ করুন", "Close menu"],
     "help.region": ["হেল্পলাইন", "Helpline"],
@@ -25,6 +27,7 @@
     "nav.status": ["আবেদনের অবস্থা", "Status"],
     "nav.verify": ["সনদ যাচাই", "Verify"],
     "nav.apply": ["আবেদন করুন", "Apply now"],
+    "nav.help": ["সহায়তা", "Help"],
     "brand.name": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা", "BDRIS"],
     "brand.tag": ["অনলাইন সেবা", "Online service"],
 
@@ -502,6 +505,14 @@
       toggles[i].setAttribute('aria-pressed', active ? 'true' : 'false');
     }
 
+    /* The single desktop switch names the language you would switch TO, so its
+       label always points at the destination, not the current state. */
+    var switches = document.querySelectorAll('[data-lang-switch]');
+    for (i = 0; i < switches.length; i++) {
+      switches[i].setAttribute('data-current', lang);
+      switches[i].setAttribute('aria-label', t(lang === 'bn' ? 'lang.switchToEn' : 'lang.switchToBn'));
+    }
+
     syncDynamic();
     store('bdris.lang', lang);
   }
@@ -670,6 +681,7 @@
     var button = document.querySelector('[data-action="toggle-menu"]');
     if (menu && !menu.hidden) {
       menu.hidden = true;
+      closeHelpline(); /* a disclosure inside a closed menu closes with it */
       if (button) {
         button.setAttribute('aria-expanded', 'false');
         setMenuLabel(button, 'menu.toggle');
@@ -918,10 +930,15 @@
     var target = event.target;
     if (!target.closest) return;
 
-    if (!target.closest('.helpline')) closeHelpline();
+    /* The helpline panel lives inside the mobile menu on mobile frames, so
+       menu clicks count as "inside" and the disclosure stays open. */
+    if (!target.closest('.helpline') && !target.closest('.mobile-menu')) closeHelpline();
 
     var langButton = target.closest('[data-lang]');
     if (langButton) { setLang(langButton.getAttribute('data-lang')); return; }
+
+    var langSwitch = target.closest('[data-lang-switch]');
+    if (langSwitch) { setLang(lang === 'bn' ? 'en' : 'bn'); return; }
 
     var tab = target.closest('[role="tab"]');
     if (tab) { selectTab(tab); return; }

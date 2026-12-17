@@ -67,6 +67,8 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--white);
   --color-surface-sunken: var(--slate-50);
+  --color-surface-mint: var(--green-200); /* decorative card fill (service tile) */
+  --color-surface-peach: var(--amber-200); /* decorative card fill (service tile) */
   --color-border: var(--slate-400); /* structure chrome; contrast-raised: was slate-200 */
   --color-border-strong: var(--slate-500); /* control boundaries ≥3:1; was slate-300 (1.5:1, failed) */
   --color-scrim: rgba(15, 23, 42, 0.55);
@@ -168,6 +170,8 @@
   --color-canvas: #ffffff;
   --color-surface: #ffffff;
   --color-surface-sunken: #f5f5f5;
+  --color-surface-mint: #c4e2d8; /* keeps its value: black text passes, and the lang-switch hover step must stay visible */
+  --color-surface-peach: #fef3e2;
   --color-border: #000000;
   --color-border-strong: #000000;
   --color-focus: #000000;
