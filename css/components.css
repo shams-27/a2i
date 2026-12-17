@@ -1154,8 +1154,13 @@ textarea.field__control {
 }
 
 .motif--corner {
+  position: absolute;
+  pointer-events: none; /* decoration: never eats a click or a hover */
   color: var(--color-primary-edge);
 }
+.motif--corner--tr { transform: rotate(90deg); }
+.motif--corner--br { transform: rotate(180deg); }
+.motif--corner--bl { transform: rotate(270deg); }
 
 .motif--shapla {
   color: var(--color-primary);
@@ -1164,6 +1169,52 @@ textarea.field__control {
 .motif--frame {
   width: 100%;
   height: auto;
+}
+
+/* Margin-band motifs (corner, rail) sit outside the 1200px container, in the
+   outer page margin. That band only clears the container once the frame is
+   near its captured 1440px width — below that they would reach into the text
+   column, so they stay hidden. shortcut: hides them on 1280/1366 laptops,
+   show them again if a narrower capture is ever added. */
+.frame--desktop .motif--corner,
+.frame--desktop .motif--rail {
+  display: none;
+}
+@media (min-width: 1410px) {
+  .frame--desktop .motif--corner,
+  .frame--desktop .motif--rail {
+    display: block;
+  }
+}
+
+/* Placement hosts: each anchor sits in verified-empty space (hero margin,
+   clear of the page-head pills, footer margin, mobile footer link column). */
+.hero > .motif--corner {
+  top: var(--space-4);
+  left: var(--space-2);
+}
+.page-head > .motif--corner {
+  right: 0;
+  bottom: var(--space-1);
+}
+.site-footer > .motif--corner {
+  right: var(--space-2);
+  bottom: var(--space-5);
+  color: var(--color-on-dark-muted); /* primary-edge goes black in contrast theme, invisible on dark */
+}
+.site-footer__inner > .motif--corner {
+  right: var(--space-4);
+  bottom: var(--space-4);
+}
+main > .container > .motif--corner { /* state pages: content is narrow, right band is empty */
+  top: var(--space-4);
+  right: var(--gutter);
+}
+.motif--rail {
+  position: absolute;
+  left: -132px;
+  top: var(--space-8);
+  pointer-events: none;
 }
 
 /* ---------- Helpline widget ----------

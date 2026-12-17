@@ -27,6 +27,7 @@
   max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  position: relative; /* anchors margin motifs (corner/rail) on state pages */
 }
 
 /* ---------- Language switch (desktop header) — one glyph-pair button ----------
@@ -581,12 +582,14 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
+  position: relative; /* anchors the alpona corner motif in the outer margin */
   margin-top: auto;
   background: var(--green-900);
   color: var(--color-on-dark-muted);
 }
 
 .site-footer__inner {
+  position: relative; /* mobile: alpona corner in the empty link-column pocket */
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: var(--space-6);
@@ -690,6 +693,7 @@
 
 /* ---------- Inner page: page head ---------- */
 .page-head {
+  position: relative; /* anchors the alpona corner motif */
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -741,6 +745,7 @@
 
 /* ---------- Application layout ---------- */
 .app-layout {
+  position: relative; /* anchors the shapla rail in the outer margin */
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: var(--space-6);
