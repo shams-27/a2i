@@ -398,7 +398,9 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
-  background: var(--color-surface);
+  /* translucent card fill — sits on the canvas so it reads lighter than a solid
+     surface; the input inside keeps its opaque white for typing contrast */
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
