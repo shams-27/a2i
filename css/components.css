@@ -1224,10 +1224,10 @@ main > .container > .motif--corner { /* state pages: content is narrow, right ba
   pointer-events: none;
 }
 
-/* Tile corner stamps (mobile home frames): a different low-opacity pattern per
+/* Tile corner flowers (mobile home frames): a different low-opacity flower per
    service tile, in the empty bottom-right cue band. 7px of the 64px artwork sits
    past the card edge (≈80% of it in view) and is clipped by the card's overflow,
-   so the stamp bleeds off the corner; the geometry keeps it inside the cue band,
+   so the flower bleeds off the corner; the geometry keeps it inside the cue band,
    clear of every text element. */
 .motif--tile-corner {
   position: absolute;
