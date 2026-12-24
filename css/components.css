@@ -1159,7 +1159,6 @@ textarea.field__control {
   pointer-events: none; /* decoration: never eats a click or a hover */
   color: var(--color-primary-edge);
 }
-.motif--corner--tr { transform: rotate(90deg); }
 .motif--corner--br { transform: rotate(180deg); }
 .motif--corner--bl { transform: rotate(270deg); }
 
@@ -1172,34 +1171,8 @@ textarea.field__control {
   height: auto;
 }
 
-/* Margin-band motifs sit in the outer margin of the fixed-width desktop frame
-   (`.frame--desktop` is always var(--frame-desktop) wide and never reflows),
-   so that margin exists at every viewport — no visibility gate needed. The
-   rail keeps its gate: it needs the full 120px band, corners do not. */
-.frame--desktop .motif--rail {
-  display: none;
-}
-@media (min-width: 1410px) {
-  .frame--desktop .motif--rail {
-    display: block;
-  }
-}
-
-/* Placement hosts: each anchor sits in verified-empty space (hero margin,
-   clear of the page-head pills, footer margin, mobile footer link column). */
-.hero > .motif--corner {
-  top: var(--space-4);
-  left: var(--space-2);
-}
-/* Mobile home hero: no outer margin, so the only empty pocket is top-right
-   above the tag line — the corner shrinks to 64px and sits there. */
-.frame--mobile .hero > .motif--corner {
-  left: auto;
-  right: var(--space-2);
-  top: var(--space-2);
-  width: 64px;
-  height: 64px;
-}
+/* Placement host: the only motif anchor left is the footer (link-column corner
+   and top band), which sits in verified-empty space. */
 .site-footer > .motif--corner {
   right: var(--space-2);
   bottom: var(--space-5);
@@ -1208,16 +1181,6 @@ textarea.field__control {
 .site-footer__inner > .motif--corner {
   right: var(--space-4);
   bottom: var(--space-4);
-}
-main > .container > .motif--corner { /* state pages: content is narrow, right band is empty */
-  top: var(--space-4);
-  right: var(--gutter);
-}
-.motif--rail {
-  position: absolute;
-  left: -132px;
-  top: var(--space-8);
-  pointer-events: none;
 }
 
 

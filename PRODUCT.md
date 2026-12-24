@@ -40,7 +40,7 @@ Static site opened via `python3 -m http.server` or GitHub Pages; frames captured
 
 ## Brand Commitments
 
-Primary deep flag-green ≈ `#006A4E`, restrained flag-red ≈ `#F42A41` for small highlights only (never errors), warm amber for alerts/45-day window/active step. Noto Sans Bengali primary UI font, Inter Latin fallback. Motif set: nakshi kantha running stitch, alpona/jamdani line patterns, shapla (water lily) — all inline SVG, low contrast, never behind text, at most one or two motif families per page. Calm, trustworthy, distinctive-not-kitsch civic identity.
+Primary deep flag-green ≈ `#006A4E`, restrained flag-red ≈ `#F42A41` for small highlights only (never errors), warm amber for alerts/45-day window/active step. Noto Sans Bengali primary UI font, Inter Latin fallback. Motif set: nakshi kantha running stitch, alpona/jamdani line patterns, shapla (water lily) — all inline SVG, low contrast, never behind text, placed only in the footer (updated: footer-only motif rule). Calm, trustworthy, distinctive-not-kitsch civic identity.
 
 ## Evidence on Hand
 
@@ -52,7 +52,7 @@ The official challenge brief (challenge.gov.bd) with pinned strings, terminology
 2. Clarity over density: one obvious next action per screen, plain-language copy saying what to do, what documents, how long.
 3. Accessible by construction: WCAG 2.2 AA, status never by color alone, keyboard and screen-reader complete.
 4. Editable by design: every visual is live text, vector, or Auto-Layout-friendly flex/grid so Figma import yields real layers.
-5. Distinctly Bangladeshi, never at the cost of legibility: motifs live in margins, dividers, and empty space.
+5. Distinctly Bangladeshi, never at the cost of legibility: motifs live only in the footer — its stitch divider, lattice band, and corner (updated: footer-only motif rule).
 6. Respect the moment: birth is warm, death is restrained and compassionate, verification and correction are neutral and precise.
 7. Honest by default: no invented fees, rules, statistics, or official claims; sample data is always labelled; public verification exposes minimal data.
 

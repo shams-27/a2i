@@ -747,7 +747,7 @@
 
 /* ---------- Application layout ---------- */
 .app-layout {
-  position: relative; /* anchors the shapla rail in the outer margin */
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: var(--space-6);
