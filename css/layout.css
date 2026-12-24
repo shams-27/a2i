@@ -993,7 +993,6 @@
 
 .frame--mobile .tile {
   padding: var(--space-4);
-  overflow: hidden; /* clips the corner motif's 7px bleed (≈80% of it in view) */
 }
 
 .frame--mobile .quick-guide__grid {
