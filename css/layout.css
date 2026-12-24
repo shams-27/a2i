@@ -695,7 +695,7 @@
 
 /* ---------- Inner page: page head ---------- */
 .page-head {
-  position: relative; /* anchors the alpona corner motif */
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

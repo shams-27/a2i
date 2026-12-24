@@ -1200,10 +1200,6 @@ textarea.field__control {
   width: 64px;
   height: 64px;
 }
-.page-head > .motif--corner {
-  right: 0;
-  bottom: var(--space-1);
-}
 .site-footer > .motif--corner {
   right: var(--space-2);
   bottom: var(--space-5);
