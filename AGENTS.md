@@ -4,21 +4,21 @@ Read this file first. Load skills (see below). Then read `PRODUCT.md` (product t
 
 ## Skills (automatic, mandatory first step)
 
-Many skills are installed. Use them without being asked.
+Many skills are installed. Use them without being asked, but load only what the task needs.
 
 ### Always, at the start of EVERY task
 1. Review the skills listed in the `skill` tool description before reading files, writing code, or answering.
-2. Load `impeccable` (this project's design direction lives under `.impeccable/`) for any task that touches UI, layout, visuals, or copy.
-3. In your first message, state in one line which skills you loaded (or "no matching skill"). No `skill(...)` call means the task was not started correctly.
-4. Re-check the list when the task changes direction (layout → forms → review) and load newly relevant skills.
+2. Load the one or two most relevant skills. For any task that touches UI, layout, visuals, or copy, one of them is `impeccable` (this project's design direction lives under `.impeccable/`).
+3. In your first message, state in one line which skills you loaded (or "no matching skill"). If a relevant skill exists, no `skill(...)` call means the task was not started correctly.
+4. When the task changes direction (layout → forms → review), load up to two skills for the new phase.
 5. Pass this skills rule to every subagent prompt.
 6. Do not skip this because a task looks small. Small changes are where design and accessibility rules get broken.
 
-### Load by task (load all that apply; when in doubt, load)
-| Task | Skills to load |
+### Load by task (pick from the row; for UI work, `impeccable` + one)
+| Task | Skills to choose from |
 |---|---|
-| New or changed page, section, component, visual hierarchy | `impeccable`, `frontend-design-direction`, `design-system`, `frontend-patterns`, `taste`, `taste-application` |
-| Forms, stepper, overlays, drawer, tabs, focus, keyboard, contrast, text scale | `frontend-a11y`, `accessibility` (always together with the design skills above) |
+| New or changed page, section, component, visual hierarchy | `frontend-design-direction`, `design-system`, `frontend-patterns`, `taste`, `taste-application` |
+| Forms, stepper, overlays, drawer, tabs, focus, keyboard, contrast, text scale | `frontend-a11y`, `accessibility` |
 | Polish, spacing, hover/focus feel | `make-interfaces-feel-better` (stay within DESIGN_NOTES.md and the Figma-import CSS rules) |
 | Motion or transitions | `motion-foundations`, `motion-patterns` (respect `prefers-reduced-motion`; keep captured frames static) |
 | Bengali copy, terminology, numerals, translation | `bengali-nlp`, `i18n-sync` (keep `bn`/`en` keys in parity) |
@@ -34,6 +34,18 @@ Many skills are installed. Use them without being asked.
 - `motion-advanced`: no heavy or scroll-driven animation in the frames.
 - Healthcare or HIPAA skills: not applicable (Bangladesh, fictional demo data); follow the privacy rules in DESIGN_NOTES.md instead.
 - If a skill's advice conflicts with this file, `PRODUCT.md`, or `DESIGN_NOTES.md`: `DESIGN_NOTES.md` wins for tokens, `PRODUCT.md` wins for scope, and you state the conflict in your report.
+
+## Subagents (delegate automatically)
+
+| Task | Subagent |
+|---|---|
+| Looking up library, browser API or framework docs | `docs` |
+| UI testing, browser bugs, console errors, performance and accessibility checks | `browser` |
+| GitHub issues and pull requests | `github` |
+
+- Use them without being asked, and only when the task needs them.
+- Include the skills rule above and the relevant project rules in every subagent prompt.
+- Plain `git` commit and push stay with the main agent, as described in "Before reporting a task done".
 
 ## Project rules
 
@@ -73,5 +85,5 @@ Many skills are installed. Use them without being asked.
 2. Keyboard-only pass through stepper, overlays, drawer, and language toggle.
 3. No console errors, no missing i18n keys, no horizontal scroll at 390px.
 4. Report what changed, what you verified, and anything you could not verify.
-5. Then commit and push automatically: stage everything (`git add -A` — `.gitignore` covers local tool state), write one Conventional Commits message describing the completed task (`type(scope): subject`, imperative, subject ≤72 chars, body lists the user-visible changes), and `git push origin main`. Do this for every successfully verified task, including verified subagent output you integrated. If verification failed or the push fails (no credentials/network), do not commit or retry in a loop — report it instead.
+5. 5. Then commit and push automatically: run `git status`, stage only the files changed for this task (never `git add -A`; never tokens or `.env` files), write one Conventional Commits message (`type(scope): subject`, imperative, subject ≤72 chars, body lists the user-visible changes), and `git push origin main`. Do this for every successfully verified task, including verified subagent output you integrated. If verification failed or the push fails (no credentials/network), do not commit or retry in a loop; report it instead.
 
