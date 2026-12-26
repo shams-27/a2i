@@ -36,6 +36,11 @@
     "hero.title": ["জন্ম নিবন্ধন এখন ঘরে বসেই", "Birth registration, straight from home"],
     "hero.sub": ["আবেদন করা, অবস্থা দেখা আর সনদ যাচাই — সব সেবা এক জায়গায়, যেকোনো সময়, বিনামূল্যে।",
       "Apply, track and verify — every service in one place, at any time, free of charge."],
+    /* Success criterion 2: documents + time on the first screen. Both claims
+       are condensed from tile.birth.desc / tile.birth.meta2 — no new numbers. */
+    "hero.docs": ["কাগজ: অভিভাবকের পরিচয়পত্র ও হাসপাতালের প্রমাণপত্র",
+      "Documents: guardian's NID and hospital record"],
+    "hero.time": ["সময়: ৭ কর্মদিবস", "Time: 7 working days"],
     "lookup.label": ["সনদ বা আবেদনের নম্বর দিয়ে খুঁজুন", "Search by certificate or application number"],
     "lookup.ph": ["১৭ সংখ্যার সনদনম্বর লিখুন", "Enter the 17-digit certificate number"],
     "lookup.go": ["খুঁজুন", "Search"],
@@ -283,6 +288,9 @@
     "btn.back": ["পিছনে যান", "Go back"],
     "btn.saveNext": ["সংরক্ষণ করে এগিয়ে যান", "Save and continue"],
     "btn.submit": ["আবেদন দাখিল করুন", "Submit application"],
+    "form.errRequired": ["এই ঘরটি পূরণ করা আবশ্যক", "This field is required"],
+    "form.errDocs": ["সব প্রয়োজনীয় কাগজ সংযুক্ত করুন", "Attach all required documents"],
+    "form.errDecl": ["ঘোষণায় সম্মতি দিন", "Accept the declaration to continue"],
     "sum.title": ["আবেদনের সারসংক্ষেপ", "Application summary"],
     "sum.stepsLabel": ["ধাপ", "Steps"],
     "sum.stepsValue": ["২ / ৪ সম্পন্ন", "2 of 4 done"],
@@ -494,6 +502,9 @@
 
     var values = document.querySelectorAll('[data-i18n-value]');
     for (i = 0; i < values.length; i++) {
+      /* A value the user typed into is theirs: a language switch must not
+         overwrite it with the demo default (success criterion 5). */
+      if (values[i].hasAttribute('data-user-edited')) continue;
       value = t(values[i].getAttribute('data-i18n-value'));
       if (value) values[i].value = value;
     }
@@ -560,6 +571,20 @@
       if (active) steps[i].setAttribute('aria-current', 'step');
       else steps[i].removeAttribute('aria-current');
     }
+
+    /* One primary per step in the mobile action bar: steps 1-3 advance with
+       "save and continue", step 4 swaps in the submit row — no stacked
+       primaries and no submit button that only advances (F2). */
+    var bar = document.querySelector('.action-bar');
+    if (bar) {
+      var rows = bar.querySelectorAll('.action-bar__row');
+      var lastStep = appState.step === 4 && !appState.submitted;
+      if (rows[0]) {
+        var nextBtn = rows[0].querySelector('[data-action="next"]');
+        if (nextBtn) nextBtn.hidden = lastStep;
+      }
+      if (rows[1]) rows[1].hidden = !lastStep;
+    }
   }
 
   /* ---------- layers: overlays (focus trap, Esc) ---------- */
@@ -576,8 +601,18 @@
     layerOpener = document.activeElement;
     el.hidden = false;
     openLayer = el;
-    var first = focusables(el);
-    if (first.length) first[0].focus();
+    /* Initial focus goes to the dialog itself, so the first screen-reader
+       announcement is the dialog's name, not "Close button" (F12). The
+       container is excluded from focusables(), so the Tab trap still wraps
+       over the real controls. */
+    var dialog = el.querySelector('.overlay__dialog');
+    if (dialog) {
+      dialog.setAttribute('tabindex', '-1');
+      dialog.focus();
+    } else {
+      var first = focusables(el);
+      if (first.length) first[0].focus();
+    }
     document.addEventListener('keydown', onLayerKey, true);
   }
 
@@ -602,13 +637,19 @@
     if (!list.length) return;
     var first = list[0];
     var last = list[list.length - 1];
-    if (!openLayer.contains(document.activeElement)) {
+    var current = document.activeElement;
+    /* The dialog container (tabindex="-1") holds initial focus but is not a
+       tab stop: Tab from it enters the controls, Shift+Tab wraps to the last
+       one, so focus can never leave the modal. */
+    var inside = current && openLayer.contains(current) &&
+      Array.prototype.indexOf.call(list, current) !== -1;
+    if (!inside) {
       event.preventDefault();
-      first.focus();
-    } else if (event.shiftKey && document.activeElement === first) {
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && current === first) {
       event.preventDefault();
       last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
+    } else if (!event.shiftKey && current === last) {
       event.preventDefault();
       first.focus();
     }
@@ -635,29 +676,136 @@
     return html + '</div></div>';
   }
 
+  function fillErrorBox(box, message) {
+    box.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg><span></span>';
+    box.querySelector('span').textContent = message;
+  }
+
+  /* The error lives in the field when there is one; the hero lookup input has
+     no .field wrapper, so its form is the scope (a flex column: the box stacks
+     under the hint). */
+  function errorScope(input) {
+    return input.closest('.field') || input.closest('.lookup') || input.parentNode;
+  }
+
   function fieldError(input, message) {
-    var field = input.closest('.field') || input.parentNode;
+    var field = errorScope(input);
     field.classList.add('is-error');
     var box = field.querySelector('.field__error');
     if (!box) {
       box = document.createElement('p');
       box.className = 'field__error';
-      box.id = input.id + '-error';
+      box.id = (input.id || 'field') + '-error';
       field.appendChild(box);
     }
-    box.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg><span></span>';
-    box.querySelector('span').textContent = message;
+    fillErrorBox(box, message);
+    input.classList.add('is-error');
     input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', box.id);
+    /* Append to the hint instead of replacing it (hero lookup hint stays). */
+    if (!input.hasAttribute('data-err-describedby')) {
+      input.setAttribute('data-err-describedby', input.getAttribute('aria-describedby') || '');
+    }
+    input.setAttribute('aria-describedby',
+      (input.getAttribute('data-err-describedby') + ' ' + box.id).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''));
     announce(message);
   }
 
   function clearFieldError(input) {
-    var field = input.closest('.field') || input.parentNode;
+    var field = errorScope(input);
     field.classList.remove('is-error');
+    input.classList.remove('is-error');
     var box = field.querySelector('.field__error');
     if (box) box.parentNode.removeChild(box);
     input.removeAttribute('aria-invalid');
+    if (input.hasAttribute('data-err-describedby')) {
+      var original = input.getAttribute('data-err-describedby');
+      if (original) input.setAttribute('aria-describedby', original);
+      else input.removeAttribute('aria-describedby');
+      input.removeAttribute('data-err-describedby');
+    }
+  }
+
+  /* Group-level error (upload slots): no input to attach to, so the box goes
+     under the group and focus moves to the first offending control. */
+  function groupError(container, message) {
+    container.classList.add('is-error');
+    var box = container.querySelector('.field__error');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'field__error';
+      box.id = (container.id || 'group') + '-error';
+      container.appendChild(box);
+    }
+    fillErrorBox(box, message);
+  }
+
+  function clearPanelErrors(panel) {
+    var i;
+    var invalid = panel.querySelectorAll('[aria-invalid]');
+    for (i = 0; i < invalid.length; i++) clearFieldError(invalid[i]);
+    var boxes = panel.querySelectorAll('.field__error');
+    for (i = 0; i < boxes.length; i++) boxes[i].parentNode.removeChild(boxes[i]);
+    var flagged = panel.querySelectorAll('.is-error');
+    for (i = 0; i < flagged.length; i++) flagged[i].classList.remove('is-error');
+  }
+
+  /* Gate for "save and continue" and "submit": required fields filled, every
+     upload slot attached, declaration accepted. show=false only collects
+     (used to find the first failing step without touching a hidden panel). */
+  function validateStep(number, show) {
+    var panel = document.querySelector('[data-step-panel="' + number + '"]');
+    if (!panel) return true;
+    if (show === undefined) show = true;
+
+    var issues = [];
+    var i;
+    var required = panel.querySelectorAll('input[required], select[required], textarea[required]');
+    for (i = 0; i < required.length; i++) {
+      var el = required[i];
+      var ok = el.type === 'checkbox'
+        ? el.checked
+        : String(el.value || '').replace(/\s+/g, '') !== '';
+      if (!ok) {
+        issues.push({
+          kind: 'field',
+          el: el,
+          msg: t(el.type === 'checkbox' ? 'form.errDecl' : 'form.errRequired')
+        });
+      }
+    }
+
+    var uploads = panel.querySelectorAll('[data-upload]');
+    if (uploads.length) {
+      var detached = [];
+      for (i = 0; i < uploads.length; i++) {
+        if (!uploads[i].classList.contains('is-attached')) detached.push(uploads[i]);
+      }
+      if (detached.length) {
+        issues.push({
+          kind: 'group',
+          container: panel.querySelector('[data-component="Form/Uploads"]') || panel,
+          focus: detached[0],
+          msg: t('form.errDocs')
+        });
+      }
+    }
+
+    if (!issues.length) {
+      if (show) clearPanelErrors(panel);
+      return true;
+    }
+    if (!show) return false;
+
+    clearPanelErrors(panel);
+    for (i = 0; i < issues.length; i++) {
+      if (issues[i].kind === 'field') fieldError(issues[i].el, issues[i].msg);
+      else groupError(issues[i].container, issues[i].msg);
+    }
+    var first = issues[0];
+    var focusTarget = first.kind === 'field' ? first.el : first.focus;
+    if (focusTarget && focusTarget.focus) focusTarget.focus();
+    announce(first.msg);
+    return false;
   }
 
   /* ---------- navigation: menu, tabs, stepper ---------- */
@@ -727,29 +875,45 @@
     number = Math.max(1, Math.min(4, number));
     if (number === appState.step) return;
     appState.step = number;
-
-    var panels = document.querySelectorAll('[data-step-panel]');
-    for (var i = 0; i < panels.length; i++) {
-      panels[i].classList.toggle('is-active',
-        parseInt(panels[i].getAttribute('data-step-panel'), 10) === number);
-    }
-
+    showStep(number);
     syncDynamic();
+    saveForm();
     var stepper = document.getElementById('stepper');
     if (stepper && stepper.scrollIntoView) stepper.scrollIntoView({ block: 'center' });
     announce(t('step.changed') + ' — ' + t('step.' + number));
   }
 
+  function showStep(number) {
+    var panels = document.querySelectorAll('[data-step-panel]');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('is-active',
+        parseInt(panels[i].getAttribute('data-step-panel'), 10) === number);
+    }
+  }
+
   function submitApplication() {
+    if (appState.submitted) return;
     if (appState.step < 4) {
-      goToStep(4);
+      if (validateStep(appState.step)) goToStep(4);
       return;
     }
-    if (appState.submitted) return;
-    appState.submitted = true;
-
+    /* Re-check every step at submit time: a field cleared after passing a
+       step, a detached upload or the unchecked declaration must block (F1). */
+    var n;
+    for (n = 1; n <= 4; n++) {
+      if (!validateStep(n, false)) {
+        if (appState.step !== n) goToStep(n);
+        validateStep(n);
+        return;
+      }
+    }
     var panels = document.querySelectorAll('[data-step-panel]');
-    for (var i = 0; i < panels.length; i++) panels[i].classList.remove('is-active');
+    for (n = 0; n < panels.length; n++) {
+      panels[n].classList.remove('is-active');
+      clearPanelErrors(panels[n]);
+    }
+
+    appState.submitted = true;
 
     var confirmPanel = document.getElementById('confirm-panel');
     if (confirmPanel) {
@@ -761,6 +925,7 @@
     if (bar) bar.hidden = true;
 
     syncDynamic();
+    saveForm();
     announce(t('confirm.title') + ' — ' + t('confirm.idLabel') + ': ' + t('confirm.idValue'));
   }
 
@@ -780,7 +945,7 @@
   }
 
   /* ---------- upload slots ---------- */
-  function toggleUpload(button) {
+  function toggleUpload(button, silent) {
     var on = !button.classList.contains('is-attached');
     button.classList.toggle('is-attached', on);
     button.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -799,7 +964,18 @@
     }
 
     applyLang();
-    announce(on ? t('s3.attached') : t('s3.required'));
+    /* silent = restoring a saved state: no announcement, no re-save. */
+    if (!silent) {
+      /* Once every slot is attached the group error is stale — drop it. */
+      var group = button.closest('[data-component="Form/Uploads"]');
+      if (group && on && !group.querySelectorAll('.upload:not(.is-attached)').length) {
+        var stale = group.querySelector('.field__error');
+        if (stale) stale.parentNode.removeChild(stale);
+        group.classList.remove('is-error');
+      }
+      saveForm();
+      announce(on ? t('s3.attached') : t('s3.required'));
+    }
   }
 
   /* ---------- accessibility settings ---------- */
@@ -826,6 +1002,122 @@
     }
   }
 
+  /* ---------- form persistence (F5) ----------
+     "Progress is saved automatically" is promised in the services intro and
+     on the application page head, so the step, every field and the upload
+     slots must survive a reload. Storage always goes through store()/load()
+     (try/catch), and an empty or unreadable value simply leaves the captured
+     default state in place. */
+  var saveTimer = null;
+
+  function scheduleSaveForm() {
+    if (saveTimer) window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(function () {
+      saveTimer = null;
+      saveForm();
+    }, 300);
+  }
+
+  function serializeForm() {
+    var data = { step: appState.step, submitted: appState.submitted, fields: {}, uploads: [] };
+    var nodes = document.querySelectorAll(
+      '[data-step-panel] input, [data-step-panel] select, [data-step-panel] textarea');
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.type === 'radio') {
+        if (el.checked) data.fields['radio:' + el.name] = el.value;
+      } else if (el.type === 'checkbox') {
+        if (el.id) data.fields['check:' + el.id] = el.checked;
+      } else if (el.tagName === 'SELECT') {
+        /* By index, not value: option text is re-translated on language
+           switch, so the index is the only stable identity. */
+        if (el.id) data.fields['sel:' + el.id] = el.selectedIndex;
+      } else if (el.id) {
+        /* Demo values keyed to the language are saved only once the user has
+           typed, so an English reload restores English defaults, not Bengali. */
+        if (el.hasAttribute('data-i18n-value') && !el.hasAttribute('data-user-edited')) continue;
+        data.fields['val:' + el.id] = el.value;
+      }
+    }
+    var uploads = document.querySelectorAll('[data-upload]');
+    for (i = 0; i < uploads.length; i++) {
+      data.uploads.push(uploads[i].classList.contains('is-attached'));
+    }
+    return data;
+  }
+
+  function saveForm() {
+    if (!document.querySelector('[data-step-panel]')) return;
+    store('bdris.form', JSON.stringify(serializeForm()));
+  }
+
+  function restoreForm() {
+    var raw = load('bdris.form');
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); } catch (err) { return; }
+    if (!data || typeof data !== 'object') return;
+
+    var key, parts, el, i;
+    if (data.fields) {
+      for (key in data.fields) {
+        parts = key.split(':');
+        if (parts[0] === 'val') {
+          el = document.getElementById(parts[1]);
+          if (el) {
+            el.value = data.fields[key];
+            var dictKey = el.getAttribute('data-i18n-value');
+            /* A restored value that differs from this language's demo default
+               was typed by the user — keep it across later switches. */
+            if (dictKey && el.value !== t(dictKey)) el.setAttribute('data-user-edited', '');
+          }
+        } else if (parts[0] === 'sel') {
+          el = document.getElementById(parts[1]);
+          if (el && typeof data.fields[key] === 'number' &&
+              data.fields[key] >= 0 && data.fields[key] < el.options.length) {
+            el.selectedIndex = data.fields[key];
+          }
+        } else if (parts[0] === 'check') {
+          el = document.getElementById(parts[1]);
+          if (el) el.checked = !!data.fields[key];
+        } else if (parts[0] === 'radio') {
+          var radios = document.querySelectorAll('input[type="radio"][name="' + parts[1] + '"]');
+          for (i = 0; i < radios.length; i++) {
+            radios[i].checked = radios[i].value === data.fields[key];
+          }
+        }
+      }
+    }
+
+    if (data.uploads) {
+      var slots = document.querySelectorAll('[data-upload]');
+      for (i = 0; i < slots.length && i < data.uploads.length; i++) {
+        var attached = !!data.uploads[i];
+        if (attached !== slots[i].classList.contains('is-attached')) toggleUpload(slots[i], true);
+      }
+    }
+
+    if (data.submitted) {
+      appState.submitted = true;
+      var panels = document.querySelectorAll('[data-step-panel]');
+      for (i = 0; i < panels.length; i++) panels[i].classList.remove('is-active');
+      var confirmPanel = document.getElementById('confirm-panel');
+      if (confirmPanel) confirmPanel.classList.add('is-active');
+      var bar = document.querySelector('.action-bar');
+      if (bar) bar.hidden = true;
+      syncDynamic();
+      return;
+    }
+
+    var step = parseInt(data.step, 10);
+    if (step >= 1 && step <= 4 && step !== appState.step) {
+      appState.step = step;
+      showStep(step);
+      syncDynamic();
+    }
+  }
+
   /* ---------- lookups ---------- */
   function runVerify() {
     var input = document.getElementById('verify-number');
@@ -839,14 +1131,22 @@
     }
     clearFieldError(input);
     var display = lang === 'bn' ? toBnDigits(digits) : digits;
-    if (out) {
-      out.innerHTML = resultBlock('done', 'res.verified', 'res.vIssued', [
-        ['ov.verify.label', esc(display)],
-        ['res.kName', esc(t('s2.v1'))],
-        ['res.kDob', esc(t('s2.v4'))],
-        ['res.kIssued', esc(t('n1.date'))]
+    if (!out) return;
+    if (digits !== SAMPLE_CERT) {
+      /* Only the pinned demo certificate has a record; any other 17-digit
+         number is "not found" — never a fabricated name and DOB (F4). */
+      out.innerHTML = resultBlock('error', 'res.notFound', 'res.notFoundText', [
+        ['ov.verify.label', esc(display)]
       ]);
+      announce(t('res.notFound'));
+      return;
     }
+    out.innerHTML = resultBlock('done', 'res.verified', 'res.vIssued', [
+      ['ov.verify.label', esc(display)],
+      ['res.kName', esc(t('s2.v1'))],
+      ['res.kDob', esc(t('s2.v4'))],
+      ['res.kIssued', esc(t('n1.date'))]
+    ]);
     announce(t('res.verified'));
   }
 
@@ -897,27 +1197,14 @@
     var input = form.querySelector('input');
     if (!input) return;
     var digits = toEnDigits(input.value).replace(/[^0-9]/g, '');
-    var wrap = form;
-    var box = wrap.querySelector('.field__error');
 
     if (digits.length !== 17) {
-      if (!box) {
-        box = document.createElement('p');
-        box.className = 'field__error';
-        box.id = 'hero-lookup-error';
-        wrap.appendChild(box);
-      }
-      box.innerHTML = '';
-      box.textContent = t('lookup.err');
-      input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', box.id);
-      announce(t('lookup.err'));
+      /* Same treatment as every other field: icon + message in the box and a
+         red boundary on the control, not text alone (F10). */
+      fieldError(input, t('lookup.err'));
       return;
     }
-
-    if (box) box.parentNode.removeChild(box);
-    input.removeAttribute('aria-invalid');
-    input.removeAttribute('aria-describedby');
+    clearFieldError(input);
 
     var target = document.getElementById('verify-number');
     if (target) target.value = lang === 'bn' ? toBnDigits(digits) : digits;
@@ -979,7 +1266,7 @@
         goToStep(appState.step - 1);
         break;
       case 'next':
-        goToStep(appState.step + 1);
+        if (validateStep(appState.step)) goToStep(appState.step + 1);
         break;
       case 'submit':
         submitApplication();
@@ -1009,6 +1296,18 @@
       var permanent = document.getElementById('permanent-field');
       if (permanent) permanent.hidden = event.target.checked;
     }
+    if (event.target.closest && event.target.closest('[data-step-panel]')) scheduleSaveForm();
+  });
+
+  /* Typing claims the field for the user (so a language switch keeps their
+     text) and schedules the auto-save the copy promises (F5). A field that
+     shows an error clears it as soon as they type again. */
+  document.addEventListener('input', function (event) {
+    var el = event.target;
+    if (!el.closest || !el.closest('[data-step-panel]')) return;
+    if (el.hasAttribute('data-i18n-value')) el.setAttribute('data-user-edited', '');
+    if (el.hasAttribute('aria-invalid')) clearFieldError(el);
+    scheduleSaveForm();
   });
 
   document.addEventListener('keydown', function (event) {
@@ -1050,6 +1349,7 @@
 
     loadSettings();
     applyLang();
+    restoreForm();
 
     /* Sticky bar is a runtime enhancement: the captured frame keeps it
        in-flow (Figma Auto Layout), and only the 390 target gets sticky. */

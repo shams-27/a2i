@@ -149,6 +149,13 @@ textarea {
   outline: none;
 }
 
+/* The UA's [hidden]{display:none} loses to any author display rule, so a
+   hidden element inside a flex/grid component (.field, .action-bar) still
+   renders. One rule makes `hidden` mean hidden everywhere. */
+[hidden] {
+  display: none !important;
+}
+
 /* ---- Utilities ---- */
 .u-sr-only {
   position: absolute;

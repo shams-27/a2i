@@ -50,6 +50,8 @@
         </nav>
 
         <div class="site-header__actions" data-component="Nav/HeaderActions">
+          <!-- One-tap apply path: success criterion 1 (desktop) -->
+          <a class="btn btn--primary" href="3-birth-service-desktop.html" data-component="Nav/ApplyCta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="nav.apply">আবেদন করুন</span></a>
           <!-- ===== Helpline disclosure ===== -->
           <aside class="helpline" aria-label="হেল্পলাইন" data-i18n-aria="help.region" data-section="Helpline" data-component="Widget/Helpline">
             <div class="helpline__panel" id="helpline-panel" data-component="Helpline/Panel" hidden>
@@ -142,6 +144,18 @@
             <span class="tag" data-i18n="hero.kicker">সেবা কেন্দ্রে না গিয়েই</span>
             <h1 class="hero__title" id="hero-title" data-i18n="hero.title">জন্ম নিবন্ধন এখন ঘরে বসেই</h1>
             <p class="hero__sub" data-i18n="hero.sub">আবেদন করা, অবস্থা দেখা আর সনদ যাচাই — সব সেবা এক জায়গায়, যেকোনো সময়, বিনামূল্যে।</p>
+
+            <!-- First-screen facts: what to bring + how long it takes (success criterion 2) -->
+            <div class="hero__meta" data-component="Meta/HeroFacts">
+              <span class="hero__meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                <span data-i18n="hero.docs">কাগজ: অভিভাবকের পরিচয়পত্র ও হাসপাতালের প্রমাণপত্র</span>
+              </span>
+              <span class="hero__meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                <span data-i18n="hero.time">সময়: ৭ কর্মদিবস</span>
+              </span>
+            </div>
 
             <form class="lookup" data-action="lookup" data-component="Form/CertificateLookup" novalidate>
               <label class="lookup__label" for="hero-lookup" data-i18n="lookup.label">সনদ বা আবেদনের নম্বর দিয়ে খুঁজুন</label>

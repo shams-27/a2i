@@ -482,7 +482,10 @@ textarea.field__control {
   padding-right: var(--space-7);
 }
 
-.field.is-error .field__control {
+/* The hero lookup input is not inside a .field, so it carries the error
+   class itself — icon + text in the box, red boundary on the control. */
+.field.is-error .field__control,
+.field__control.is-error {
   border-color: var(--color-error-fg);
 }
 
@@ -1024,6 +1027,12 @@ textarea.field__control {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
+}
+
+/* The dialog itself receives initial focus (so screen readers announce its
+   name first); it is visible context, not a control, so no ring on it. */
+.overlay__dialog:focus {
+  outline: none;
 }
 
 .overlay__head {

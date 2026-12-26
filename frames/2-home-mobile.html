@@ -138,6 +138,18 @@
             <h1 class="hero__title" id="hero-title" data-i18n="hero.title">জন্ম নিবন্ধন এখন ঘরে বসেই</h1>
             <p class="hero__sub" data-i18n="hero.sub">আবেদন করা, অবস্থা দেখা আর সনদ যাচাই — সব সেবা এক জায়গায়, যেকোনো সময়, বিনামূল্যে।</p>
 
+            <!-- First-screen facts: what to bring + how long it takes (success criterion 2) -->
+            <div class="hero__meta" data-component="Meta/HeroFacts">
+              <span class="hero__meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                <span data-i18n="hero.docs">কাগজ: অভিভাবকের পরিচয়পত্র ও হাসপাতালের প্রমাণপত্র</span>
+              </span>
+              <span class="hero__meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                <span data-i18n="hero.time">সময়: ৭ কর্মদিবস</span>
+              </span>
+            </div>
+
             <form class="lookup" data-action="lookup" data-component="Form/CertificateLookup" novalidate>
               <label class="lookup__label" for="hero-lookup" data-i18n="lookup.label">সনদ বা আবেদনের নম্বর দিয়ে খুঁজুন</label>
               <div class="lookup__row">
@@ -151,6 +163,9 @@
               </div>
               <p class="lookup__hint" id="hero-lookup-hint" data-i18n="lookup.hint">নম্বরটি সনদের নিচে বা আবেদনের রসিদে পাওয়া যাবে।</p>
             </form>
+
+            <!-- One-tap apply path: success criterion 1 (mobile header cannot hold it) -->
+            <a class="btn btn--primary btn--block hero__cta" href="4-birth-service-mobile.html" data-component="Nav/ApplyCta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="nav.apply">আবেদন করুন</span></a>
           </div>
 
           <div class="hero__art" aria-hidden="true" data-component="Illustration/FamilyHero">
