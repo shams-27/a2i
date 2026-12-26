@@ -47,6 +47,18 @@ Many skills are installed. Use them without being asked, but load only what the 
 - Include the skills rule above and the relevant project rules in every subagent prompt.
 - Plain `git` commit and push stay with the main agent, as described in "Before reporting a task done".
 
+## Local server (check before UI work)
+
+Before changing or verifying UI, make sure the site is served at `http://localhost:5500`. Start it only if nothing is responding. Run from the project root:
+
+```bash
+curl -sf -o /dev/null http://localhost:5500/index.html || nohup python3 -m http.server 5500 --bind 127.0.0.1 >/tmp/bdris-server.log 2>&1 &
+```
+
+- Never start a second server or kill a running one.
+- If port 5500 is serving a different project, use another port and say which.
+- Give the URL in your report, and pass it to the `browser` subagent.
+
 ## Project rules
 
 ### Stack and scope
