@@ -1,5 +1,6 @@
 # Local tool state — not project source
 /.agents
+/home
 /.impeccable
 /.opencode
 /.playwright-mcp
