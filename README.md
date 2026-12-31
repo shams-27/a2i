@@ -19,6 +19,7 @@ python3 -m http.server 8000
 ```
 index.html                      লঞ্চার — সব পাতার তালিকা
 favicon.svg
+bdris-frames.pdf                ৪-পাতার ফ্রেম PDF (ফ্রেম ১→৪, ঠিক ফ্রেম-প্রস্থে)
 bd-logo-bengali.png             সরকারি লোগো (বাংলা) — ব্র্যান্ড মার্ক, ফুটার
 bd-logo-english.png             সরকারি লোগো (ইংরেজি) — home-english পাতায়
 css/tokens.css                  ডিজাইন টোকেন (রঙ, টাইপ, স্পেসিং, ছায়া, মোশন)
@@ -58,7 +59,7 @@ PRODUCT.md, DESIGN_NOTES.md     পণ্য ও ডিজাইন নথি
 
 ## PDF রপ্তানি · PDF export
 
-যেকোনো ফ্রেম ব্রাউজারে খুলে **Print → Save as PDF** (Destination: *Save as PDF*, Layout: *Portrait*, Background graphics: *on*)। প্রতিটি ফ্রেম ঠিক তার প্রস্থে ছাপা হয় (১৪৪০/৩৯০px ফ্রেম `@page` অনুযায়ী সাজে)। পাতার ভেতরে কোনো স্টিকি বা ওভারলে ডিফল্ট অবস্থায় লুকানো, তাই PDF পরিষ্কার থাকে।
+**`bdris-frames.pdf`** — প্রস্তুত ৪-পাতার ডেলিভারেবল: প্রতি পাতায় একটি করে ফ্রেম (১ → ৪), ফ্রেমের নিজস্ব প্রস্থে (১৪৪০/৩৯০px), বাংলা ডিফল্ট অবস্থায়, ব্যাকগ্রাউন্ডসহ ও কোনো কাটা ছাড়া। headless Chromium-এ প্রতিটি ফ্রেমের পূর্ণ উচ্চতা মেপে `Page.printToPDF` দিয়ে তৈরি — প্রজেক্টে কোনো `@page` নিয়ন্ত্রণ নেই, তাই সাধারণ ব্রাউজার প্রিন্টে পাতার প্রস্থের কারণে ডেস্কটপ ফ্রেম কাটা পড়তে পারে। পাতার ভেতরে ডিফল্ট অবস্থায় কোনো স্টিকি বা ওভারলে লুকানো নেই, তাই প্রিন্ট পরিষ্কার থাকে।
 
 ## ইন্টার‍্যাকশন · What works
 
@@ -91,19 +92,18 @@ WCAG 2.2 AA লক্ষ্য করে: বডি লেখা ≥১৭px, �
 
 ## ডেলিভারির আগে চেকলিস্ট · Pre-delivery checklist
 
-- [ ] চার ফ্রেম ১৪৪০px / ৩৯০px-এ অনুভূমিক স্ক্রল ছাড়া খোলে · Four frames open at 1440/390 with no horizontal scroll
-- [ ] বাংলা ও ইংরেজি উভয় অবস্থায় কোনো অনুবাদ-কী বাদ নেই · No missing i18n keys in either language
-- [ ] উচ্চ কনট্রাস্ট ও ১২৫% লেখায় কিছু কাটা পড়ে না · Nothing clips in high-contrast and 125% text scale
-- [ ] শুধু কি-বোর্ডে ধাপ-সূচি, ওভারলে ও ভাষা টগল চলে · Keyboard-only pass works
-- [ ] ইনপুটের বর্ডার `--color-border-strong` (≥৩:১) · Input borders use `--color-border-strong` (≥3:1)
-- [ ] ডিফল্ট অবস্থায় `fixed`, `backdrop-filter`, `clip-path` নেই; মোবাইল অ্যাকশন বার ইন-ফ্লো · No fixed/backdrop-filter/clip-path in default state; mobile action bar is in-flow
-- [ ] সব নমুনা তথ্য কাল্পনিক হিসেবে চিহ্নিত · All sample data labelled as fictional
-- [ ] ফি, সময়সীমা ও প্রয়োজনীয় কাগজ কেবল ব্রিফ/সরকারি সূত্র থেকে · Fees, deadlines, and documents only from the brief or official sources
+- [x] চার ফ্রেম ১৪৪০px / ৩৯০px-এ অনুভূমিক স্ক্রল ছাড়া খোলে · Four frames open at 1440/390 with no horizontal scroll
+- [x] বাংলা ও ইংরেজি উভয় অবস্থায় কোনো অনুবাদ-কী বাদ নেই · No missing i18n keys in either language
+- [x] উচ্চ কনট্রাস্ট ও ১২৫% লেখায় কিছু কাটা পড়ে না · Nothing clips in high-contrast and 125% text scale
+- [x] শুধু কি-বোর্ডে ধাপ-সূচি, ওভারলে ও ভাষা টগল চলে · Keyboard-only pass works
+- [x] ইনপুটের বর্ডার `--color-border-strong` (≥৩:১) · Input borders use `--color-border-strong` (≥3:1)
+- [x] ডিফল্ট অবস্থায় `fixed`, `backdrop-filter`, `clip-path` নেই; মোবাইল অ্যাকশন বার ইন-ফ্লো · No fixed/backdrop-filter/clip-path in default state; mobile action bar is in-flow
+- [x] সব নমুনা তথ্য কাল্পনিক হিসেবে চিহ্নিত · All sample data labelled as fictional
+- [x] ফি, সময়সীমা ও প্রয়োজনীয় কাগজ কেবল ব্রিফ/সরকারি সূত্র থেকে · Fees, deadlines, and documents only from the brief or official sources
 - [ ] ৪-পাতার PDF (ফ্রেম ১→৪) ও ভিউ-অনলি Figma প্রোটোটাইপ লিংক প্রস্তুত · 4-page PDF and view-only Figma prototype link ready
 
 ## ডকুমেন্ট · Docs
 
 - `PRODUCT.md` — দর্শক, উদ্দেশ্য, সফলতার মাপকাঠি (impeccable skill-এর প্রোডাক্ট গেট অনুযায়ী)।
 - `DESIGN_NOTES.md` — মোটিফ পরিবার, রঙের ব্যবহার, টাইপ স্কেল, কোন পাতায় কোন অলঙ্কার।
-- `.impeccable/surfaces/index-html.md` — ডিজাইন দিকনির্দেশনার চুক্তি (কমিটে রাখুন)।
 - `AGENTS.md` — এজেন্ট (OpenCode) এর জন্য প্রকল্পের নিয়ম।

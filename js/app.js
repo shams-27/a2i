@@ -1313,10 +1313,19 @@
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
     var panel = document.getElementById('helpline-panel');
-    if (!panel || panel.hidden) return;
-    closeHelpline();
-    var button = document.querySelector('[data-action="toggle-helpline"]');
-    if (button) button.focus();
+    if (panel && !panel.hidden) {
+      closeHelpline();
+      var helpBtn = document.querySelector('[data-action="toggle-helpline"]');
+      if (helpBtn) helpBtn.focus();
+      return;
+    }
+    /* Esc closes the mobile drawer too (the helpline inside it goes first). */
+    var menu = document.getElementById('mobile-menu');
+    if (menu && !menu.hidden) {
+      closeMenu();
+      var menuBtn = document.querySelector('[data-action="toggle-menu"]');
+      if (menuBtn) menuBtn.focus();
+    }
   });
 
   document.addEventListener('keydown', function (event) {
