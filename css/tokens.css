@@ -147,6 +147,12 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* English pages lead with Space Grotesk; Noto Sans Bengali stays in the
+   stack for Bengali glyphs that remain in EN mode (the বাংলা toggle label). */
+html[lang="en"] {
+  --font-ui: "Space Grotesk", "Noto Sans Bengali", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 /* ---- High-contrast theme: overrides semantics only ---- */
 [data-theme="contrast"] {
   --color-primary: #004a36;

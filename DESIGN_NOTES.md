@@ -28,7 +28,7 @@ Verified pairs: `#006A4E` on white 6.6:1 · on `#FDFAF3` 6.4:1 · on `#E3F1EC` 5
 
 ## Type
 
-- Families: `'Noto Sans Bengali'` primary (Google Fonts, weights 400/500/600/700), `Inter` Latin fallback, system fallbacks.
+- Families: `'Noto Sans Bengali'` primary (Google Fonts, weights 400/500/600/700), `Inter` Latin fallback, system fallbacks. English pages (`html[lang="en"]` — EN mode on the frames, `states/home-english`, the always-English launcher) lead with `'Space Grotesk'` (Google Fonts, 400–700), followed by Noto Sans Bengali (renders the Bengali glyphs that remain in EN mode, e.g. the `বাংলা` toggle label) and Inter (symbol fallback).
 - Scale (rem, so text scale works): 14 (secondary and footer micro; the floor for any text) · **17 (body, floor)** · 18 (tile title) · 20 · 24 · 28 · 40 (h1 desktop) · clamp down on mobile.
 - Line-height: body **1.65**, headings **1.35**, no letter-spacing on Bengali, `font-variant-numeric: tabular-nums` on IDs/dates/fees/sizes.
 - Layouts sized with flex/grid + gap and `min-height`, never fixed heights, so 125% text and the longer language never clip.

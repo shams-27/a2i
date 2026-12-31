@@ -524,7 +524,9 @@
     }
 
     syncDynamic();
-    store('bdris.lang', lang);
+    /* A lang-locked page (launcher, english state) renders one language but
+       must not overwrite the visitor's saved preference for the other pages. */
+    if (!html.getAttribute('data-lang-lock')) store('bdris.lang', lang);
   }
 
   function setLang(next) {

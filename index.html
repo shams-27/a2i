@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="bn" translate="no">
+<html lang="en" data-lang-lock="en" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BDRIS — ফ্রেম লঞ্চার | Frame launcher</title>
-  <meta name="description" content="জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা — চারটি মূল ফ্রেম, কম্পোনেন্ট শিট ও স্ট্যাট পাতা।">
+  <title>BDRIS — Frame launcher</title>
+  <meta name="description" content="Birth and death registration information system — four core frames, component sheet and state pages.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -20,12 +20,11 @@
     .launcher__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
     .launcher__card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
     .launcher__card .tile__cue { margin-top: auto; }
-    .launcher__sub { font-size: var(--text-sm); color: var(--color-text-muted); }
     .doc-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="frame frame--desktop" data-frame="launcher" id="top">
 
@@ -33,9 +32,8 @@
       <section class="section" data-section="Launcher">
         <div class="container">
           <div class="section__head">
-            <h1 class="section__heading">BDRIS ফ্রেম লঞ্চার</h1>
-            <p class="section__intro">চারটি মূল ফ্রেম (১৪৪০px ডেস্কটপ ও ৩৯০px মোবাইল), কম্পোনেন্ট শিট ও অবস্থার পাতা। সব পাতা স্থির HTML — বিল্ড ধাপ নেই, যেকোনো স্ট্যাটিক সার্ভারে চলবে।<br>
-            <span class="launcher__sub">Four core frames (1440px desktop, 390px mobile), a component sheet and state pages — plain static HTML, no build step.</span></p>
+            <h1 class="section__heading">BDRIS frame launcher</h1>
+            <p class="section__intro">Four core frames (1440px desktop, 390px mobile), a component sheet and state pages — plain static HTML, no build step.</p>
           </div>
 
           <div class="launcher">
@@ -43,15 +41,14 @@
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
                 <span class="tile__titles">
-                  <span class="tile__title">১ · হোম (ডেস্কটপ)</span>
-                  <span class="tile__sub">Frame 1 — Home, desktop</span>
+                  <span class="tile__title">Frame 1 — Home, desktop</span>
                 </span>
               </div>
-              <p class="tile__desc">হেডার, হিরো ও সনদ লুকআপ, ৬টি সেবাটাইল, বয়সভিত্তিক কাগজতালিকার ট্যাব, বিজ্ঞপ্তি ও ফুটার।</p>
+              <p class="tile__desc">Header, hero and certificate lookup, 6 service tiles, age-based document checklist tabs, notices and footer.</p>
               <div class="launcher__meta">
-                <span class="pill pill--meta">১৪৪০px</span>
-                <span class="pill pill--meta">বাংলা / EN</span>
-                <span class="pill pill--done">ইন্টারঅ্যাকটিভ</span>
+                <span class="pill pill--meta">1440px</span>
+                <span class="pill pill--meta">BN / EN</span>
+                <span class="pill pill--done">Interactive</span>
               </div>
             </a>
 
@@ -59,15 +56,14 @@
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span>
                 <span class="tile__titles">
-                  <span class="tile__title">২ · হোম (মোবাইল)</span>
-                  <span class="tile__sub">Frame 2 — Home, mobile</span>
+                  <span class="tile__title">Frame 2 — Home, mobile</span>
                 </span>
               </div>
-              <p class="tile__desc">একই হোম ৩৯০px-এ — মোবাইল মেনু, টাচ-বান্ধব টাইল ও সংকুচিত গ্রিড।</p>
+              <p class="tile__desc">The same home at 390px — mobile menu, touch-friendly tiles and a compact grid.</p>
               <div class="launcher__meta">
-                <span class="pill pill--meta">৩৯০px</span>
-                <span class="pill pill--meta">বাংলা / EN</span>
-                <span class="pill pill--done">ইন্টারঅ্যাকটিভ</span>
+                <span class="pill pill--meta">390px</span>
+                <span class="pill pill--meta">BN / EN</span>
+                <span class="pill pill--done">Interactive</span>
               </div>
             </a>
 
@@ -75,15 +71,14 @@
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
                 <span class="tile__titles">
-                  <span class="tile__title">৩ · জন্ম আবেদন (ডেস্কটপ)</span>
-                  <span class="tile__sub">Frame 3 — Birth application, desktop</span>
+                  <span class="tile__title">Frame 3 — Birth application, desktop</span>
                 </span>
               </div>
-              <p class="tile__desc">চার ধাপের ফর্ম, ধাপ-সূচি, সংযুক্তি আপলোড, ঠিকানা সুইচ, পর্যালোচনা ও দাখিল — ধাপ ৩ সক্রিয় অবস্থায়।</p>
+              <p class="tile__desc">Four-step form, stepper, attachment upload, address toggle, review and submit — shown at step 3.</p>
               <div class="launcher__meta">
-                <span class="pill pill--meta">১৪৪০px</span>
-                <span class="pill pill--meta">বাংলা / EN</span>
-                <span class="pill pill--progress">ধাপ ৩ / ৪</span>
+                <span class="pill pill--meta">1440px</span>
+                <span class="pill pill--meta">BN / EN</span>
+                <span class="pill pill--progress">Step 3 / 4</span>
               </div>
             </a>
 
@@ -91,29 +86,28 @@
               <div class="tile__head">
                 <span class="tile__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2M8 7h8"/></svg></span>
                 <span class="tile__titles">
-                  <span class="tile__title">৪ · জন্ম আবেদন (মোবাইল)</span>
-                  <span class="tile__sub">Frame 4 — Birth application, mobile</span>
+                  <span class="tile__title">Frame 4 — Birth application, mobile</span>
                 </span>
               </div>
-              <p class="tile__desc">সংকুচিত ধাপ-সূচি ও নিচে স্টিকি অ্যাকশন বার — পিছনে / সংরক্ষণ / দাখিল, সব ৪৮px টাচ-টার্গেট।</p>
+              <p class="tile__desc">Compact stepper with a sticky action bar at the bottom — back / save / submit, all 48px touch targets.</p>
               <div class="launcher__meta">
-                <span class="pill pill--meta">৩৯০px</span>
-                <span class="pill pill--meta">বাংলা / EN</span>
-                <span class="pill pill--progress">ধাপ ৩ / ৪</span>
+                <span class="pill pill--meta">390px</span>
+                <span class="pill pill--meta">BN / EN</span>
+                <span class="pill pill--progress">Step 3 / 4</span>
               </div>
             </a>
           </div>
 
           <div class="card" style="margin-top:var(--space-6)" data-component="Launcher/Support">
-            <h2 class="card__title">সহায়ক পাতা · Supporting pages</h2>
+            <h2 class="card__title">Supporting pages</h2>
             <div class="doc-links" style="margin-top:var(--space-4)">
-              <a class="btn btn--outline" href="components/components.html">কম্পোনেন্ট শিট · Component sheet</a>
-              <a class="btn btn--outline" href="states/home-english.html">ইংরেজি হোম · Home (English)</a>
-              <a class="btn btn--outline" href="states/birth-submitted.html">দাখিল অবস্থা · Submitted state</a>
+              <a class="btn btn--outline" href="components/components.html">Component sheet</a>
+              <a class="btn btn--outline" href="states/home-english.html">Home (English)</a>
+              <a class="btn btn--outline" href="states/birth-submitted.html">Submitted state</a>
               <a class="btn btn--ghost" href="README.md">README</a>
-              <a class="btn btn--ghost" href="DESIGN_NOTES.md">ডিজাইন নোট · Design notes</a>
+              <a class="btn btn--ghost" href="DESIGN_NOTES.md">Design notes</a>
             </div>
-            <p class="field__hint" style="margin-top:var(--space-4)">চালাতে: <code>python3 -m http.server 8000</code> তারপর <code>http://localhost:8000/</code> · Run with any static server.</p>
+            <p class="field__hint" style="margin-top:var(--space-4)">Run with any static server: <code>python3 -m http.server 8000</code>, then <code>http://localhost:8000/</code>.</p>
           </div>
         </div>
       </section>

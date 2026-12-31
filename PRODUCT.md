@@ -40,7 +40,7 @@ Static site opened via `python3 -m http.server` or GitHub Pages; frames captured
 
 ## Brand Commitments
 
-Primary deep flag-green ≈ `#006A4E`, restrained flag-red ≈ `#F42A41` for small highlights only (never errors), warm amber for alerts/45-day window/active step. Noto Sans Bengali primary UI font, Inter Latin fallback. Motif set: nakshi kantha running stitch, alpona/jamdani line patterns, shapla (water lily) — all inline SVG, low contrast, never behind text, placed only in the footer (updated: footer-only motif rule). Calm, trustworthy, distinctive-not-kitsch civic identity.
+Primary deep flag-green ≈ `#006A4E`, restrained flag-red ≈ `#F42A41` for small highlights only (never errors), warm amber for alerts/45-day window/active step. Noto Sans Bengali primary UI font, Inter Latin fallback, Space Grotesk on English pages. Motif set: nakshi kantha running stitch, alpona/jamdani line patterns, shapla (water lily) — all inline SVG, low contrast, never behind text, placed only in the footer (updated: footer-only motif rule). Calm, trustworthy, distinctive-not-kitsch civic identity.
 
 ## Evidence on Hand
 
