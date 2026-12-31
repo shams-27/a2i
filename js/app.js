@@ -29,7 +29,6 @@
     "nav.apply": ["আবেদন করুন", "Apply now"],
     "nav.help": ["সহায়তা", "Help"],
     "brand.name": ["জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা", "BDRIS"],
-    "brand.tag": ["অনলাইন সেবা", "Online service"],
 
     /* ---- Home: hero ---- */
     "hero.kicker": ["সেবা কেন্দ্রে না গিয়েই", "Without visiting a service centre"],

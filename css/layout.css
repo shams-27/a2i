@@ -193,19 +193,6 @@
   line-height: 1.4;
 }
 
-.brand__tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 10px;
-  white-space: nowrap;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.8;
-  background: var(--color-primary-tint);
-  color: var(--color-primary-hover);
-  border-radius: var(--radius-pill);
-}
-
 .brand__row {
   display: flex;
   flex-wrap: wrap;
@@ -950,10 +937,6 @@
 .frame--mobile .brand__mark {
   width: 42px;
   height: 42px;
-}
-
-.frame--mobile .brand__tag {
-  display: none;
 }
 
 .frame--mobile .brand__name {
