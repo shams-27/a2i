@@ -219,6 +219,12 @@
   gap: var(--space-3);
 }
 
+/* Header nav matches the actions' compact side padding, so the brand title
+   keeps one line at 1440 (frame 1's Apply CTA would otherwise squeeze it). */
+.site-nav .btn {
+  padding-inline: var(--space-4);
+}
+
 .site-nav .btn--ghost:hover {
   background: var(--color-primary-tint);
   color: var(--color-primary-hover);
